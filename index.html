@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<meta name="description" content="SANO ART STUDIO — creative design, photography, clothing design and decoration in Rwanda.">
+<title>SANO ART STUDIO</title>
+<style>
+:root{--bg:#101014;--panel:#19191f;--silver:#e7e7eb;--muted:#a7a7b0;--pink:#d72d83;--line:#34343d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--silver);font-family:Inter,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,90%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#101014ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--pink)}
+.links{display:flex;gap:26px;color:#d0d0d5;font-size:14px}.links a:hover{color:var(--pink)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:8px 12px}
+.hero{min-height:570px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:76px 0}
+.eyebrow{color:var(--pink);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-2px;margin:16px 0}
+h1 em{font-style:normal;color:#aaaab3}.lead{color:var(--muted);max-width:520px;font-size:17px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:13px 22px;border-radius:5px;font-weight:750;font-size:14px;border:1px solid var(--silver)}
+.btn.primary{background:var(--silver);color:#111}.btn.secondary:hover{border-color:var(--pink);color:var(--pink)}
+.art{min-height:390px;border:1px solid #55515c;border-radius:12px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 65% 30%,#6a3158 0,transparent 32%),radial-gradient(ellipse at 25% 75%,#41414a 0,transparent 38%),linear-gradient(135deg,#292932,#101014 65%);display:grid;place-items:center}
+.art:before,.art:after{content:"";position:absolute;border:1px solid #b9b9c455;transform:rotate(-27deg);width:75%;height:55%;border-radius:50%}
+.art:after{width:55%;height:80%;transform:rotate(35deg)}
+.art-mark{font-size:clamp(40px,7vw,78px);font-weight:900;letter-spacing:7px;text-align:center;text-shadow:0 8px 40px #000}
+section{padding:76px 0;border-top:1px solid var(--line)}.section-head{max-width:620px;margin-bottom:34px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:10px 0 12px}.sub{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.service{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:24px;min-height:190px;transition:.2s}
+.service:hover{transform:translateY(-4px);border-color:var(--pink)}.num{color:var(--pink);font-size:12px;font-weight:800;letter-spacing:2px}
+.service h3{font-size:19px;margin:22px 0 8px}.service p{color:var(--muted);font-size:14px;margin:0}
+.portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.work{min-height:210px;border-radius:9px;border:1px solid var(--line);display:flex;align-items:end;padding:20px;background:linear-gradient(145deg,#34343d,#17171c)}
+.work:nth-child(2){background:linear-gradient(145deg,#60304f,#1b1820)}.work:nth-child(3){background:linear-gradient(145deg,#55545d,#1c1c22)}
+.work strong{font-size:18px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.contact-card{padding:28px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.contact-card p{color:var(--muted)}footer{padding:26px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0}.art{min-height:270px}.grid{grid-template-columns:repeat(2,1fr)}.portfolio{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr}.links{display:none}.menu{display:block}}
+@media(max-width:480px){.grid,.portfolio{grid-template-columns:1fr}.service{min-height:150px}.hero{gap:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="#home">SANO <span>ART STUDIO</span></a>
+<div class="links"><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></div>
+<a class="btn secondary" href="#contact">Get in touch</a>
+</nav></div></header>
+<main>
+<div class="wrap">
+<section class="hero" id="home" style="border:0">
+<div><div class="eyebrow">Creative studio · Rwanda</div>
+<h1>CREATIVITY.<br><em>QUALITY.</em><br>STYLE.</h1>
+<p class="lead">We turn your ideas into beautiful designs. From photography and clothing to graphic design and creative decoration.</p>
+<div class="actions"><a class="btn primary" href="#services">Explore services</a><a class="btn secondary" href="#contact">Contact the studio</a></div></div>
+<div class="art" aria-label="Abstract silver and magenta studio artwork"><div class="art-mark">SANO<br><span style="color:#d72d83">ART</span></div></div>
+</section>
+<section id="services"><div class="section-head"><div class="eyebrow">What we do</div><h2>Our services</h2><p class="sub">Creative solutions, carefully made with attention to detail.</p></div>
+<div class="grid">
+<article class="service"><div class="num">01 / IMAGE</div><h3>Photos &amp; Frames</h3><p>Photography, photo printing and beautiful frames.</p></article>
+<article class="service"><div class="num">02 / STYLE</div><h3>Clothing Design</h3><p>Custom clothing prints, lettering and personal designs.</p></article>
+<article class="service"><div class="num">03 / BRAND</div><h3>Graphic Design</h3><p>Logos, flyers, posters and visual identity.</p></article>
+<article class="service"><div class="num">04 / SPACE</div><h3>Art &amp; Decoration</h3><p>Creative artwork and decoration for your space or event.</p></article>
+</div></section>
+<section id="portfolio"><div class="section-head"><div class="eyebrow">Selected work</div><h2>Our portfolio</h2><p class="sub">A place to showcase your real projects and finished work. Replace these sample panels with your photos.</p></div>
+<div class="portfolio"><div class="work"><strong>Photography &amp; Frames</strong></div><div class="work"><strong>Clothing &amp; Prints</strong></div><div class="work"><strong>Graphic &amp; Creative Design</strong></div></div>
+</section>
+<section id="contact"><div class="contact"><div><div class="eyebrow">Let's create together</div><h2>Have an idea?<br>Let's make it real.</h2><p class="sub">Tell us what you need and the SANO ART STUDIO team can help you bring it to life.</p></div>
+<div class="contact-card"><div class="eyebrow">Contact</div><h3>SANO ART STUDIO</h3><p>Add your official phone number, WhatsApp link, email and studio location here before publishing.</p><a class="btn primary" href="mailto:">Email the studio</a></div></div></section>
+</div>
+</main>
+<footer><div class="wrap">© <span id="year">2026</span> SANO ART STUDIO. All rights reserved.</div></footer>
+</body></html>
