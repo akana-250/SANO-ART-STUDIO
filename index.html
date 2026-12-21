@@ -22,7 +22,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <body>
 <header><div class="wrap"><nav>
 <a class="logo" href="#home">SANO <span>ART STUDIO</span></a>
-<div class="navlinks"><a href="#services">Services</a><a href="#announcements">Announcements</a><a href="#portfolio">Portfolio</a><a href="#shop">Shop</a><a href="#contact">Contact</a></div>
+<div class="navlinks"><a href="#services">Services</a><a href="#announcements">Announcements</a><a href="#portfolio">Portfolio</a><a href="#gallery">Gallery</a><a href="#shop">Shop</a><a href="#contact">Contact</a></div>
 <button class="btn small menuBtn" onclick="document.querySelector('.navlinks').style.display=document.querySelector('.navlinks').style.display==='flex'?'none':'flex'">Menu</button>
 <button class="btn small" onclick="openAdmin()">Admin</button>
 </nav></div></header>
@@ -42,6 +42,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 </div></section>
 <section class="content" id="announcements"><div class="sectionHead"><div class="eyebrow">Studio updates</div><h2>Announcements</h2><p class="muted">Promotions, offers and news from SANO ART STUDIO.</p></div><div class="announcements" id="announcementList"><div class="empty">No announcements yet.</div></div></section>
 <section class="content" id="portfolio"><div class="sectionHead"><div class="eyebrow">Selected work</div><h2>Our portfolio</h2><p class="muted">A selection of creative work from our studio.</p></div><div class="gallery" id="portfolioList"><div class="empty">Portfolio projects will appear here.</div></div></section>
+<section class="content" id="gallery"><div class="sectionHead"><div class="eyebrow">Visual collection</div><h2>Our gallery</h2><p class="muted">Explore photos and creative moments from SANO ART STUDIO.</p></div><div class="gallery" id="galleryList"><div class="empty">Gallery photos will appear here.</div></div></section>
 <section class="content" id="shop"><div class="sectionHead"><div class="eyebrow">Studio shop</div><h2>Featured products</h2><p class="muted">Discover products and creative pieces from our studio.</p></div><div class="products" id="productList"><div class="empty">Products will appear here.</div></div></section>
 <section class="content" id="contact"><div class="contactGrid"><div><div class="eyebrow">Let's create together</div><h2>Have an idea?<br>Let's make it real.</h2><p class="muted">Twandikire tugufashe gushyira igitekerezo cyawe mu bikorwa.</p></div><div class="contactBox"><h3>SANO ART STUDIO</h3><p>Contact details will be added here when you provide the studio's official phone number and email.</p><a class="btn primary" href="mailto:">Email the studio</a></div></div></section>
 </div></main>
@@ -66,10 +67,10 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <script>
 /* SETUP: paste your Supabase Project URL and anon/public key below.
    Never put a service_role key in this public website. */
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
 let sb = null, currentUser = null;
-if (window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY") {
+if (window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("sb_publishable_")) {
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 }
 const $ = id => document.getElementById(id);
@@ -101,8 +102,8 @@ async function uploadImage(file,folder){
  return data.publicUrl;
 }
 async function addPortfolio(){try{status("Saving...");const image_url=await uploadImage($("portFile").files[0],"portfolio");const {error}=await sb.from("portfolio").insert({title:$("portTitle").value.trim(),category:$("portCategory").value.trim(),image_url});if(error)throw error;$("portTitle").value="";$("portCategory").value="";$("portFile").value="";status("Portfolio item published.");await refreshAll();}catch(e){status(e.message);}}
-async function addProduct(){try{status("Saving...");const image_url=await uploadImage($("prodFile").files[0],"products");const {error}=await sb.from("products").insert({title:$("prodTitle").value.trim(),price_rwf:Number($("prodPrice").value),description:$("prodDescription").value.trim(),image_url});if(error)throw error;$("prodTitle").value="";$("prodPrice").value="";$("prodDescription").value="";$("prodFile").value="";status("Product published.");await refreshAll();}catch(e){status(e.message);}}
-async function addAnnouncement(){try{status("Saving...");const {error}=await sb.from("announcements").insert({title:$("adTitle").value.trim(),body:$("adBody").value.trim(),label:$("adLabel").value.trim()});if(error)throw error;$("adTitle").value="";$("adBody").value="";$("adLabel").value="";status("Announcement published.");await refreshAll();}catch(e){status(e.message);}}
+async function addProduct(){try{status("Saving...");const image_url=await uploadImage($("prodFile").files[0],"products");const {error}=await sb.from("products").insert({name:$("prodTitle").value.trim(),price_rwf:Number($("prodPrice").value),description:$("prodDescription").value.trim(),image_url});if(error)throw error;$("prodTitle").value="";$("prodPrice").value="";$("prodDescription").value="";$("prodFile").value="";status("Product published.");await refreshAll();}catch(e){status(e.message);}}
+async function addAnnouncement(){try{status("Saving...");const {error}=await sb.from("announcements").insert({title:$("adTitle").value.trim(),message:$("adBody").value.trim(),is_active:true});if(error)throw error;$("adTitle").value="";$("adBody").value="";$("adLabel").value="";status("Announcement published.");await refreshAll();}catch(e){status(e.message);}}
 async function removeRow(table,id){if(!confirm("Delete this item?"))return;const {error}=await sb.from(table).delete().eq("id",id);if(error){status(error.message);return;}status("Item deleted.");await refreshAll();}
 function renderAdminList(el,rows,table){$(el).innerHTML=rows.length?rows.map(r=>`<div class="adminItem"><div><strong>${escapeHtml(r.title)}</strong><small>${escapeHtml(r.category||r.label||r.description||"")}</small></div><button class="btn small" onclick="removeRow('${table}','${r.id}')">Delete</button></div>`).join(""):"<p class='hint'>No items yet.</p>";}
 async function refreshAll(){
@@ -111,15 +112,33 @@ async function refreshAll(){
  renderAdminList("portItems",p.data,"portfolio");renderAdminList("prodItems",pr.data,"products");renderAdminList("adItems",a.data,"announcements");
  renderPublic(p.data,pr.data,a.data);
 }
-function renderPublic(portfolio,products,ads){
+function renderPublic(portfolio=[],products=[],ads=[],gallery=[]){
  $("portfolioList").innerHTML=portfolio.length?portfolio.map(x=>`<article class="tile"><img src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.title)}"><div class="info"><h3>${escapeHtml(x.title)}</h3><span class="muted">${escapeHtml(x.category||"SANO ART STUDIO")}</span></div></article>`).join(""):"<div class='empty'>Portfolio projects will appear here.</div>";
- $("productList").innerHTML=products.length?products.map(x=>`<article class="product"><img src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.title)}"><div class="info"><h3>${escapeHtml(x.title)}</h3><p class="muted">${escapeHtml(x.description||"")}</p><div class="price">${Number(x.price_rwf||0).toLocaleString("en-US")} RWF</div></div></article>`).join(""):"<div class='empty'>Products will appear here.</div>";
- $("announcementList").innerHTML=ads.length?ads.map(x=>`<article class="adCard"><div class="tag">${escapeHtml(x.label||"Announcement")}</div><h3>${escapeHtml(x.title)}</h3><p class="muted">${escapeHtml(x.body)}</p></article>`).join(""):"<div class='empty'>No announcements yet.</div>";
+ $("productList").innerHTML=products.length?products.map(x=>`<article class="product"><img src="${escapeHtml(x.image_url||"")}" alt="${escapeHtml(x.name||"Product")}"><div class="info"><h3>${escapeHtml(x.name||"")}</h3><p class="muted">${escapeHtml(x.description||"")}</p><div class="price">${Number(x.price_rwf||0).toLocaleString("en-US")} RWF</div></div></article>`).join(""):"<div class='empty'>Products will appear here.</div>";
+ $("announcementList").innerHTML=ads.length?ads.map(x=>`<article class="adCard"><div class="tag">Announcement</div><h3>${escapeHtml(x.title)}</h3><p class="muted">${escapeHtml(x.message||"")}</p></article>`).join(""):"<div class='empty'>No announcements yet.</div>";
+ $("galleryList").innerHTML=gallery.length?gallery.map(x=>`<article class="tile"><img src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.title||"SANO ART STUDIO gallery photo")}"><div class="info">${x.title?`<h3>${escapeHtml(x.title)}</h3>`:""}<span class="muted">${escapeHtml(x.category||x.description||"SANO ART STUDIO")}</span></div></article>`).join(""):"<div class='empty'>No gallery photos yet.</div>";
 }
 async function loadPublic(){
- if(!sb)return;
- const [p,pr,a]=await Promise.all([sb.from("portfolio").select("*").order("created_at",{ascending:false}),sb.from("products").select("*").order("created_at",{ascending:false}),sb.from("announcements").select("*").order("created_at",{ascending:false})]);
- if(!p.error&&!pr.error&&!a.error)renderPublic(p.data,pr.data,a.data);
+ if(!sb){
+  $("galleryList").innerHTML="<div class='empty'>Supabase ntirashyirwemo neza.</div>";
+  return;
+ }
+ // Buri gice gisomwa ukwacyo kugira ngo ikibazo kuri table imwe kitabuza Gallery kugaragara.
+ const [p,pr,a,g]=await Promise.all([
+  sb.from("portfolio").select("*").order("created_at",{ascending:false}),
+  sb.from("products").select("*").order("created_at",{ascending:false}),
+  sb.from("announcements").select("*").eq("is_active",true).order("created_at",{ascending:false}),
+  sb.from("gallery").select("*").order("created_at",{ascending:false})
+ ]);
+ if(!p.error && !pr.error && !a.error && !g.error){
+  renderPublic(p.data,pr.data,a.data,g.data);
+ } else {
+  if(!p.error) $("portfolioList").innerHTML=p.data.length?p.data.map(x=>`<article class="tile"><img src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.title)}"><div class="info"><h3>${escapeHtml(x.title)}</h3></div></article>`).join(""):"<div class='empty'>Portfolio projects will appear here.</div>";
+  if(!pr.error) $("productList").innerHTML=pr.data.length?pr.data.map(x=>`<article class="product"><img src="${escapeHtml(x.image_url||"")}" alt="${escapeHtml(x.name||"Product")}"><div class="info"><h3>${escapeHtml(x.name||"")}</h3><p class="muted">${escapeHtml(x.description||"")}</p><div class="price">${Number(x.price_rwf||0).toLocaleString("en-US")} RWF</div></div></article>`).join(""):"<div class='empty'>Products will appear here.</div>";
+  if(!a.error) $("announcementList").innerHTML=a.data.length?a.data.map(x=>`<article class="adCard"><div class="tag">Announcement</div><h3>${escapeHtml(x.title)}</h3><p class="muted">${escapeHtml(x.message||"")}</p></article>`).join(""):"<div class='empty'>No announcements yet.</div>";
+  if(!g.error) $("galleryList").innerHTML=g.data.length?g.data.map(x=>`<article class="tile"><img src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.title||"SANO ART STUDIO gallery photo")}"><div class="info">${x.title?`<h3>${escapeHtml(x.title)}</h3>`:""}<span class="muted">${escapeHtml(x.category||x.description||"SANO ART STUDIO")}</span></div></article>`).join(""):"<div class='empty'>No gallery photos yet.</div>";
+  else $("galleryList").innerHTML="<div class='empty'>Gallery ntishoboye kuyisoma. Reba niba policy ya public_read_gallery iri kuri SELECT.</div>";
+ }
 }
 loadPublic();
 </script>
