@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | SANO ART STUDIO</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #080808;
+      color: #fff;
+    }
+
+    header {
+      width: 100%;
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #101010;
+      border-bottom: 1px solid #292929;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #d62c91;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #e13a9d;
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 340px;
+      padding: 90px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.85)),
+        url('https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=1600') center/cover;
+    }
+
+    .hero small {
+      color: #e13a9d;
+      letter-spacing: 5px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #ccc;
+      max-width: 600px;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 65px 7%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading small {
+      color: #e13a9d;
+      letter-spacing: 4px;
+      font-weight: 700;
+    }
+
+    .section-heading h2 {
+      font-size: 32px;
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      background: #151515;
+      color: #ddd;
+      border: 1px solid #333;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: .3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #d62c91;
+      border-color: #d62c91;
+      color: white;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      height: 310px;
+      overflow: hidden;
+      background: #171717;
+      border-radius: 8px;
+      border: 1px solid #292929;
+    }
+
+    .gallery-item.hide {
+      display: none;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 35px 18px 18px;
+      background: linear-gradient(transparent, rgba(0,0,0,.9));
+    }
+
+    .gallery-caption h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .gallery-caption p {
+      color: #ddd;
+      font-size: 11px;
+    }
+
+    .cta {
+      margin: 20px 7% 70px;
+      padding: 55px 20px;
+      text-align: center;
+      background: #151515;
+      border: 1px solid #333;
+      border-radius: 10px;
+    }
+
+    .cta h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .cta a {
+      display: inline-block;
+      padding: 13px 27px;
+      background: #d62c91;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #101010;
+      border-top: 1px solid #292929;
+      color: #888;
+      font-size: 11px;
+    }
+
+    @media(max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 650px) {
+      header {
+        padding: 18px 5%;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #101010;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+        border-bottom: 1px solid #333;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item {
+        height: 300px;
+      }
+
+      .section {
+        padding: 50px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SANO <span>ART STUDIO</span></div>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html" class="active">Gallery</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="shop.html">Shop</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <small>OUR CREATIVE WORLD</small>
+  <h1>OUR GALLERY</h1>
+  <p>
+    Explore a collection of creativity, artistic expression,
+    photography, design and beautiful visual experiences.
+  </p>
+</section>
+
+<section class="section">
+
+  <div class="section-heading">
+    <small>VISUAL INSPIRATION</small>
+    <h2>Discover Our Work</h2>
+    <p>Explore different creative categories from SANO ART STUDIO.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterGallery('all', this)">All Works</button>
+    <button class="filter-btn" onclick="filterGallery('photography', this)">Photography</button>
+    <button class="filter-btn" onclick="filterGallery('fashion', this)">Fashion</button>
+    <button class="filter-btn" onclick="filterGallery('graphic', this)">Graphic Design</button>
+    <button class="filter-btn" onclick="filterGallery('art', this)">Art & Decoration</button>
+  </div>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-item" data-category="photography">
+      <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1000" alt="Professional photography">
+      <div class="gallery-caption">
+        <h3>Creative Photography</h3>
+        <p>Photography & Visual Stories</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-category="fashion">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1000" alt="Fashion design">
+      <div class="gallery-caption">
+        <h3>Fashion & Style</h3>
+        <p>Clothing Design & Creativity</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-category="graphic">
+      <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1000" alt="Graphic design">
+      <div class="gallery-caption">
+        <h3>Graphic Creations</h3>
+        <p>Visual Identity & Design</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-category="art">
+      <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000" alt="Fine art">
+      <div class="gallery-caption">
+        <h3>Fine Art</h3>
+        <p>Artistic Expression</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-category="photography">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000" alt="Creative outdoor photography">
+      <div class="gallery-caption">
+        <h3>Outdoor Photography</h3>
+        <p>Capturing Beautiful Moments</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-category="art">
+      <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=1000" alt="Modern artwork">
+      <div class="gallery-caption">
+        <h3>Modern Artwork</h3>
+        <p>Art & Interior Inspiration</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Have a Creative Project?</h2>
+  <p>
+    Let us turn your ideas into something beautiful.
+    Contact our studio and tell us what you have in mind.
+  </p>
+  <a href="contact.html">Start Your Project</a>
+</section>
+
+<footer>
+  <p>© 2026 SANO ART STUDIO. All Rights Reserved.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+
+  function filterGallery(category, button) {
+    const items = document.querySelectorAll(".gallery-item");
+    const buttons = document.querySelectorAll(".filter-btn");
+
+    buttons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    items.forEach(item => {
+      if (category === "all" || item.dataset.category === category) {
+        item.classList.remove("hide");
+      } else {
+        item.classList.add("hide");
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
