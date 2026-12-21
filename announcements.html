@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements | SANO ART STUDIO</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #080808;
+      color: #fff;
+    }
+
+    header {
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #101010;
+      border-bottom: 1px solid #292929;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: #d62c91; }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    nav a:hover,
+    nav a.active { color: #e13a9d; }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 340px;
+      padding: 80px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.88)),
+        url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600') center/cover;
+    }
+
+    .hero small {
+      color: #e13a9d;
+      letter-spacing: 5px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 62px);
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: #ccc;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .section { padding: 65px 7%; }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .heading small {
+      color: #e13a9d;
+      letter-spacing: 4px;
+      font-weight: 700;
+    }
+
+    .heading h2 {
+      font-size: 32px;
+      margin: 12px 0;
+    }
+
+    .heading p {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .announcement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .announcement {
+      background: #141414;
+      border: 1px solid #292929;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .announcement:hover {
+      transform: translateY(-5px);
+      border-color: #d62c91;
+    }
+
+    .announcement img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .announcement-info { padding: 22px; }
+
+    .tag {
+      display: inline-block;
+      color: #e13a9d;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .announcement h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .announcement p {
+      color: #aaa;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .date {
+      display: block;
+      margin-top: 18px;
+      color: #777;
+      font-size: 10px;
+    }
+
+    .subscribe {
+      margin: 10px 7% 70px;
+      padding: 55px 25px;
+      text-align: center;
+      background: #151515;
+      border: 1px solid #333;
+      border-radius: 8px;
+    }
+
+    .subscribe h2 {
+      font-size: 27px;
+      margin-bottom: 15px;
+    }
+
+    .subscribe p {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .subscribe a {
+      display: inline-block;
+      padding: 13px 27px;
+      background: #d62c91;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #101010;
+      border-top: 1px solid #292929;
+      color: #888;
+      font-size: 11px;
+    }
+
+    @media(max-width: 900px) {
+      .announcement-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 650px) {
+      header { padding: 18px 5%; }
+
+      .menu-btn { display: block; }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #101010;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+        border-bottom: 1px solid #333;
+      }
+
+      nav.show { display: flex; }
+
+      .announcement-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section { padding: 50px 5%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SANO <span>ART STUDIO</span></div>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="shop.html">Shop</a>
+    <a href="announcements.html" class="active">Announcements</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <small>STAY CONNECTED</small>
+  <h1>ANNOUNCEMENTS</h1>
+  <p>
+    Stay informed about our latest news, special offers,
+    creative events and important updates from SANO ART STUDIO.
+  </p>
+</section>
+
+<section class="section">
+
+  <div class="heading">
+    <small>WHAT'S NEW</small>
+    <h2>Latest Updates</h2>
+    <p>Discover what's happening at SANO ART STUDIO.</p>
+  </div>
+
+  <div class="announcement-grid">
+
+    <article class="announcement">
+      <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1000" alt="Studio news">
+      <div class="announcement-info">
+        <span class="tag">STUDIO NEWS</span>
+        <h3>Welcome to SANO ART STUDIO</h3>
+        <p>
+          We are excited to share our creative world with you.
+          Explore our services, artistic work and product collections.
+        </p>
+        <span class="date">Latest Studio Update</span>
+      </div>
+    </article>
+
+    <article class="announcement">
+      <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1000" alt="Photography">
+      <div class="announcement-info">
+        <span class="tag">PHOTOGRAPHY</span>
+        <h3>Photography Services</h3>
+        <p>
+          Discover our photography and framing services.
+          Contact the studio to discuss your photography project.
+        </p>
+        <span class="date">Studio Services Update</span>
+      </div>
+    </article>
+
+    <article class="announcement">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1000" alt="Fashion">
+      <div class="announcement-info">
+        <span class="tag">FASHION & DESIGN</span>
+        <h3>Creative Fashion Ideas</h3>
+        <p>
+          Explore fashion inspiration and clothing design
+          possibilities with our creative studio.
+        </p>
+        <span class="date">Creative Update</span>
+      </div>
+    </article>
+
+    <article class="announcement">
+      <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1000" alt="Graphic design">
+      <div class="announcement-info">
+        <span class="tag">CREATIVE DESIGN</span>
+        <h3>Graphic Design Projects</h3>
+        <p>
+          We welcome creative design ideas for personal
+          projects and business visual identities.
+        </p>
+        <span class="date">Design Update</span>
+      </div>
+    </article>
+
+    <article class="announcement">
+      <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000" alt="Art and decoration">
+      <div class="announcement-info">
+        <span class="tag">ART & DECORATION</span>
+        <h3>Bring Art Into Your Space</h3>
+        <p>
+          Discover artistic inspiration and decoration
+          ideas that bring personality to your environment.
+        </p>
+        <span class="date">Art Update</span>
+      </div>
+    </article>
+
+    <article class="announcement">
+      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000" alt="Contact the studio">
+      <div class="announcement-info">
+        <span class="tag">IMPORTANT UPDATE</span>
+        <h3>Get in Touch With Our Studio</h3>
+        <p>
+          Have a question or a creative project?
+          Contact us to discuss your ideas and requirements.
+        </p>
+        <span class="date">Customer Information</span>
+      </div>
+    </article>
+
+  </div>
+
+</section>
+
+<section class="subscribe">
+  <h2>Have Questions About Our Updates?</h2>
+  <p>
+    Contact SANO ART STUDIO for more information about
+    our services, products and upcoming activities.
+  </p>
+  <a href="contact.html">Contact Our Studio</a>
+</section>
+
+<footer>
+  <p>© 2026 SANO ART STUDIO. All Rights Reserved.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>
