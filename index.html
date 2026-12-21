@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101014">
 <title>SANO ART STUDIO</title>
+
 <style>
 :root {
   --bg:#101014;
@@ -16,76 +17,260 @@
   --pink:#d72d83;
   --silver:#c9c9d0;
 }
+
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
+
 body{
-  margin:0;background:var(--bg);color:var(--white);
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
   font:15px/1.6 Arial,sans-serif;
 }
+
 a{text-decoration:none;color:inherit}
-.wrap{width:min(1120px,91%);margin:auto}
+
+.wrap{
+  width:min(1120px,91%);
+  margin:auto;
+}
+
 header{
-  position:sticky;top:0;z-index:20;
-  background:#101014ed;border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#101014ed;
+  border-bottom:1px solid var(--line);
 }
+
 nav{
-  min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:15px;
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
 }
-.logo{font-weight:900;letter-spacing:2px;font-size:19px}
+
+.logo{
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:19px;
+}
+
 .logo span{color:var(--pink)}
-.navlinks{display:flex;gap:18px;font-size:13px;color:#ddd}
+
+.navlinks{
+  display:flex;
+  gap:18px;
+  font-size:13px;
+  color:#ddd;
+}
+
 .navlinks a:hover{color:var(--pink)}
+
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:11px 18px;border:1px solid var(--silver);
-  border-radius:5px;color:white;background:transparent;
-  font-weight:bold;cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:11px 18px;
+  border:1px solid var(--silver);
+  border-radius:5px;
+  color:white;
+  background:transparent;
+  font-weight:bold;
+  cursor:pointer;
 }
-.btn.primary{background:var(--silver);color:#111}
+
+.btn.primary{
+  background:var(--silver);
+  color:#111;
+}
+
 .menuBtn{display:none}
+
 .hero{
-  min-height:620px;display:grid;grid-template-columns:1fr 1fr;
-  align-items:center;gap:45px;padding:65px 0;
+  min-height:620px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:45px;
+  padding:65px 0;
 }
-.eyebrow{color:var(--pink);font-size:11px;letter-spacing:3px;font-weight:800}
-h1{font-size:clamp(48px,6vw,78px);line-height:1;letter-spacing:-2px;margin:18px 0}
+
+.eyebrow{
+  color:var(--pink);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:800;
+}
+
+h1{
+  font-size:clamp(48px,6vw,78px);
+  line-height:1;
+  letter-spacing:-2px;
+  margin:18px 0;
+}
+
 h1 span{color:#aaaab4}
-.lead{color:var(--muted);font-size:17px;max-width:470px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.heroart{height:420px;border-radius:12px;overflow:hidden;position:relative;border:1px solid #55515c}
-.heroart img{width:100%;height:100%;object-fit:cover}
-.heroart:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10101477,transparent)}
-.heroart strong{position:absolute;z-index:2;left:22px;bottom:22px;font-size:48px;letter-spacing:5px;line-height:1}
-.heroart strong span{color:var(--pink)}
-.quicklinks{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:10px 0 75px}
-.quicklink{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:20px;transition:.2s}
-.quicklink:hover{border-color:var(--pink);transform:translateY(-3px)}
-.quicklink h3{margin:0 0 5px}
-.quicklink p{margin:0;color:var(--muted);font-size:13px}
-.arrow{color:var(--pink);font-size:20px;margin-top:10px;display:block}
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:850px){
-  .navlinks{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:#19191f;flex-direction:column;border-bottom:1px solid var(--line)}
-  .menuBtn{display:inline-flex}
-  .hero{grid-template-columns:1fr;padding:50px 0}
-  .heroart{height:320px}
-  .quicklinks{grid-template-columns:repeat(2,1fr)}
+
+.lead{
+  color:var(--muted);
+  font-size:17px;
+  max-width:470px;
 }
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
+}
+
+.heroart{
+  height:420px;
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+  border:1px solid #55515c;
+}
+
+.heroart img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.heroart:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#10101477,transparent);
+}
+
+.heroart strong{
+  position:absolute;
+  z-index:2;
+  left:22px;
+  bottom:22px;
+  font-size:48px;
+  letter-spacing:5px;
+  line-height:1;
+}
+
+.heroart strong span{color:var(--pink)}
+
+.quicklinks{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  padding:10px 0 75px;
+}
+
+.quicklink{
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:8px;
+  padding:20px;
+  transition:.2s;
+}
+
+.quicklink:hover{
+  border-color:var(--pink);
+  transform:translateY(-3px);
+}
+
+.quicklink h3{margin:0 0 5px}
+
+.quicklink p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.arrow{
+  color:var(--pink);
+  font-size:20px;
+  margin-top:10px;
+  display:block;
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:25px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer .wrap{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.admin-link{
+  margin-left:15px;
+  color:var(--pink);
+  font-size:12px;
+  font-weight:bold;
+  transition:.2s;
+}
+
+.admin-link:hover{
+  color:white;
+  text-decoration:underline;
+}
+
+@media(max-width:850px){
+
+  .navlinks{
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    right:0;
+    padding:20px;
+    background:#19191f;
+    flex-direction:column;
+    border-bottom:1px solid var(--line);
+  }
+
+  .menuBtn{display:inline-flex}
+
+  .hero{
+    grid-template-columns:1fr;
+    padding:50px 0;
+  }
+
+  .heroart{height:320px}
+
+  .quicklinks{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
 @media(max-width:520px){
+
   .quicklinks{grid-template-columns:1fr}
+
   .heroart{height:260px}
+
   .logo{font-size:15px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="wrap">
 <nav>
-  <a href="index.html" class="logo">SANO <span>ART STUDIO</span></a>
+
+  <a href="index.html" class="logo">
+    SANO <span>ART STUDIO</span>
+  </a>
+
   <div class="navlinks" id="navlinks">
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
@@ -95,82 +280,131 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a href="announcements.html">Announcements</a>
     <a href="contact.html">Contact</a>
   </div>
-  <button class="btn menuBtn" onclick="toggleMenu()">Menu</button>
+
+  <button class="btn menuBtn" onclick="toggleMenu()">
+    Menu
+  </button>
+
 </nav>
 </div>
 </header>
 
 <main>
 <div class="wrap">
+
 <section class="hero">
+
   <div>
-    <div class="eyebrow">ART · QUALITY · CREATIVITY</div>
-    <h1>SANO ART<br><span>STUDIO.</span></h1>
+    <div class="eyebrow">
+      ART · QUALITY · CREATIVITY
+    </div>
+
+    <h1>
+      SANO ART<br>
+      <span>STUDIO.</span>
+    </h1>
+
     <p class="lead">
       We turn your ideas into beautiful creations through
       photography, fashion, graphic design and artistic decoration.
       Creativity and quality define everything we do.
     </p>
+
     <div class="actions">
-      <a href="services.html" class="btn primary">Explore Services</a>
-      <a href="contact.html" class="btn">Contact Us</a>
+      <a href="services.html" class="btn primary">
+        Explore Services
+      </a>
+
+      <a href="contact.html" class="btn">
+        Contact Us
+      </a>
     </div>
   </div>
 
   <div class="heroart">
-    <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1200"
-         alt="Creative art and photography">
-    <strong>SANO<br><span>ART</span></strong>
+    <img
+      src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1200"
+      alt="Creative art and photography"
+    >
+
+    <strong>
+      SANO<br>
+      <span>ART</span>
+    </strong>
   </div>
+
 </section>
 
 <section class="quicklinks">
+
   <a href="services.html" class="quicklink">
     <h3>Our Services</h3>
     <p>Discover the creative services we offer.</p>
     <span class="arrow">→</span>
   </a>
+
   <a href="gallery.html" class="quicklink">
     <h3>Gallery</h3>
     <p>Explore our collection of photographs and artwork.</p>
     <span class="arrow">→</span>
   </a>
+
   <a href="portfolio.html" class="quicklink">
     <h3>Our Portfolio</h3>
     <p>Discover selected projects from our studio.</p>
     <span class="arrow">→</span>
   </a>
+
   <a href="shop.html" class="quicklink">
     <h3>Shop</h3>
     <p>Browse our products and creative pieces.</p>
     <span class="arrow">→</span>
   </a>
+
   <a href="announcements.html" class="quicklink">
     <h3>Announcements</h3>
     <p>Stay updated with our latest news and offers.</p>
     <span class="arrow">→</span>
   </a>
+
   <a href="contact.html" class="quicklink">
     <h3>Contact Us</h3>
     <p>Get in touch and let's create something special.</p>
     <span class="arrow">→</span>
   </a>
+
 </section>
 </div>
 </main>
 
 <footer>
 <div class="wrap">
-  <span>© 2026 SANO ART STUDIO. All rights reserved.</span>
-  <span>Creativity with distinction.</span>
+
+  <span>
+    © 2026 SANO ART STUDIO. All rights reserved.
+  </span>
+
+  <span>
+    Creativity with distinction.
+
+    <a href="admin.html" class="admin-link">
+      Admin Login
+    </a>
+  </span>
+
 </div>
 </footer>
 
 <script>
 function toggleMenu(){
-  const menu=document.getElementById("navlinks");
-  menu.style.display=menu.style.display==="flex"?"none":"flex";
+
+  const menu = document.getElementById("navlinks");
+
+  menu.style.display =
+    menu.style.display === "flex" ? "none" : "flex";
+
 }
 </script>
+
 </body>
 </html>
