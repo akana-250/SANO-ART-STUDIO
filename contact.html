@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Contact & Booking | SANO ART STUDIO</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #121212;
+      --silver: #e8e8e8;
+      --muted: #a5a5a5;
+      --accent: #d52b91;
+      --border: rgba(255,255,255,.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--silver);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8,8,8,.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #ccc;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    nav a:hover, nav a.active { color: var(--accent); }
+
+    .hero {
+      padding: 85px 5% 65px;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.92)),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 65px);
+      margin: 15px 0;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #ccc;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 65px 5%;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1.4fr .8fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .form-card, .info-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 30px;
+    }
+
+    h2 { font-size: 25px; margin-bottom: 8px; }
+
+    .subtext {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .form-group { margin-bottom: 19px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      background: #090909;
+      color: white;
+      border: 1px solid #333;
+      border-radius: 8px;
+      outline: none;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    input[type="file"] { padding: 12px; }
+
+    .file-help {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
+    .selected-file {
+      color: var(--accent);
+      font-size: 13px;
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .btn {
+      display: inline-block;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: white;
+      padding: 15px 25px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .3s;
+      font-size: 14px;
+    }
+
+    .btn:hover {
+      background: #ae1d75;
+      transform: translateY(-2px);
+    }
+
+    .btn-submit { width: 100%; }
+
+    .info-card { margin-bottom: 18px; }
+
+    .info-icon {
+      color: var(--accent);
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .info-card h3 { margin-bottom: 7px; }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .notice {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border: 1px solid rgba(213,43,145,.5);
+      border-radius: 8px;
+      background: rgba(213,43,145,.08);
+      color: #f3c6e1;
+      font-size: 13px;
+    }
+
+    .product-notice {
+      display: none;
+      margin-bottom: 20px;
+      padding: 14px;
+      background: rgba(213,43,145,.08);
+      border: 1px solid rgba(213,43,145,.35);
+      border-radius: 8px;
+      color: #f3c6e1;
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 5%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media(max-width: 800px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .nav { flex-direction: column; }
+      nav { justify-content: center; gap: 13px; }
+      .form-card, .info-card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">SANO <span>ART</span> STUDIO</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="shop.html">Shop</a>
+      <a href="announcements.html">News</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Let's Create Something Special</div>
+  <h1>Contact & Booking</h1>
+  <p>
+    Tell us about your idea, project or order. Our studio is ready to help
+    bring your creative vision to life.
+  </p>
+</section>
+
+<main class="container">
+  <div class="contact-layout">
+
+    <section class="form-card">
+      <h2>Send a Booking Request</h2>
+      <p class="subtext">Complete the form below with your project details.</p>
+
+      <div class="product-notice" id="productNotice">
+        You are requesting information about:
+        <strong id="productName"></strong>
+      </div>
+
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" name="fullName"
+                 placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone"
+                 placeholder="Enter your phone number" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address (Optional)</label>
+          <input type="email" id="email" name="email"
+                 placeholder="Enter your email address">
+        </div>
+
+        <div class="form-group">
+          <label for="service">Choose a Service *</label>
+          <select id="service" name="service" required>
+            <option value="">Select a service</option>
+            <option>Photos & Frames</option>
+            <option>Clothing Design</option>
+            <option>Graphic Design</option>
+            <option>Art & Decoration</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Project Description *</label>
+          <textarea id="description" name="description"
+            placeholder="Describe what you need, including any important details..."
+            required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="referenceImage">Upload a Reference Image (Optional)</label>
+          <input type="file" id="referenceImage" name="referenceImage"
+                 accept="image/*">
+          <p class="file-help">Choose an image that helps explain your idea.</p>
+          <p class="selected-file" id="fileName"></p>
+        </div>
+
+        <button type="submit" class="btn btn-submit">
+          Submit Booking Request
+        </button>
+
+        <div class="notice" id="formNotice" role="status">
+          Your form has been checked. Online submission is not enabled yet.
+          Your request has not been sent to the studio. The connection will
+          be activated during the website integration stage.
+        </div>
+      </form>
+    </section>
+
+    <aside>
+      <div class="info-card">
+        <div class="info-icon">✦</div>
+        <h3>Creative Services</h3>
+        <p>
+          From photography and fashion to graphic design and decoration,
+          we help turn ideas into creative results.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">◈</div>
+        <h3>Custom Orders</h3>
+        <p>
+          Every project is different. Share your requirements so we can
+          understand your vision.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">✧</div>
+        <h3>Payments</h3>
+        <p>
+          Payment options, including MTN Mobile Money and Airtel Money,
+          will be displayed once payment integration is configured.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">◆</div>
+        <h3>Studio Location</h3>
+        <p>
+          Studio contact details and location will be added here when
+          the official information is provided.
+        </p>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 SANO ART STUDIO. All Rights Reserved.
+</footer>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const product = params.get("product");
+
+  if (product) {
+    const notice = document.getElementById("productNotice");
+    document.getElementById("productName").textContent = product;
+    notice.style.display = "block";
+
+    document.getElementById("description").value =
+      "I am interested in ordering: " + product + ". Please provide more information.";
+  }
+
+  document.getElementById("referenceImage").addEventListener("change", function () {
+    const file = this.files[0];
+    document.getElementById("fileName").textContent =
+      file ? "Selected file: " + file.name : "";
+  });
+
+  document.getElementById("bookingForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const fileInput = document.getElementById("referenceImage");
+    const file = fileInput.files[0];
+
+    if (file && !file.type.startsWith("image/")) {
+      alert("Please select a valid image file.");
+      return;
+    }
+
+    if (file && file.size > 5 * 1024 * 1024) {
+      alert("Please select an image smaller than 5 MB.");
+      return;
+    }
+
+    document.getElementById("formNotice").style.display = "block";
+  });
+</script>
+
+</body>
+</html>
