@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<title>Our Services | SANO ART STUDIO</title>
+
+<style>
+:root{
+  --bg:#101014;
+  --surface:#19191f;
+  --line:#383840;
+  --white:#f2f2f4;
+  --muted:#aaaab4;
+  --pink:#d72d83;
+  --silver:#c9c9d0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font:15px/1.6 Arial,sans-serif;
+}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1120px,91%);margin:auto}
+
+header{
+  position:sticky;top:0;z-index:20;
+  background:#101014ed;border-bottom:1px solid var(--line);
+}
+nav{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.logo{font-weight:900;letter-spacing:2px;font-size:19px}
+.logo span{color:var(--pink)}
+.navlinks{display:flex;gap:17px;font-size:13px;color:#ddd}
+.navlinks a:hover{color:var(--pink)}
+.btn{
+  display:inline-flex;justify-content:center;align-items:center;
+  padding:10px 17px;border:1px solid var(--silver);
+  border-radius:5px;background:transparent;color:white;
+  font-weight:bold;
+}
+.btn.primary{background:var(--silver);color:#111}
+.menuBtn{display:none}
+
+.pageIntro{
+  padding:75px 0 45px;text-align:center;
+  max-width:760px;margin:auto;
+}
+.eyebrow{
+  color:var(--pink);font-size:11px;
+  letter-spacing:3px;font-weight:800;
+}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.1;margin:12px 0}
+.muted{color:var(--muted)}
+
+.services{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:22px;padding-bottom:80px;
+}
+.service{
+  overflow:hidden;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;
+}
+.service img{
+  width:100%;height:280px;object-fit:cover;display:block;
+}
+.serviceInfo{padding:24px}
+.serviceInfo h2{font-size:24px;margin:0 0 10px}
+.serviceInfo p{color:var(--muted);min-height:50px}
+.serviceNumber{
+  color:var(--pink);font-size:11px;
+  letter-spacing:2px;font-weight:bold;
+}
+.serviceInfo .btn{margin-top:12px}
+.service:hover{border-color:var(--pink)}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:25px 0;color:var(--muted);font-size:13px;
+}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:850px){
+  .navlinks{
+    display:none;position:absolute;top:76px;left:0;right:0;
+    padding:20px;background:#19191f;flex-direction:column;
+  }
+  .menuBtn{display:inline-flex}
+}
+@media(max-width:600px){
+  .services{grid-template-columns:1fr}
+  .service img{height:230px}
+  .pageIntro{padding:50px 0 30px}
+  .logo{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap">
+<nav>
+<a href="index.html" class="logo">SANO <span>ART STUDIO</span></a>
+
+<div class="navlinks" id="navlinks">
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="portfolio.html">Portfolio</a>
+<a href="shop.html">Shop</a>
+<a href="announcements.html">Announcements</a>
+<a href="contact.html">Contact</a>
+</div>
+
+<button class="btn menuBtn" onclick="toggleMenu()">Menu</button>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="pageIntro">
+<div class="eyebrow">WHAT WE DO</div>
+<h1>Our Creative Services</h1>
+<p class="muted">
+We bring your ideas to life through creativity, quality
+and attention to every detail. Discover our services.
+</p>
+</section>
+
+<section class="services">
+
+<article class="service">
+<img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1000" alt="Photography">
+<div class="serviceInfo">
+<div class="serviceNumber">01 / PHOTOGRAPHY</div>
+<h2>Photos & Frames</h2>
+<p>
+Professional photography, photo printing and
+beautiful custom frames for your special memories.
+</p>
+<a href="contact.html" class="btn primary">Book This Service</a>
+</div>
+</article>
+
+<article class="service">
+<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1000" alt="Fashion design">
+<div class="serviceInfo">
+<div class="serviceNumber">02 / FASHION</div>
+<h2>Clothing Design</h2>
+<p>
+Custom clothing prints, lettering, personalized
+designs and creative fashion ideas.
+</p>
+<a href="contact.html" class="btn primary">Book This Service</a>
+</div>
+</article>
+
+<article class="service">
+<img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1000" alt="Graphic design">
+<div class="serviceInfo">
+<div class="serviceNumber">03 / GRAPHICS</div>
+<h2>Graphic Design</h2>
+<p>
+Professional logos, flyers, posters, business
+branding and creative visual designs.
+</p>
+<a href="contact.html" class="btn primary">Book This Service</a>
+</div>
+</article>
+
+<article class="service">
+<img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000" alt="Art and decoration">
+<div class="serviceInfo">
+<div class="serviceNumber">04 / ART & SPACE</div>
+<h2>Art & Decoration</h2>
+<p>
+Creative artwork and beautiful decorations
+for homes, offices and special events.
+</p>
+<a href="contact.html" class="btn primary">Book This Service</a>
+</div>
+</article>
+
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 SANO ART STUDIO. All rights reserved.</span>
+<span>Creativity with distinction.</span>
+</div>
+</footer>
+
+<script>
+function toggleMenu(){
+  const menu=document.getElementById("navlinks");
+  menu.style.display=menu.style.display==="flex"?"none":"flex";
+}
+</script>
+
+</body>
+</html>
