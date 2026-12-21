@@ -1,145 +1,450 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="rw">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101014">
-<title>SANO ART STUDIO</title>
-<meta name="description" content="SANO ART STUDIO — Photos & Frames, Clothing Design, Graphic Design and Art & Decoration.">
+<title>SANO ART STUDIO | Ubuhanzi n'Ubwiza</title>
+<meta name="description" content="SANO ART STUDIO: Amafoto, imideli, graphic design n'imitako.">
+
 <style>
-:root{--bg:#101014;--surface:#19191f;--surface2:#222229;--line:#383840;--white:#f2f2f4;--muted:#aaaab4;--pink:#d72d83;--silver:#c9c9d0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.6 Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1120px,91%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:#101014ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav{height:76px;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:900;letter-spacing:2px;font-size:19px}.logo span{color:var(--pink)}.navlinks{display:flex;gap:25px;color:#d3d3d8;font-size:14px}.navlinks a:hover{color:var(--pink)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--silver);border-radius:5px;padding:11px 18px;font-weight:750;cursor:pointer;background:transparent;color:var(--white)}.btn.primary{background:var(--silver);color:#111;border-color:var(--silver)}.btn.pink{background:var(--pink);border-color:var(--pink);color:white}.btn.small{padding:7px 11px;font-size:13px}.btn:hover{filter:brightness(1.12)}.menuBtn{display:none}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:78px 0 84px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--pink);font-weight:800}h1{font-size:clamp(44px,6vw,78px);line-height:.99;letter-spacing:-2px;margin:17px 0}.hero h1 span{color:#a8a8b1}.lead{font-size:17px;color:var(--muted);max-width:520px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.heroart{height:410px;border:1px solid #55515c;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 28%,#78385f 0,transparent 34%),radial-gradient(ellipse at 25% 75%,#555560 0,transparent 37%),linear-gradient(135deg,#292932,#101014 70%)}.heroart:before,.heroart:after{content:"";position:absolute;border:1px solid #d6d6dc55;width:76%;height:55%;border-radius:50%;transform:rotate(-28deg)}.heroart:after{width:55%;height:80%;transform:rotate(35deg)}.heroart strong{font-size:clamp(48px,7vw,82px);letter-spacing:7px;text-align:center;line-height:1.1;z-index:1;text-shadow:0 8px 35px #000}.heroart strong span{color:var(--pink)}
-section.content{padding:72px 0;border-top:1px solid var(--line)}.sectionHead{max-width:650px;margin-bottom:30px}h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:9px 0}.muted{color:var(--muted)}.services{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.service,.tile,.product,.adCard{background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden}.service{padding:22px;min-height:180px}.service .n{color:var(--pink);font-size:11px;letter-spacing:2px;font-weight:800}.service h3{margin:18px 0 6px}.service p{margin:0;color:var(--muted);font-size:14px}
-.announcements{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.adCard{padding:22px;background:linear-gradient(120deg,#2a1b28,#19191f 75%);border-color:#633653}.adCard .tag{color:#f08ac0;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.adCard h3{font-size:22px;margin:7px 0}.gallery,.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile img,.product img{width:100%;height:220px;object-fit:cover;display:block;background:#25252c}.tile .info,.product .info{padding:15px}.tile h3,.product h3{margin:0 0 4px;font-size:17px}.product .price{color:#f08ac0;font-weight:800}.empty{border:1px dashed #555560;border-radius:8px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}
-.contactGrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}.contactBox{background:var(--surface);border:1px solid var(--line);padding:25px;border-radius:9px}.contactBox p{color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}.adminLink{color:#777782;font-size:12px}
-.overlay{position:fixed;inset:0;background:#000b;z-index:50;display:none;overflow:auto;padding:25px}.overlay.open{display:block}.modal{width:min(980px,100%);margin:3vh auto;background:#17171d;border:1px solid var(--line);border-radius:12px;padding:24px}.modalHead{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:15px}.modalHead h2{font-size:25px;margin:0}.close{background:none;color:white;border:1px solid var(--line);border-radius:5px;padding:7px 12px;cursor:pointer}.loginBox{max-width:420px;margin:40px auto}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:#d0d0d6}.field input,.field textarea,.field select{width:100%;background:#101014;border:1px solid #45454f;color:white;padding:11px;border-radius:5px}.field textarea{min-height:85px;resize:vertical}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:transparent;color:#ddd;padding:9px 13px;border-radius:5px;cursor:pointer}.tab.active{background:var(--pink);border-color:var(--pink);color:#fff}.adminPanel{display:none}.adminPanel.active{display:block}.adminGrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.itemList{display:grid;gap:9px;margin-top:18px}.adminItem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#222229;border:1px solid var(--line);border-radius:6px}.adminItem small{color:var(--muted);display:block}.status{margin:12px 0;color:#f08ac0;font-size:13px;min-height:20px}.hint{color:var(--muted);font-size:12px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 0}.heroart{height:270px}.services{grid-template-columns:repeat(2,1fr)}.gallery,.products{grid-template-columns:repeat(2,1fr)}.contactGrid{grid-template-columns:1fr}.navlinks{display:none}.menuBtn{display:inline-flex}.announcements{grid-template-columns:1fr}}
-@media(max-width:480px){.services,.gallery,.products,.adminGrid{grid-template-columns:1fr}.tile img,.product img{height:210px}.modal{padding:16px}.overlay{padding:10px}}
+:root {
+  --bg:#101014;
+  --surface:#19191f;
+  --line:#383840;
+  --white:#f2f2f4;
+  --muted:#aaaab4;
+  --pink:#d72d83;
+  --silver:#c9c9d0;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font:15px/1.6 Arial,sans-serif;
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+.wrap {width:min(1120px,91%);margin:auto}
+
+/* HEADER */
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#101014ed;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+nav {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.logo {
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:19px;
+}
+.logo span {color:var(--pink)}
+.navlinks {
+  display:flex;
+  gap:20px;
+  color:#d3d3d8;
+  font-size:13px;
+}
+.navlinks a:hover {color:var(--pink)}
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--silver);
+  border-radius:5px;
+  padding:11px 18px;
+  font-weight:750;
+  background:transparent;
+  color:var(--white);
+}
+.btn.primary {
+  background:var(--silver);
+  color:#111;
+}
+.btn.pink {
+  background:var(--pink);
+  border-color:var(--pink);
+  color:white;
+}
+.menuBtn {display:none}
+
+/* HERO */
+.hero {
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:45px;
+  align-items:center;
+  padding:75px 0 85px;
+}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:3px;
+  color:var(--pink);
+  font-weight:800;
+}
+h1 {
+  font-size:clamp(45px,6vw,78px);
+  line-height:1;
+  letter-spacing:-2px;
+  margin:18px 0;
+}
+h1 span {color:#a8a8b1}
+.lead {
+  font-size:17px;
+  color:var(--muted);
+  max-width:520px;
+}
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+.heroart {
+  height:420px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #55515c;
+  border-radius:12px;
+  background:#25252c;
+}
+.heroart img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.heroart:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#10101488,transparent);
+}
+.heroart strong {
+  position:absolute;
+  z-index:2;
+  left:20px;
+  bottom:20px;
+  font-size:55px;
+  line-height:1;
+  letter-spacing:5px;
+}
+.heroart strong span {color:var(--pink)}
+
+/* SECTIONS */
+section.content {
+  padding:70px 0;
+  border-top:1px solid var(--line);
+}
+.sectionHead {
+  max-width:650px;
+  margin-bottom:30px;
+}
+h2 {
+  font-size:clamp(30px,4vw,44px);
+  line-height:1.1;
+  margin:9px 0;
+}
+.muted {color:var(--muted)}
+
+/* SERVICES */
+.services {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.service {
+  padding:22px;
+  min-height:190px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+.service .n {
+  color:var(--pink);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+.service h3 {margin:18px 0 6px}
+.service p {margin:0;color:var(--muted);font-size:14px}
+
+/* WORK IMAGES */
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.tile {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:9px;
+  overflow:hidden;
+}
+.tile img {
+  width:100%;
+  height:230px;
+  display:block;
+  object-fit:cover;
+}
+.tile .info {padding:15px}
+.tile h3 {margin:0 0 5px}
+.tile p {color:var(--muted);margin:0;font-size:13px}
+
+/* CONTACT */
+.contactGrid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+.contactBox {
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:25px;
+  border-radius:9px;
+}
+.contactBox p {color:var(--muted)}
+
+/* FOOTER */
+footer {
+  border-top:1px solid var(--line);
+  padding:25px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+footer .wrap {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+/* MOBILE */
+@media(max-width:850px) {
+  .navlinks {
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    right:0;
+    padding:20px;
+    background:#19191f;
+    flex-direction:column;
+    border-bottom:1px solid var(--line);
+  }
+  .menuBtn {display:inline-flex}
+  .hero {grid-template-columns:1fr;padding:50px 0}
+  .heroart {height:320px}
+  .services {grid-template-columns:repeat(2,1fr)}
+  .contactGrid {grid-template-columns:1fr}
+}
+@media(max-width:520px) {
+  .services,.gallery {grid-template-columns:1fr}
+  .heroart {height:260px}
+  .heroart strong {font-size:42px}
+  nav {gap:8px}
+  .logo {font-size:15px}
+}
 </style>
 </head>
-<body>
-<header><div class="wrap"><nav>
-<a class="logo" href="#home">SANO <span>ART STUDIO</span></a>
-<div class="navlinks"><a href="#services">Services</a><a href="#announcements">Announcements</a><a href="#portfolio">Portfolio</a><a href="#gallery">Gallery</a><a href="#shop">Shop</a><a href="#contact">Contact</a></div>
-<button class="btn small menuBtn" onclick="document.querySelector('.navlinks').style.display=document.querySelector('.navlinks').style.display==='flex'?'none':'flex'">Menu</button>
-<button class="btn small" onclick="openAdmin()">Admin</button>
-</nav></div></header>
-<main><div class="wrap">
-<section class="hero" id="home">
-<div><div class="eyebrow">Creative studio · Rwanda</div><h1>CREATIVITY.<br><span>QUALITY.</span><br>STYLE.</h1>
-<p class="lead">Duhindura ibitekerezo byawe ibihangano byiza. Photography, clothing design, graphic design and creative decoration.</p>
-<div class="actions"><a class="btn primary" href="#services">Explore services</a><a class="btn" href="#contact">Contact us</a></div></div>
-<div class="heroart"><strong>SANO<br><span>ART</span></strong></div>
-</section>
-<section class="content" id="services"><div class="sectionHead"><div class="eyebrow">What we do</div><h2>Our services</h2><p class="muted">Creative solutions, carefully made with attention to detail.</p></div>
-<div class="services">
-<article class="service"><div class="n">01 / IMAGE</div><h3>Photos & Frames</h3><p>Photography, photo printing and beautiful frames.</p></article>
-<article class="service"><div class="n">02 / STYLE</div><h3>Clothing Design</h3><p>Custom clothing prints, lettering and personal designs.</p></article>
-<article class="service"><div class="n">03 / BRAND</div><h3>Graphic Design</h3><p>Logos, flyers, posters and visual identity.</p></article>
-<article class="service"><div class="n">04 / SPACE</div><h3>Art & Decoration</h3><p>Creative artwork and decoration for your space or event.</p></article>
-</div></section>
-<section class="content" id="announcements"><div class="sectionHead"><div class="eyebrow">Studio updates</div><h2>Announcements</h2><p class="muted">Promotions, offers and news from SANO ART STUDIO.</p></div><div class="announcements" id="announcementList"><div class="empty">No announcements yet.</div></div></section>
-<section class="content" id="portfolio"><div class="sectionHead"><div class="eyebrow">Selected work</div><h2>Our portfolio</h2><p class="muted">A selection of creative work from our studio.</p></div><div class="gallery" id="portfolioList"><div class="empty">Portfolio projects will appear here.</div></div></section>
-<section class="content" id="gallery"><div class="sectionHead"><div class="eyebrow">Visual collection</div><h2>Our gallery</h2><p class="muted">Explore photos and creative moments from SANO ART STUDIO.</p></div><div class="gallery" id="galleryList"><div class="empty">Gallery photos will appear here.</div></div></section>
-<section class="content" id="shop"><div class="sectionHead"><div class="eyebrow">Studio shop</div><h2>Featured products</h2><p class="muted">Discover products and creative pieces from our studio.</p></div><div class="products" id="productList"><div class="empty">Products will appear here.</div></div></section>
-<section class="content" id="contact"><div class="contactGrid"><div><div class="eyebrow">Let's create together</div><h2>Have an idea?<br>Let's make it real.</h2><p class="muted">Twandikire tugufashe gushyira igitekerezo cyawe mu bikorwa.</p></div><div class="contactBox"><h3>SANO ART STUDIO</h3><p>Contact details will be added here when you provide the studio's official phone number and email.</p><a class="btn primary" href="mailto:">Email the studio</a></div></div></section>
-</div></main>
-<footer><div class="wrap">© 2026 SANO ART STUDIO <span style="float:right"><a class="adminLink" href="#" onclick="openAdmin();return false">Admin access</a></span></div></footer>
 
-<div class="overlay" id="adminOverlay"><div class="modal">
-<div class="modalHead"><div><div class="eyebrow">Private workspace</div><h2>SANO Admin Dashboard</h2></div><button class="close" onclick="closeAdmin()">Close ✕</button></div>
-<div id="loginView" class="loginBox"><h3>Admin sign in</h3><p class="hint">Sign in with the admin account configured in Supabase.</p>
-<div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="admin@example.com"></div>
-<div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
-<button class="btn pink" onclick="signIn()">Sign in</button><div class="status" id="loginStatus"></div></div>
-<div id="dashboardView" style="display:none">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px"><span class="hint" id="adminIdentity">Signed in</span><button class="btn small" onclick="signOut()">Sign out</button></div>
-<div class="tabs"><button class="tab active" data-tab="portfolioAdmin">Portfolio</button><button class="tab" data-tab="productsAdmin">Products</button><button class="tab" data-tab="adsAdmin">Announcements</button></div>
-<div class="adminPanel active" id="portfolioAdmin"><h3>Add portfolio image</h3><div class="adminGrid"><div class="field"><label>Project title</label><input id="portTitle" placeholder="e.g. Portrait photography"></div><div class="field"><label>Category</label><input id="portCategory" placeholder="Photography, Graphics..."></div></div><div class="field"><label>Choose image</label><input id="portFile" type="file" accept="image/*"></div><button class="btn pink" onclick="addPortfolio()">Publish portfolio item</button><div class="itemList" id="portItems"></div></div>
-<div class="adminPanel" id="productsAdmin"><h3>Add product</h3><div class="adminGrid"><div class="field"><label>Product name</label><input id="prodTitle" placeholder="Product name"></div><div class="field"><label>Price (RWF)</label><input id="prodPrice" type="number" min="0" placeholder="e.g. 15000"></div></div><div class="field"><label>Description</label><textarea id="prodDescription" placeholder="Product details"></textarea></div><div class="field"><label>Product image</label><input id="prodFile" type="file" accept="image/*"></div><button class="btn pink" onclick="addProduct()">Publish product</button><div class="itemList" id="prodItems"></div></div>
-<div class="adminPanel" id="adsAdmin"><h3>Post announcement</h3><div class="field"><label>Announcement title</label><input id="adTitle" placeholder="e.g. Special offer"></div><div class="field"><label>Message</label><textarea id="adBody" placeholder="Write your announcement"></textarea></div><div class="field"><label>Label</label><input id="adLabel" placeholder="Promotion / News / Event"></div><button class="btn pink" onclick="addAnnouncement()">Publish announcement</button><div class="itemList" id="adItems"></div></div>
-<div class="status" id="adminStatus"></div>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#home">SANO <span>ART STUDIO</span></a>
+
+      <div class="navlinks" id="navlinks">
+        <a href="#home">Ahabanza</a>
+        <a href="#services">Serivisi</a>
+        <a href="#portfolio">Imirimo twakoze</a>
+        <a href="#gallery">Amafoto</a>
+        <a href="#contact">Twandikire</a>
+      </div>
+
+      <button class="btn menuBtn" onclick="toggleMenu()">Menu</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- AHABANZA -->
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">UBUHANZI · UBWIZA · UMWIMERERE</div>
+
+    <h1>
+      SANO ART<br>
+      <span>STUDIO.</span>
+    </h1>
+
+    <p class="lead">
+      Duha ubuzima ibitekerezo byawe binyuze mu buhanzi,
+      amafoto meza, imideli, gushushanya no gutaka.
+      Ubwiza n'umwihariko ni byo biranga ibyo dukora.
+    </p>
+
+    <div class="actions">
+      <a class="btn primary" href="#services">Reba serivisi zacu</a>
+      <a class="btn" href="#portfolio">Reba ibyo twakoze</a>
+    </div>
+  </div>
+
+  <div class="heroart">
+    <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1200"
+         alt="Igihangano cy'ubuhanzi">
+    <strong>SANO<br><span>ART</span></strong>
+  </div>
+</section>
+
+<!-- SERIVISI -->
+<section class="content" id="services">
+  <div class="sectionHead">
+    <div class="eyebrow">IBYO DUKORA</div>
+    <h2>Serivisi zacu</h2>
+    <p class="muted">Dukora ibihangano byiza, twita ku bwiza n'utuntu duto.</p>
+  </div>
+
+  <div class="services">
+    <article class="service">
+      <div class="n">01 / AMAFOTO</div>
+      <h3>Amafoto n'Amakadiri</h3>
+      <p>Gufotora, gucapa amafoto no kuyashyira mu makadiri meza.</p>
+    </article>
+
+    <article class="service">
+      <div class="n">02 / IMIDERI</div>
+      <h3>Gutunganya Imyambaro</h3>
+      <p>Gushyira ibishushanyo n'inyandiko ku myambaro.</p>
+    </article>
+
+    <article class="service">
+      <div class="n">03 / DESIGN</div>
+      <h3>Graphic Design</h3>
+      <p>Gukora ama-logo, ibyapa, flyers n'ibirango by'ubucuruzi.</p>
+    </article>
+
+    <article class="service">
+      <div class="n">04 / UBUHANZI</div>
+      <h3>Ubuhanzi n'Imitako</h3>
+      <p>Ibihangano n'imitako byiza byo mu nzu no mu birori.</p>
+    </article>
+  </div>
+</section>
+
+<!-- IMIRIMO TWAKOZE -->
+<section class="content" id="portfolio">
+  <div class="sectionHead">
+    <div class="eyebrow">IBIHANGANO BYACU</div>
+    <h2>Imirimo twakoze</h2>
+    <p class="muted">Dore ingero z'ubuhanzi n'ibikorwa bitandukanye.</p>
+  </div>
+
+  <div class="gallery">
+    <article class="tile">
+      <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800" alt="Igihangano cy'ubugeni">
+      <div class="info">
+        <h3>Ubuhanzi</h3>
+        <p>Ibihangano by'umwimerere.</p>
+      </div>
+    </article>
+
+    <article class="tile">
+      <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800" alt="Ibikoresho byo gufotora">
+      <div class="info">
+        <h3>Ubwiza bw'Amafoto</h3>
+        <p>Gufata amashusho meza.</p>
+      </div>
+    </article>
+
+    <article class="tile">
+      <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=800" alt="Igishushanyo">
+      <div class="info">
+        <h3>Graphic Design</h3>
+        <p>Ibishushanyo n'ibikorwa byo guhanga.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- AMAFOTO -->
+<section class="content" id="gallery">
+  <div class="sectionHead">
+    <div class="eyebrow">AMAFOTO</div>
+    <h2>Reba amafoto yacu</h2>
+    <p class="muted">Aha ni ho hazajya hagaragara amafoto y'ibikorwa bya SANO ART STUDIO.</p>
+  </div>
+
+  <div class="gallery">
+    <article class="tile">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800" alt="Igikorwa cy'ubuhanzi">
+      <div class="info"><h3>Ibikorwa by'ubuhanzi</h3></div>
+    </article>
+
+    <article class="tile">
+      <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800" alt="Gushushanya">
+      <div class="info"><h3>Gushushanya</h3></div>
+    </article>
+
+    <article class="tile">
+      <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800" alt="Guhanga">
+      <div class="info"><h3>Guhanga ibishya</h3></div>
+    </article>
+  </div>
+</section>
+
+<!-- TWANDIKIRE -->
+<section class="content" id="contact">
+  <div class="contactGrid">
+    <div>
+      <div class="eyebrow">DUFATANYE GUKORA</div>
+      <h2>Ufite igitekerezo?<br>Tugishyire mu bikorwa.</h2>
+      <p class="muted">
+        Twandikire tugufashe guhindura igitekerezo cyawe
+        igihangano cyiza kandi cy'umwimerere.
+      </p>
+    </div>
+
+    <div class="contactBox">
+      <h3>SANO ART STUDIO</h3>
+      <p>Amakuru yo kutwandikira azongerwamo nyuma.</p>
+      <a class="btn primary" href="#home">Subira Ahabanza</a>
+    </div>
+  </div>
+</section>
+
 </div>
-</div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 SANO ART STUDIO. Uburenganzira bwose burabitswe.</span>
+    <span>Ubuhanzi bufite umwihariko.</span>
+  </div>
+</footer>
+
 <script>
-/* SETUP: paste your Supabase Project URL and anon/public key below.
-   Never put a service_role key in this public website. */
-const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
-let sb = null, currentUser = null;
-if (window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("sb_publishable_")) {
-  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+function toggleMenu() {
+  const menu = document.getElementById("navlinks");
+  menu.style.display =
+    menu.style.display === "flex" ? "none" : "flex";
 }
-const $ = id => document.getElementById(id);
-function openAdmin(){ $("adminOverlay").classList.add("open"); }
-function closeAdmin(){ $("adminOverlay").classList.remove("open"); }
-function status(msg,id="adminStatus"){ $(id).textContent=msg; }
-function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".adminPanel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active");}));
-async function signIn(){
- if(!sb){status("Supabase ntirashyirwamo. Reba README.txt kugira ngo uyihuze.", "loginStatus");return;}
- status("Signing in...","loginStatus");
- const {data,error}=await sb.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
- if(error){status(error.message,"loginStatus");return;}
- currentUser=data.user;
- const {data:profile,error:profileError}=await sb.from("profiles").select("role").eq("id",currentUser.id).maybeSingle();
- if(profileError||!profile||profile.role!=="admin"){await sb.auth.signOut();currentUser=null;status("Iyi account ntabwo ifite uburenganzira bwa admin.","loginStatus");return;}
- $("loginView").style.display="none";$("dashboardView").style.display="block";$("adminIdentity").textContent=currentUser.email;
- await refreshAll();
-}
-async function signOut(){if(sb)await sb.auth.signOut();currentUser=null;$("dashboardView").style.display="none";$("loginView").style.display="block";status("Wasohotse.","loginStatus");}
-async function uploadImage(file,folder){
- if(!file)throw new Error("Hitamo ifoto mbere yo gukomeza.");
- if(!file.type.startsWith("image/"))throw new Error("Hitamo file y'ifoto.");
- const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase();
- const path=folder+"/"+crypto.randomUUID()+"."+ext;
- const {error}=await sb.storage.from("studio-media").upload(path,file,{cacheControl:"3600",upsert:false});
- if(error)throw error;
- const {data}=sb.storage.from("studio-media").getPublicUrl(path);
- return data.publicUrl;
-}
-async function addPortfolio(){try{status("Saving...");const image_url=await uploadImage($("portFile").files[0],"portfolio");const {error}=await sb.from("portfolio").insert({title:$("portTitle").value.trim(),category:$("portCategory").value.trim(),image_url});if(error)throw error;$("portTitle").value="";$("portCategory").value="";$("portFile").value="";status("Portfolio item published.");await refreshAll();}catch(e){status(e.message);}}
-async function addProduct(){try{status("Saving...");const image_url=await uploadImage($("prodFile").files[0],"products");const {error}=await sb.from("products").insert({name:$("prodTitle").value.trim(),price_rwf:Number($("prodPrice").value),description:$("prodDescription").value.trim(),image_url});if(error)throw error;$("prodTitle").value="";$("prodPrice").value="";$("prodDescription").value="";$("prodFile").value="";status("Product published.");await refreshAll();}catch(e){status(e.message);}}
-async function addAnnouncement(){try{status("Saving...");const {error}=await sb.from("announcements").insert({title:$("adTitle").value.trim(),message:$("adBody").value.trim(),is_active:true});if(error)throw error;$("adTitle").value="";$("adBody").value="";$("adLabel").value="";status("Announcement published.");await refreshAll();}catch(e){status(e.message);}}
-async function removeRow(table,id){if(!confirm("Delete this item?"))return;const {error}=await sb.from(table).delete().eq("id",id);if(error){status(error.message);return;}status("Item deleted.");await refreshAll();}
-function renderAdminList(el,rows,table){$(el).innerHTML=rows.length?rows.map(r=>`<div class="adminItem"><div><strong>${escapeHtml(r.title)}</strong><small>${escapeHtml(r.category||r.label||r.description||"")}</small></div><button class="btn small" onclick="removeRow('${table}','${r.id}')">Delete</button></div>`).join(""):"<p class='hint'>No items yet.</p>";}
-async function refreshAll(){
- const [p,pr,a]=await Promise.all([sb.from("portfolio").select("*").order("created_at",{ascending:false}),sb.from("products").select("*").order("created_at",{ascending:false}),sb.from("announcements").select("*").order("created_at",{ascending:false})]);
- for(const x of [p,pr,a])if(x.error)throw x.error;
- renderAdminList("portItems",p.data,"portfolio");renderAdminList("prodItems",pr.data,"products");renderAdminList("adItems",a.data,"announcements");
- renderPublic(p.data,pr.data,a.data);
-}
-function renderPublic(portfolio=[],products=[],ads=[],gallery=[]){
- $("portfolioList").innerHTML=portfolio.length?portfolio.map(x=>`<article class="tile"><img src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.title)}"><div class="info"><h3>${escapeHtml(x.title)}</h3><span class="muted">${escapeHtml(x.category||"SANO ART STUDIO")}</span></div></article>`).join(""):"<div class='empty'>Portfolio projects will appear here.</div>";
- $("productList").innerHTML=products.length?products.map(x=>`<article class="product"><img src="${escapeHtml(x.image_url||"")}" alt="${escapeHtml(x.name||"Product")}"><div class="info"><h3>${escapeHtml(x.name||"")}</h3><p class="muted">${escapeHtml(x.description||"")}</p><div class="price">${Number(x.price_rwf||0).toLocaleString("en-US")} RWF</div></div></article>`).join(""):"<div class='empty'>Products will appear here.</div>";
- $("announcementList").innerHTML=ads.length?ads.map(x=>`<article class="adCard"><div class="tag">Announcement</div><h3>${escapeHtml(x.title)}</h3><p class="muted">${escapeHtml(x.message||"")}</p></article>`).join(""):"<div class='empty'>No announcements yet.</div>";
- $("galleryList").innerHTML=gallery.length?gallery.map(x=>`<article class="tile"><img src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.title||"SANO ART STUDIO gallery photo")}"><div class="info">${x.title?`<h3>${escapeHtml(x.title)}</h3>`:""}<span class="muted">${escapeHtml(x.category||x.description||"SANO ART STUDIO")}</span></div></article>`).join(""):"<div class='empty'>No gallery photos yet.</div>";
-}
-async function loadPublic(){
- if(!sb){
-  $("galleryList").innerHTML="<div class='empty'>Supabase ntirashyirwemo neza.</div>";
-  return;
- }
- // Buri gice gisomwa ukwacyo kugira ngo ikibazo kuri table imwe kitabuza Gallery kugaragara.
- const [p,pr,a,g]=await Promise.all([
-  sb.from("portfolio").select("*").order("created_at",{ascending:false}),
-  sb.from("products").select("*").order("created_at",{ascending:false}),
-  sb.from("announcements").select("*").eq("is_active",true).order("created_at",{ascending:false}),
-  sb.from("gallery").select("*").order("created_at",{ascending:false})
- ]);
- if(!p.error && !pr.error && !a.error && !g.error){
-  renderPublic(p.data,pr.data,a.data,g.data);
- } else {
-  if(!p.error) $("portfolioList").innerHTML=p.data.length?p.data.map(x=>`<article class="tile"><img src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.title)}"><div class="info"><h3>${escapeHtml(x.title)}</h3></div></article>`).join(""):"<div class='empty'>Portfolio projects will appear here.</div>";
-  if(!pr.error) $("productList").innerHTML=pr.data.length?pr.data.map(x=>`<article class="product"><img src="${escapeHtml(x.image_url||"")}" alt="${escapeHtml(x.name||"Product")}"><div class="info"><h3>${escapeHtml(x.name||"")}</h3><p class="muted">${escapeHtml(x.description||"")}</p><div class="price">${Number(x.price_rwf||0).toLocaleString("en-US")} RWF</div></div></article>`).join(""):"<div class='empty'>Products will appear here.</div>";
-  if(!a.error) $("announcementList").innerHTML=a.data.length?a.data.map(x=>`<article class="adCard"><div class="tag">Announcement</div><h3>${escapeHtml(x.title)}</h3><p class="muted">${escapeHtml(x.message||"")}</p></article>`).join(""):"<div class='empty'>No announcements yet.</div>";
-  if(!g.error) $("galleryList").innerHTML=g.data.length?g.data.map(x=>`<article class="tile"><img src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.title||"SANO ART STUDIO gallery photo")}"><div class="info">${x.title?`<h3>${escapeHtml(x.title)}</h3>`:""}<span class="muted">${escapeHtml(x.category||x.description||"SANO ART STUDIO")}</span></div></article>`).join(""):"<div class='empty'>No gallery photos yet.</div>";
-  else $("galleryList").innerHTML="<div class='empty'>Gallery ntishoboye kuyisoma. Reba niba policy ya public_read_gallery iri kuri SELECT.</div>";
- }
-}
-loadPublic();
 </script>
-</body></html>
+
+</body>
+</html>
