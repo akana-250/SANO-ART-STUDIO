@@ -1,0 +1,736 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Admin Dashboard | SANO ART STUDIO</title>
+
+<style>
+:root {
+  --bg:#080808;
+  --panel:#121212;
+  --panel2:#191919;
+  --text:#eee;
+  --muted:#999;
+  --accent:#d52b91;
+  --border:#292929;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+  width:245px;
+  background:#101010;
+  border-right:1px solid var(--border);
+  padding:25px 17px;
+  position:fixed;
+  top:0;bottom:0;left:0;
+  overflow-y:auto;
+}
+.logo {
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:1px;
+  padding:0 10px 28px;
+}
+.logo span {color:var(--accent)}
+.menu-label {
+  color:#777;
+  font-size:10px;
+  letter-spacing:2px;
+  margin:20px 10px 10px;
+}
+.menu button {
+  display:block;
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#bbb;
+  text-align:left;
+  padding:12px;
+  border-radius:7px;
+  margin:3px 0;
+  font-size:13px;
+}
+.menu button:hover,.menu button.active {
+  background:rgba(213,43,145,.13);
+  color:#fff;
+}
+.menu button.active {border-left:3px solid var(--accent)}
+.sidebar-bottom {
+  border-top:1px solid var(--border);
+  margin-top:30px;
+  padding-top:17px;
+}
+.main {
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:25px 4%;
+}
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding-bottom:25px;
+  border-bottom:1px solid var(--border);
+}
+.topbar h1 {font-size:24px}
+.topbar p {font-size:12px;color:var(--muted);margin-top:5px}
+.admin-tag {
+  border:1px solid var(--border);
+  padding:9px 13px;
+  border-radius:30px;
+  font-size:12px;
+  color:#ddd;
+}
+.page {display:none;padding-top:28px}
+.page.active {display:block}
+.page-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.page-heading h2 {font-size:22px}
+.page-heading p {font-size:13px;color:var(--muted);margin-top:5px}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin:25px 0;
+}
+.stat {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:20px;
+}
+.stat span {color:var(--muted);font-size:12px}
+.stat strong {
+  display:block;
+  font-size:27px;
+  margin-top:10px;
+}
+.stat small {color:var(--accent);font-size:11px}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:22px;
+  margin-bottom:20px;
+}
+.panel h3 {font-size:16px;margin-bottom:15px}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;min-width:600px}
+th,td {
+  padding:13px 12px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  font-size:12px;
+}
+th {color:var(--muted);font-weight:600}
+td {color:#ddd}
+.empty {
+  color:var(--muted);
+  text-align:center;
+  padding:30px;
+}
+.btn {
+  border:0;
+  background:var(--accent);
+  color:white;
+  padding:11px 16px;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:bold;
+}
+.btn:hover {background:#ad1d75}
+.btn.secondary {
+  background:#252525;
+  border:1px solid #444;
+}
+.btn.danger {background:#742044}
+.actions {display:flex;gap:7px;flex-wrap:wrap}
+.badge {
+  display:inline-block;
+  background:rgba(213,43,145,.13);
+  color:#f18ac7;
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:10px;
+}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.field {margin-bottom:15px}
+.field.full {grid-column:1/-1}
+label {
+  display:block;
+  color:#ccc;
+  font-size:12px;
+  margin-bottom:7px;
+}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  background:#090909;
+  color:white;
+  border:1px solid #363636;
+  border-radius:7px;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus {border-color:var(--accent)}
+textarea {min-height:100px;resize:vertical}
+.toolbar {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+.toolbar input {max-width:280px}
+.notice {
+  color:#e8b9d5;
+  background:rgba(213,43,145,.08);
+  border:1px solid rgba(213,43,145,.25);
+  border-radius:8px;
+  padding:13px;
+  font-size:12px;
+  margin-bottom:20px;
+  line-height:1.6;
+}
+.quick-links {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.quick-links button {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:#eee;
+  padding:18px;
+  border-radius:9px;
+  text-align:left;
+}
+.quick-links button:hover {border-color:var(--accent)}
+.quick-links span {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:6px;
+}
+.mobile-menu {display:none}
+@media(max-width:900px) {
+  .sidebar {width:205px}
+  .main {margin-left:205px;width:calc(100% - 205px)}
+  .stats {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px) {
+  .sidebar {
+    position:relative;
+    width:100%;
+    bottom:auto;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+  }
+  .layout {display:block}
+  .main {margin:0;width:100%;padding:20px 5%}
+  .menu {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:3px;
+  }
+  .menu-label {margin-top:12px}
+  .sidebar-bottom {display:none}
+  .topbar h1 {font-size:19px}
+  .admin-tag {font-size:10px}
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .quick-links {grid-template-columns:1fr 1fr}
+  .form-grid {grid-template-columns:1fr}
+  .field.full {grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="logo">SANO <span>ART</span> STUDIO</div>
+
+  <div class="menu-label">MAIN MENU</div>
+  <div class="menu">
+    <button class="active" data-page="dashboard">▦ Dashboard</button>
+    <button data-page="bookings">▤ Bookings</button>
+    <button data-page="services">✦ Services</button>
+    <button data-page="products">◈ Products</button>
+    <button data-page="gallery">▧ Gallery</button>
+    <button data-page="portfolio">▣ Portfolio</button>
+    <button data-page="announcements">◉ Announcements</button>
+  </div>
+
+  <div class="menu-label">ACCOUNT</div>
+  <div class="menu">
+    <button data-page="settings">⚙ Settings</button>
+  </div>
+
+  <div class="sidebar-bottom">
+    <a href="index.html" style="color:#aaa;font-size:12px;padding:10px;display:block">
+      ← View Website
+    </a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <header class="topbar">
+    <div>
+      <h1 id="pageTitle">Dashboard Overview</h1>
+      <p>Manage your SANO ART STUDIO website</p>
+    </div>
+    <div class="admin-tag">ADMIN PANEL</div>
+  </header>
+
+  <div class="notice" style="margin-top:20px">
+    <strong>Development preview:</strong> This dashboard is currently a user-interface
+    preview. Changes are temporary and are not saved to a database.
+    Secure admin authentication and Supabase database connections will be added
+    in the integration stage.
+  </div>
+
+  <!-- DASHBOARD -->
+  <section class="page active" id="dashboard">
+    <div class="page-heading">
+      <div>
+        <h2>Welcome to your Dashboard</h2>
+        <p>Here is an overview of your studio website.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span>Total Bookings</span>
+        <strong id="bookingCount">0</strong>
+        <small>Booking requests</small>
+      </div>
+      <div class="stat">
+        <span>Services</span>
+        <strong id="serviceCount">4</strong>
+        <small>Studio categories</small>
+      </div>
+      <div class="stat">
+        <span>Products</span>
+        <strong id="productCount">0</strong>
+        <small>Shop products</small>
+      </div>
+      <div class="stat">
+        <span>Announcements</span>
+        <strong id="announcementCount">0</strong>
+        <small>Studio updates</small>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Quick Management</h3>
+      <div class="quick-links">
+        <button data-go="bookings">Manage Bookings<span>View customer requests</span></button>
+        <button data-go="products">Manage Products<span>Add and update products</span></button>
+        <button data-go="services">Manage Services<span>Update studio services</span></button>
+        <button data-go="gallery">Manage Gallery<span>Manage studio images</span></button>
+        <button data-go="portfolio">Manage Portfolio<span>Showcase your projects</span></button>
+        <button data-go="announcements">Manage News<span>Publish announcements</span></button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Recent Bookings</h3>
+      <div class="empty">No booking records are connected yet.</div>
+    </div>
+  </section>
+
+  <!-- BOOKINGS -->
+  <section class="page" id="bookings">
+    <div class="page-heading">
+      <div>
+        <h2>Booking Requests</h2>
+        <p>View and manage customer booking requests.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <input type="search" placeholder="Search bookings..." disabled>
+        <span class="badge">Database connection pending</span>
+      </div>
+      <div class="empty">
+        Booking requests will appear here after the contact form
+        is connected to Supabase.
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="page" id="services">
+    <div class="page-heading">
+      <div>
+        <h2>Manage Services</h2>
+        <p>Add or update the services offered by your studio.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Add a Service</h3>
+      <form class="demo-form" data-type="service">
+        <div class="form-grid">
+          <div class="field">
+            <label>Service Name</label>
+            <input name="name" placeholder="Enter service name" required>
+          </div>
+          <div class="field">
+            <label>Service Price (RWF)</label>
+            <input name="price" type="number" min="0" placeholder="Enter actual price">
+          </div>
+          <div class="field full">
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe this service"></textarea>
+          </div>
+        </div>
+        <button class="btn" type="submit">Add Service Preview</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>Current Services</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Price</th><th>Description</th></tr></thead>
+          <tbody id="serviceRows">
+            <tr><td>Photos & Frames</td><td>Not set</td><td>Photography and framing</td></tr>
+            <tr><td>Clothing Design</td><td>Not set</td><td>Custom clothing design</td></tr>
+            <tr><td>Graphic Design</td><td>Not set</td><td>Creative graphic design</td></tr>
+            <tr><td>Art & Decoration</td><td>Not set</td><td>Art and decoration</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="page" id="products">
+    <div class="page-heading">
+      <div>
+        <h2>Manage Products</h2>
+        <p>Add products and set their actual selling prices.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Add a Product</h3>
+      <form class="demo-form" data-type="product">
+        <div class="form-grid">
+          <div class="field">
+            <label>Product Name</label>
+            <input name="name" placeholder="Product name" required>
+          </div>
+          <div class="field">
+            <label>Price (RWF)</label>
+            <input name="price" type="number" min="0" placeholder="Enter price" required>
+          </div>
+          <div class="field">
+            <label>Category</label>
+            <select name="category">
+              <option>Photos & Frames</option>
+              <option>Fashion</option>
+              <option>Graphic Design</option>
+              <option>Art & Decoration</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Product Image</label>
+            <input name="image" type="file" accept="image/*">
+          </div>
+          <div class="field full">
+            <label>Description</label>
+            <textarea name="description" placeholder="Product details"></textarea>
+          </div>
+        </div>
+        <button class="btn" type="submit">Add Product Preview</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>Product List</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Category</th><th>Price</th></tr></thead>
+          <tbody id="productRows">
+            <tr><td colspan="3" class="empty">No products connected yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="page" id="gallery">
+    <div class="page-heading">
+      <div>
+        <h2>Manage Gallery</h2>
+        <p>Manage images displayed in the website gallery.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Add Gallery Image</h3>
+      <form class="demo-form" data-type="gallery">
+        <div class="form-grid">
+          <div class="field">
+            <label>Image Title</label>
+            <input name="name" placeholder="Image title" required>
+          </div>
+          <div class="field">
+            <label>Category</label>
+            <select name="category">
+              <option>Photography</option>
+              <option>Fashion</option>
+              <option>Graphic Design</option>
+              <option>Art & Decoration</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Image File</label>
+            <input name="image" type="file" accept="image/*" required>
+          </div>
+          <div class="field full">
+            <label>Description</label>
+            <textarea name="description" placeholder="Image description"></textarea>
+          </div>
+        </div>
+        <button class="btn" type="submit">Add Image Preview</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>Gallery Items</h3>
+      <div class="empty">Gallery records will appear here after database integration.</div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="page" id="portfolio">
+    <div class="page-heading">
+      <div>
+        <h2>Manage Portfolio</h2>
+        <p>Showcase completed studio projects.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Add Portfolio Project</h3>
+      <form class="demo-form" data-type="portfolio">
+        <div class="form-grid">
+          <div class="field">
+            <label>Project Title</label>
+            <input name="name" placeholder="Project title" required>
+          </div>
+          <div class="field">
+            <label>Project Category</label>
+            <select name="category">
+              <option>Photography</option>
+              <option>Fashion</option>
+              <option>Graphic Design</option>
+              <option>Art & Decoration</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Project Image</label>
+            <input name="image" type="file" accept="image/*" required>
+          </div>
+          <div class="field full">
+            <label>Project Description</label>
+            <textarea name="description" placeholder="Describe the project"></textarea>
+          </div>
+        </div>
+        <button class="btn" type="submit">Add Project Preview</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>Portfolio Projects</h3>
+      <div class="empty">Portfolio projects will appear here after database integration.</div>
+    </div>
+  </section>
+
+  <!-- ANNOUNCEMENTS -->
+  <section class="page" id="announcements">
+    <div class="page-heading">
+      <div>
+        <h2>Manage Announcements</h2>
+        <p>Share news, updates and special information.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Create Announcement</h3>
+      <form class="demo-form" data-type="announcement">
+        <div class="form-grid">
+          <div class="field full">
+            <label>Announcement Title</label>
+            <input name="name" placeholder="Announcement title" required>
+          </div>
+          <div class="field full">
+            <label>Announcement Message</label>
+            <textarea name="description" placeholder="Write your announcement" required></textarea>
+          </div>
+          <div class="field full">
+            <label>Optional Image</label>
+            <input name="image" type="file" accept="image/*">
+          </div>
+        </div>
+        <button class="btn" type="submit">Create Announcement Preview</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>Published Announcements</h3>
+      <div class="empty">Announcements will appear here after database integration.</div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="page" id="settings">
+    <div class="page-heading">
+      <div>
+        <h2>Admin Settings</h2>
+        <p>Website administration and account configuration.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Admin Account</h3>
+      <p style="color:#aaa;font-size:13px;line-height:1.8">
+        Secure admin sign-in will use Supabase Authentication.
+        Only the authorized studio administrator should be able to
+        access management features.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3>Payment Configuration</h3>
+      <p style="color:#aaa;font-size:13px;line-height:1.8">
+        MTN Mobile Money and Airtel Money payment integration
+        will be configured in a later development stage.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3>Website Connections</h3>
+      <p style="color:#aaa;font-size:13px;line-height:1.8">
+        Database, image storage, booking notifications and website
+        content synchronization are not connected yet.
+      </p>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script>
+const pageTitles = {
+  dashboard: "Dashboard Overview",
+  bookings: "Booking Requests",
+  services: "Manage Services",
+  products: "Manage Products",
+  gallery: "Manage Gallery",
+  portfolio: "Manage Portfolio",
+  announcements: "Manage Announcements",
+  settings: "Admin Settings"
+};
+
+function openPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.toggle("active", page.id === pageId);
+  });
+
+  document.querySelectorAll("[data-page]").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+
+  document.getElementById("pageTitle").textContent =
+    pageTitles[pageId] || "Admin Dashboard";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => openPage(button.dataset.page));
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => openPage(button.dataset.go));
+});
+
+document.querySelectorAll(".demo-form").forEach(form => {
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const type = form.dataset.type;
+    const data = new FormData(form);
+    const name = data.get("name");
+    const description = data.get("description") || "";
+    const price = data.get("price");
+    const category = data.get("category") || "";
+
+    if (type === "service") {
+      const row = document.createElement("tr");
+      [name, price ? Number(price).toLocaleString() + " RWF" : "Not set", description]
+        .forEach(value => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.appendChild(cell);
+        });
+      document.getElementById("serviceRows").appendChild(row);
+      document.getElementById("serviceCount").textContent =
+        document.getElementById("serviceRows").rows.length;
+    }
+
+    if (type === "product") {
+      const tbody = document.getElementById("productRows");
+      if (tbody.querySelector(".empty")) tbody.innerHTML = "";
+
+      const row = document.createElement("tr");
+      [name, category, Number(price).toLocaleString() + " RWF"].forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      tbody.appendChild(row);
+      document.getElementById("productCount").textContent = tbody.rows.length;
+    }
+
+    if (type === "announcement") {
+      const count = document.getElementById("announcementCount");
+      count.textContent = Number(count.textContent) + 1;
+    }
+
+    alert("Preview added for this session only. It has not been saved to the website database.");
+
+    form.reset();
+  });
+});
+</script>
+
+</body>
+</html>
