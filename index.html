@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101014">
-<title>SANO ART STUDIO | Ubuhanzi n'Ubwiza</title>
-<meta name="description" content="SANO ART STUDIO: Amafoto, imideli, graphic design n'imitako.">
+<title>SANO ART STUDIO</title>
+<meta name="description" content="SANO ART STUDIO - Ubuhanzi bufite umwihariko.">
 
 <style>
 :root {
@@ -18,222 +18,174 @@
   --pink:#d72d83;
   --silver:#c9c9d0;
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
   margin:0;
   background:var(--bg);
   color:var(--white);
   font:15px/1.6 Arial,sans-serif;
 }
-a {color:inherit;text-decoration:none}
-button {font:inherit;cursor:pointer}
-.wrap {width:min(1120px,91%);margin:auto}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1120px,91%);margin:auto}
 
-/* HEADER */
-header {
+/* MENU */
+header{
   position:sticky;
   top:0;
   z-index:20;
   background:#101014ed;
-  backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px);
 }
-nav {
+nav{
   min-height:76px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:15px;
 }
-.logo {
+.logo{
   font-weight:900;
   letter-spacing:2px;
   font-size:19px;
 }
-.logo span {color:var(--pink)}
-.navlinks {
+.logo span{color:var(--pink)}
+.navlinks{
   display:flex;
-  gap:20px;
-  color:#d3d3d8;
+  align-items:center;
+  gap:19px;
   font-size:13px;
+  color:#ddd;
 }
-.navlinks a:hover {color:var(--pink)}
-.btn {
+.navlinks a:hover{color:var(--pink)}
+.btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
+  padding:11px 18px;
   border:1px solid var(--silver);
   border-radius:5px;
-  padding:11px 18px;
-  font-weight:750;
+  color:white;
   background:transparent;
-  color:var(--white);
+  font-weight:bold;
+  cursor:pointer;
 }
-.btn.primary {
+.btn.primary{
   background:var(--silver);
   color:#111;
 }
-.btn.pink {
-  background:var(--pink);
-  border-color:var(--pink);
-  color:white;
-}
-.menuBtn {display:none}
+.menuBtn{display:none}
 
-/* HERO */
-.hero {
+/* HOME PAGE */
+.hero{
+  min-height:620px;
   display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:45px;
+  grid-template-columns:1fr 1fr;
   align-items:center;
-  padding:75px 0 85px;
+  gap:45px;
+  padding:65px 0;
 }
-.eyebrow {
+.eyebrow{
+  color:var(--pink);
   font-size:11px;
   letter-spacing:3px;
-  color:var(--pink);
   font-weight:800;
 }
-h1 {
-  font-size:clamp(45px,6vw,78px);
+h1{
+  font-size:clamp(48px,6vw,78px);
   line-height:1;
   letter-spacing:-2px;
   margin:18px 0;
 }
-h1 span {color:#a8a8b1}
-.lead {
-  font-size:17px;
+h1 span{color:#aaaab4}
+.lead{
   color:var(--muted);
-  max-width:520px;
+  font-size:17px;
+  max-width:470px;
 }
-.actions {
+.actions{
   display:flex;
-  gap:12px;
   flex-wrap:wrap;
+  gap:12px;
   margin-top:28px;
 }
-.heroart {
+.heroart{
   height:420px;
-  position:relative;
-  overflow:hidden;
-  border:1px solid #55515c;
   border-radius:12px;
-  background:#25252c;
+  overflow:hidden;
+  position:relative;
+  border:1px solid #55515c;
 }
-.heroart img {
+.heroart img{
   width:100%;
   height:100%;
   object-fit:cover;
 }
-.heroart:after {
+.heroart:after{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg,#10101488,transparent);
+  background:linear-gradient(90deg,#10101477,transparent);
 }
-.heroart strong {
+.heroart strong{
   position:absolute;
   z-index:2;
-  left:20px;
-  bottom:20px;
-  font-size:55px;
-  line-height:1;
+  left:22px;
+  bottom:22px;
+  font-size:48px;
   letter-spacing:5px;
+  line-height:1;
 }
-.heroart strong span {color:var(--pink)}
+.heroart strong span{color:var(--pink)}
 
-/* SECTIONS */
-section.content {
-  padding:70px 0;
-  border-top:1px solid var(--line);
-}
-.sectionHead {
-  max-width:650px;
-  margin-bottom:30px;
-}
-h2 {
-  font-size:clamp(30px,4vw,44px);
-  line-height:1.1;
-  margin:9px 0;
-}
-.muted {color:var(--muted)}
-
-/* SERVICES */
-.services {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-}
-.service {
-  padding:22px;
-  min-height:190px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:9px;
-}
-.service .n {
-  color:var(--pink);
-  font-size:11px;
-  letter-spacing:2px;
-  font-weight:800;
-}
-.service h3 {margin:18px 0 6px}
-.service p {margin:0;color:var(--muted);font-size:14px}
-
-/* WORK IMAGES */
-.gallery {
+/* QUICK LINKS */
+.quicklinks{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:16px;
+  gap:15px;
+  padding:10px 0 75px;
 }
-.tile {
-  background:var(--surface);
+.quicklink{
   border:1px solid var(--line);
-  border-radius:9px;
-  overflow:hidden;
+  background:var(--surface);
+  border-radius:8px;
+  padding:20px;
+  transition:.2s;
 }
-.tile img {
-  width:100%;
-  height:230px;
+.quicklink:hover{
+  border-color:var(--pink);
+  transform:translateY(-3px);
+}
+.quicklink h3{margin:0 0 5px}
+.quicklink p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+.arrow{
+  color:var(--pink);
+  font-size:20px;
+  margin-top:10px;
   display:block;
-  object-fit:cover;
 }
-.tile .info {padding:15px}
-.tile h3 {margin:0 0 5px}
-.tile p {color:var(--muted);margin:0;font-size:13px}
-
-/* CONTACT */
-.contactGrid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:30px;
-}
-.contactBox {
-  background:var(--surface);
-  border:1px solid var(--line);
-  padding:25px;
-  border-radius:9px;
-}
-.contactBox p {color:var(--muted)}
 
 /* FOOTER */
-footer {
+footer{
   border-top:1px solid var(--line);
   padding:25px 0;
   color:var(--muted);
   font-size:13px;
 }
-footer .wrap {
+footer .wrap{
   display:flex;
   justify-content:space-between;
-  gap:15px;
+  gap:12px;
   flex-wrap:wrap;
 }
 
-/* MOBILE */
-@media(max-width:850px) {
-  .navlinks {
+@media(max-width:850px){
+  .navlinks{
     display:none;
     position:absolute;
     top:76px;
@@ -242,20 +194,21 @@ footer .wrap {
     padding:20px;
     background:#19191f;
     flex-direction:column;
+    align-items:flex-start;
     border-bottom:1px solid var(--line);
   }
-  .menuBtn {display:inline-flex}
-  .hero {grid-template-columns:1fr;padding:50px 0}
-  .heroart {height:320px}
-  .services {grid-template-columns:repeat(2,1fr)}
-  .contactGrid {grid-template-columns:1fr}
+  .menuBtn{display:inline-flex}
+  .hero{
+    grid-template-columns:1fr;
+    padding:50px 0;
+  }
+  .heroart{height:320px}
+  .quicklinks{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:520px) {
-  .services,.gallery {grid-template-columns:1fr}
-  .heroart {height:260px}
-  .heroart strong {font-size:42px}
-  nav {gap:8px}
-  .logo {font-size:15px}
+@media(max-width:520px){
+  .quicklinks{grid-template-columns:1fr}
+  .heroart{height:260px}
+  .logo{font-size:15px}
 }
 </style>
 </head>
@@ -263,28 +216,29 @@ footer .wrap {
 <body>
 
 <header>
-  <div class="wrap">
-    <nav>
-      <a class="logo" href="#home">SANO <span>ART STUDIO</span></a>
+<div class="wrap">
+<nav>
+  <a href="index.html" class="logo">SANO <span>ART STUDIO</span></a>
 
-      <div class="navlinks" id="navlinks">
-        <a href="#home">Ahabanza</a>
-        <a href="#services">Serivisi</a>
-        <a href="#portfolio">Imirimo twakoze</a>
-        <a href="#gallery">Amafoto</a>
-        <a href="#contact">Twandikire</a>
-      </div>
-
-      <button class="btn menuBtn" onclick="toggleMenu()">Menu</button>
-    </nav>
+  <div class="navlinks" id="navlinks">
+    <a href="index.html">Ahabanza</a>
+    <a href="services.html">Serivisi</a>
+    <a href="gallery.html">Amafoto</a>
+    <a href="portfolio.html">Imirimo twakoze</a>
+    <a href="shop.html">Ibicuruzwa</a>
+    <a href="announcements.html">Amakuru</a>
+    <a href="contact.html">Twandikire</a>
   </div>
+
+  <button class="btn menuBtn" onclick="toggleMenu()">Menu</button>
+</nav>
+</div>
 </header>
 
 <main>
 <div class="wrap">
 
-<!-- AHABANZA -->
-<section class="hero" id="home">
+<section class="hero">
   <div>
     <div class="eyebrow">UBUHANZI · UBWIZA · UMWIMERERE</div>
 
@@ -295,154 +249,78 @@ footer .wrap {
 
     <p class="lead">
       Duha ubuzima ibitekerezo byawe binyuze mu buhanzi,
-      amafoto meza, imideli, gushushanya no gutaka.
-      Ubwiza n'umwihariko ni byo biranga ibyo dukora.
+      amafoto meza n'ibikorwa byo guhanga.
+      Ubwiza n'umwihariko ni byo biranga SANO ART STUDIO.
     </p>
 
     <div class="actions">
-      <a class="btn primary" href="#services">Reba serivisi zacu</a>
-      <a class="btn" href="#portfolio">Reba ibyo twakoze</a>
+      <a href="services.html" class="btn primary">Reba serivisi</a>
+      <a href="contact.html" class="btn">Twandikire</a>
     </div>
   </div>
 
   <div class="heroart">
-    <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1200"
-         alt="Igihangano cy'ubuhanzi">
+    <img
+      src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1200"
+      alt="Ubuhanzi n'ibikorwa byo guhanga">
     <strong>SANO<br><span>ART</span></strong>
   </div>
 </section>
 
-<!-- SERIVISI -->
-<section class="content" id="services">
-  <div class="sectionHead">
-    <div class="eyebrow">IBYO DUKORA</div>
-    <h2>Serivisi zacu</h2>
-    <p class="muted">Dukora ibihangano byiza, twita ku bwiza n'utuntu duto.</p>
-  </div>
+<section class="quicklinks">
 
-  <div class="services">
-    <article class="service">
-      <div class="n">01 / AMAFOTO</div>
-      <h3>Amafoto n'Amakadiri</h3>
-      <p>Gufotora, gucapa amafoto no kuyashyira mu makadiri meza.</p>
-    </article>
+  <a href="services.html" class="quicklink">
+    <h3>Serivisi zacu</h3>
+    <p>Menya ibyo dukorera abakiriya bacu.</p>
+    <span class="arrow">→</span>
+  </a>
 
-    <article class="service">
-      <div class="n">02 / IMIDERI</div>
-      <h3>Gutunganya Imyambaro</h3>
-      <p>Gushyira ibishushanyo n'inyandiko ku myambaro.</p>
-    </article>
+  <a href="gallery.html" class="quicklink">
+    <h3>Amafoto</h3>
+    <p>Reba amafoto n'ibihangano byacu.</p>
+    <span class="arrow">→</span>
+  </a>
 
-    <article class="service">
-      <div class="n">03 / DESIGN</div>
-      <h3>Graphic Design</h3>
-      <p>Gukora ama-logo, ibyapa, flyers n'ibirango by'ubucuruzi.</p>
-    </article>
+  <a href="portfolio.html" class="quicklink">
+    <h3>Imirimo twakoze</h3>
+    <p>Menya imishinga n'ibikorwa byacu.</p>
+    <span class="arrow">→</span>
+  </a>
 
-    <article class="service">
-      <div class="n">04 / UBUHANZI</div>
-      <h3>Ubuhanzi n'Imitako</h3>
-      <p>Ibihangano n'imitako byiza byo mu nzu no mu birori.</p>
-    </article>
-  </div>
+  <a href="shop.html" class="quicklink">
+    <h3>Ibicuruzwa</h3>
+    <p>Reba ibicuruzwa biboneka muri studio.</p>
+    <span class="arrow">→</span>
+  </a>
+
+  <a href="announcements.html" class="quicklink">
+    <h3>Amakuru</h3>
+    <p>Menya amatangazo n'ibiciro byihariye.</p>
+    <span class="arrow">→</span>
+  </a>
+
+  <a href="contact.html" class="quicklink">
+    <h3>Twandikire</h3>
+    <p>Tuvugishe tugufashe gushyira igitekerezo mu bikorwa.</p>
+    <span class="arrow">→</span>
+  </a>
+
 </section>
-
-<!-- IMIRIMO TWAKOZE -->
-<section class="content" id="portfolio">
-  <div class="sectionHead">
-    <div class="eyebrow">IBIHANGANO BYACU</div>
-    <h2>Imirimo twakoze</h2>
-    <p class="muted">Dore ingero z'ubuhanzi n'ibikorwa bitandukanye.</p>
-  </div>
-
-  <div class="gallery">
-    <article class="tile">
-      <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800" alt="Igihangano cy'ubugeni">
-      <div class="info">
-        <h3>Ubuhanzi</h3>
-        <p>Ibihangano by'umwimerere.</p>
-      </div>
-    </article>
-
-    <article class="tile">
-      <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800" alt="Ibikoresho byo gufotora">
-      <div class="info">
-        <h3>Ubwiza bw'Amafoto</h3>
-        <p>Gufata amashusho meza.</p>
-      </div>
-    </article>
-
-    <article class="tile">
-      <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=800" alt="Igishushanyo">
-      <div class="info">
-        <h3>Graphic Design</h3>
-        <p>Ibishushanyo n'ibikorwa byo guhanga.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- AMAFOTO -->
-<section class="content" id="gallery">
-  <div class="sectionHead">
-    <div class="eyebrow">AMAFOTO</div>
-    <h2>Reba amafoto yacu</h2>
-    <p class="muted">Aha ni ho hazajya hagaragara amafoto y'ibikorwa bya SANO ART STUDIO.</p>
-  </div>
-
-  <div class="gallery">
-    <article class="tile">
-      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800" alt="Igikorwa cy'ubuhanzi">
-      <div class="info"><h3>Ibikorwa by'ubuhanzi</h3></div>
-    </article>
-
-    <article class="tile">
-      <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800" alt="Gushushanya">
-      <div class="info"><h3>Gushushanya</h3></div>
-    </article>
-
-    <article class="tile">
-      <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800" alt="Guhanga">
-      <div class="info"><h3>Guhanga ibishya</h3></div>
-    </article>
-  </div>
-</section>
-
-<!-- TWANDIKIRE -->
-<section class="content" id="contact">
-  <div class="contactGrid">
-    <div>
-      <div class="eyebrow">DUFATANYE GUKORA</div>
-      <h2>Ufite igitekerezo?<br>Tugishyire mu bikorwa.</h2>
-      <p class="muted">
-        Twandikire tugufashe guhindura igitekerezo cyawe
-        igihangano cyiza kandi cy'umwimerere.
-      </p>
-    </div>
-
-    <div class="contactBox">
-      <h3>SANO ART STUDIO</h3>
-      <p>Amakuru yo kutwandikira azongerwamo nyuma.</p>
-      <a class="btn primary" href="#home">Subira Ahabanza</a>
-    </div>
-  </div>
-</section>
-
 </div>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 SANO ART STUDIO. Uburenganzira bwose burabitswe.</span>
-    <span>Ubuhanzi bufite umwihariko.</span>
-  </div>
+<div class="wrap">
+  <span>© 2026 SANO ART STUDIO. Uburenganzira bwose burabitswe.</span>
+  <span>Ubuhanzi bufite umwihariko.</span>
+</div>
 </footer>
 
 <script>
-function toggleMenu() {
-  const menu = document.getElementById("navlinks");
-  menu.style.display =
-    menu.style.display === "flex" ? "none" : "flex";
+function toggleMenu(){
+  const menu=document.getElementById("navlinks");
+  menu.style.display=
+    menu.style.display==="flex"?"none":"flex";
 }
 </script>
 
