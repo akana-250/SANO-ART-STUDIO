@@ -4,292 +4,229 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore products from SANO ART STUDIO.">
   <title>Shop | SANO ART STUDIO</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { box-sizing:border-box; margin:0; padding:0; }
 
     body {
-      font-family: 'Montserrat', sans-serif;
-      background: #080808;
-      color: #fff;
+      background:#080808;
+      color:#f5f5f5;
+      font-family:Arial,sans-serif;
+      line-height:1.6;
     }
 
     header {
-      padding: 22px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #101010;
-      border-bottom: 1px solid #292929;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      background:#101010;
+      border-bottom:1px solid #292929;
+      padding:20px 7%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
     }
 
     .logo {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 2px;
+      color:white;
+      font-size:23px;
+      font-weight:bold;
+      letter-spacing:2px;
+      text-decoration:none;
     }
 
-    .logo span { color: #d62c91; }
+    .logo span { color:#d12a9b; }
 
-    nav {
-      display: flex;
-      gap: 22px;
-    }
-
+    nav { display:flex; gap:20px; flex-wrap:wrap; }
     nav a {
-      color: #ddd;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
+      color:#ccc;
+      text-decoration:none;
+      font-size:14px;
     }
-
-    nav a:hover,
-    nav a.active { color: #e13a9d; }
-
-    .menu-btn {
-      display: none;
-      background: none;
-      border: none;
-      color: white;
-      font-size: 28px;
-      cursor: pointer;
-    }
+    nav a:hover, nav a.active { color:#e13ba9; }
 
     .hero {
-      min-height: 340px;
-      padding: 80px 20px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background:
-        linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.86)),
-        url('https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=1600') center/cover;
+      text-align:center;
+      padding:80px 20px 55px;
+      background:radial-gradient(circle at center,#261022 0%,#080808 65%);
     }
 
     .hero small {
-      color: #e13a9d;
-      letter-spacing: 5px;
-      font-weight: 700;
-      margin-bottom: 15px;
+      color:#df42ad;
+      letter-spacing:4px;
+      text-transform:uppercase;
     }
 
     .hero h1 {
-      font-size: clamp(38px, 6vw, 65px);
-      letter-spacing: 3px;
-      margin-bottom: 15px;
+      font-size:clamp(35px,6vw,58px);
+      margin:15px 0;
     }
 
     .hero p {
-      color: #ccc;
-      max-width: 600px;
-      font-size: 14px;
-      line-height: 1.8;
+      color:#aaa;
+      max-width:650px;
+      margin:auto;
     }
 
-    .section { padding: 65px 7%; }
-
-    .heading {
-      text-align: center;
-      margin-bottom: 35px;
+    .shop-section {
+      max-width:1250px;
+      margin:auto;
+      padding:45px 7% 90px;
     }
 
-    .heading small {
-      color: #e13a9d;
-      letter-spacing: 4px;
-      font-weight: 700;
+    .shop-heading {
+      text-align:center;
+      margin-bottom:30px;
     }
 
-    .heading h2 {
-      font-size: 32px;
-      margin: 12px 0;
-    }
-
-    .heading p {
-      color: #999;
-      font-size: 13px;
-      line-height: 1.8;
-    }
+    .shop-heading h2 { font-size:30px; }
+    .shop-heading p { color:#999; margin-top:8px; }
 
     .shop-tools {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 30px;
-      flex-wrap: wrap;
-    }
-
-    .shop-tools input,
-    .shop-tools select {
-      background: #151515;
-      border: 1px solid #333;
-      color: white;
-      padding: 12px 15px;
-      border-radius: 5px;
-      font-family: inherit;
-      font-size: 12px;
+      max-width:550px;
+      margin:0 auto 30px;
     }
 
     .shop-tools input {
-      width: 260px;
-      max-width: 100%;
+      width:100%;
+      padding:14px;
+      background:#121212;
+      color:white;
+      border:1px solid #333;
+      border-radius:7px;
+      outline:none;
     }
 
-    .shop-tools select { min-width: 170px; }
+    .shop-tools input:focus { border-color:#d12a9b; }
 
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+    .products-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:24px;
     }
 
-    .product {
-      background: #141414;
-      border: 1px solid #292929;
-      border-radius: 8px;
-      overflow: hidden;
-      transition: .3s;
+    .product-card {
+      background:#121212;
+      border:1px solid #292929;
+      border-radius:13px;
+      overflow:hidden;
+      transition:.3s;
     }
 
-    .product:hover {
-      transform: translateY(-5px);
-      border-color: #d62c91;
+    .product-card:hover {
+      transform:translateY(-5px);
+      border-color:#c52b91;
+      box-shadow:0 10px 35px #c52b9120;
     }
 
-    .product img {
-      width: 100%;
-      height: 250px;
-      object-fit: cover;
-      display: block;
+    .product-image {
+      width:100%;
+      aspect-ratio:4/3;
+      background:#20202a;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
     }
 
-    .product-info { padding: 20px; }
-
-    .product-info small {
-      color: #e13a9d;
-      letter-spacing: 2px;
-      font-size: 10px;
-      font-weight: 700;
+    .product-image img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
     }
+
+    .image-placeholder {
+      color:#777;
+      font-size:13px;
+      letter-spacing:2px;
+    }
+
+    .product-info { padding:22px; }
 
     .product-info h3 {
-      font-size: 17px;
-      margin: 10px 0;
+      font-size:20px;
+      margin-bottom:9px;
+      overflow-wrap:anywhere;
     }
 
-    .product-info p {
-      color: #aaa;
-      font-size: 12px;
-      line-height: 1.7;
-      min-height: 40px;
+    .product-description {
+      color:#aaa;
+      font-size:14px;
+      min-height:45px;
+      white-space:pre-wrap;
+      overflow-wrap:anywhere;
     }
 
-    .price {
-      color: white;
-      font-weight: 700;
-      margin: 16px 0;
-      font-size: 15px;
+    .product-price {
+      color:#ed62bd;
+      font-size:18px;
+      font-weight:bold;
+      margin-top:15px;
     }
 
-    .price span {
-      color: #999;
-      font-size: 11px;
-      font-weight: 400;
+    .product-link {
+      display:inline-block;
+      margin-top:18px;
+      padding:11px 20px;
+      border-radius:5px;
+      background:#c52b91;
+      color:white;
+      text-decoration:none;
+      font-size:13px;
+      font-weight:bold;
     }
 
-    .order-btn {
-      display: block;
-      text-align: center;
-      padding: 12px;
-      background: #d62c91;
-      color: white;
-      text-decoration: none;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 700;
+    .product-link:hover { background:#e13ba9; }
+
+    .message {
+      text-align:center;
+      padding:35px 20px;
+      color:#aaa;
+      background:#121212;
+      border:1px solid #292929;
+      border-radius:10px;
+      grid-column:1/-1;
     }
 
-    .empty-message {
-      display: none;
-      text-align: center;
-      color: #aaa;
-      padding: 40px 10px;
-      grid-column: 1 / -1;
+    .message.error { color:#ff9999; }
+
+    .cta {
+      text-align:center;
+      padding:65px 20px;
+      background:#111;
+      border-top:1px solid #292929;
     }
 
-    .info {
-      margin-top: 50px;
-      padding: 30px;
-      background: #141414;
-      border: 1px solid #333;
-      border-radius: 8px;
-      text-align: center;
-    }
+    .cta h2 { font-size:29px; margin-bottom:12px; }
+    .cta p { color:#aaa; margin-bottom:24px; }
 
-    .info h3 { margin-bottom: 12px; }
-
-    .info p {
-      color: #aaa;
-      font-size: 12px;
-      line-height: 1.8;
+    .cta a {
+      display:inline-block;
+      padding:13px 28px;
+      background:#c52b91;
+      color:white;
+      text-decoration:none;
+      border-radius:5px;
+      font-weight:bold;
     }
 
     footer {
-      text-align: center;
-      padding: 25px;
-      background: #101010;
-      border-top: 1px solid #292929;
-      color: #888;
-      font-size: 11px;
+      background:#050505;
+      border-top:1px solid #252525;
+      color:#777;
+      text-align:center;
+      padding:25px 15px;
+      font-size:13px;
     }
 
-    @media(max-width: 900px) {
-      .product-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media(max-width: 650px) {
-      header { padding: 18px 5%; }
-
-      .menu-btn { display: block; }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background: #101010;
-        flex-direction: column;
-        padding: 25px;
-        gap: 20px;
-        border-bottom: 1px solid #333;
-      }
-
-      nav.show { display: flex; }
-
-      .product-grid { grid-template-columns: 1fr; }
-
-      .section { padding: 50px 5%; }
-
-      .shop-tools {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .shop-tools input,
-      .shop-tools select { width: 100%; }
+    @media(max-width:600px) {
+      header { justify-content:center; text-align:center; }
+      nav { justify-content:center; gap:13px; }
+      .hero { padding-top:60px; }
+      .shop-section { padding-left:5%; padding-right:5%; }
     }
   </style>
 </head>
@@ -297,175 +234,207 @@
 <body>
 
 <header>
-  <div class="logo">SANO <span>ART STUDIO</span></div>
+  <a href="index.html" class="logo">SANO <span>ART</span> STUDIO</a>
 
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
-
-  <nav id="navMenu">
+  <nav>
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
     <a href="gallery.html">Gallery</a>
     <a href="portfolio.html">Portfolio</a>
     <a href="shop.html" class="active">Shop</a>
-    <a href="announcements.html">Announcements</a>
+    <a href="announcements.html">News</a>
     <a href="contact.html">Contact</a>
   </nav>
 </header>
 
 <section class="hero">
-  <small>CREATIVITY YOU CAN OWN</small>
-  <h1>OUR SHOP</h1>
+  <small>Our Collection</small>
+  <h1>Explore Our Shop</h1>
   <p>
-    Discover creative products, artistic pieces and
-    carefully selected designs from SANO ART STUDIO.
+    Discover creative products from SANO ART STUDIO.
+    Find something that matches your style and vision.
   </p>
 </section>
 
-<section class="section">
-
-  <div class="heading">
-    <small>EXPLORE OUR COLLECTION</small>
-    <h2>Featured Products</h2>
-    <p>Find something creative, unique and inspiring.</p>
+<main class="shop-section">
+  <div class="shop-heading">
+    <h2>Our Products</h2>
+    <p>Browse the products currently available from our studio.</p>
   </div>
 
   <div class="shop-tools">
     <input
       type="search"
-      id="searchInput"
+      id="productSearch"
       placeholder="Search products..."
-      oninput="filterProducts()"
+      aria-label="Search products"
     >
-
-    <select id="categoryFilter" onchange="filterProducts()">
-      <option value="all">All Categories</option>
-      <option value="frames">Photos & Frames</option>
-      <option value="fashion">Fashion</option>
-      <option value="art">Art & Decoration</option>
-      <option value="design">Graphic Design</option>
-    </select>
   </div>
 
-  <div class="product-grid" id="productGrid">
-
-    <article class="product" data-category="frames">
-      <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1000" alt="Wall art frame">
-      <div class="product-info">
-        <small>PHOTOS & FRAMES</small>
-        <h3>Decorative Photo Frame</h3>
-        <p>A beautiful decorative frame for your home or office.</p>
-        <div class="price">Price on Request <span>· RWF</span></div>
-        <a class="order-btn" href="contact.html?product=Decorative%20Photo%20Frame">Order Product</a>
-      </div>
-    </article>
-
-    <article class="product" data-category="fashion">
-      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1000" alt="Fashion clothing">
-      <div class="product-info">
-        <small>FASHION</small>
-        <h3>Creative Fashion Design</h3>
-        <p>Unique clothing styles inspired by creativity and modern fashion.</p>
-        <div class="price">Price on Request <span>· RWF</span></div>
-        <a class="order-btn" href="contact.html?product=Creative%20Fashion%20Design">Order Product</a>
-      </div>
-    </article>
-
-    <article class="product" data-category="art">
-      <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000" alt="Fine art">
-      <div class="product-info">
-        <small>ART & DECORATION</small>
-        <h3>Artistic Wall Decoration</h3>
-        <p>Creative artwork designed to add character to your space.</p>
-        <div class="price">Price on Request <span>· RWF</span></div>
-        <a class="order-btn" href="contact.html?product=Artistic%20Wall%20Decoration">Order Product</a>
-      </div>
-    </article>
-
-    <article class="product" data-category="design">
-      <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1000" alt="Graphic design">
-      <div class="product-info">
-        <small>GRAPHIC DESIGN</small>
-        <h3>Custom Graphic Artwork</h3>
-        <p>Creative visual designs for personal and business projects.</p>
-        <div class="price">Price on Request <span>· RWF</span></div>
-        <a class="order-btn" href="contact.html?product=Custom%20Graphic%20Artwork">Order Product</a>
-      </div>
-    </article>
-
-    <article class="product" data-category="frames">
-      <img src="https://images.unsplash.com/photo-1507643179773-3e975d7ac515?w=1000" alt="Interior photo decoration">
-      <div class="product-info">
-        <small>PHOTOS & FRAMES</small>
-        <h3>Premium Photo Display</h3>
-        <p>A stylish way to display your favorite photographs.</p>
-        <div class="price">Price on Request <span>· RWF</span></div>
-        <a class="order-btn" href="contact.html?product=Premium%20Photo%20Display">Order Product</a>
-      </div>
-    </article>
-
-    <article class="product" data-category="art">
-      <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=1000" alt="Modern artwork">
-      <div class="product-info">
-        <small>ART & DECORATION</small>
-        <h3>Modern Art Piece</h3>
-        <p>An artistic piece to bring inspiration into your environment.</p>
-        <div class="price">Price on Request <span>· RWF</span></div>
-        <a class="order-btn" href="contact.html?product=Modern%20Art%20Piece">Order Product</a>
-      </div>
-    </article>
-
-    <p class="empty-message" id="emptyMessage">
-      No products found. Try another search.
-    </p>
-
+  <div id="productsGrid" class="products-grid">
+    <div class="message">Loading products...</div>
   </div>
+</main>
 
-  <div class="info">
-    <h3>Need a Custom Product?</h3>
-    <p>
-      Looking for something special? Contact SANO ART STUDIO
-      to discuss your preferred design, size, style and budget.
-      Product prices will be confirmed by the studio.
-    </p>
-  </div>
-
+<section class="cta">
+  <h2>Looking for Something Special?</h2>
+  <p>Contact our studio to discuss your order or custom project.</p>
+  <a href="contact.html">Contact Our Studio</a>
 </section>
 
 <footer>
-  <p>© 2026 SANO ART STUDIO. All Rights Reserved.</p>
+  <p>© <span id="year"></span> SANO ART STUDIO. All Rights Reserved.</p>
 </footer>
 
 <script>
-  function toggleMenu() {
-    document.getElementById("navMenu").classList.toggle("show");
+  const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const productsGrid = document.getElementById("productsGrid");
+  const productSearch = document.getElementById("productSearch");
+
+  let allProducts = [];
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  function formatPrice(price) {
+    const amount = Number(price);
+
+    if (!Number.isFinite(amount)) {
+      return "Price unavailable";
+    }
+
+    return amount.toLocaleString("en-RW") + " RWF";
   }
 
-  function filterProducts() {
-    const search = document.getElementById("searchInput").value.toLowerCase();
-    const category = document.getElementById("categoryFilter").value;
-    const products = document.querySelectorAll(".product");
+  function createProductCard(product) {
+    const card = document.createElement("article");
+    card.className = "product-card";
 
-    let visibleCount = 0;
+    const imageContainer = document.createElement("div");
+    imageContainer.className = "product-image";
+
+    if (product.image_url) {
+      const image = document.createElement("img");
+      image.src = product.image_url;
+      image.alt = product.name || "Studio product";
+      image.loading = "lazy";
+
+      image.addEventListener("error", () => {
+        imageContainer.replaceChildren();
+        const placeholder = document.createElement("span");
+        placeholder.className = "image-placeholder";
+        placeholder.textContent = "IMAGE UNAVAILABLE";
+        imageContainer.appendChild(placeholder);
+      });
+
+      imageContainer.appendChild(image);
+    } else {
+      const placeholder = document.createElement("span");
+      placeholder.className = "image-placeholder";
+      placeholder.textContent = "NO IMAGE";
+      imageContainer.appendChild(placeholder);
+    }
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const title = document.createElement("h3");
+    title.textContent = product.name || "Untitled Product";
+
+    const description = document.createElement("p");
+    description.className = "product-description";
+    description.textContent =
+      product.description || "Contact us to learn more about this product.";
+
+    const price = document.createElement("div");
+    price.className = "product-price";
+    price.textContent = formatPrice(product.price_rwf);
+
+    const orderLink = document.createElement("a");
+    orderLink.className = "product-link";
+    orderLink.textContent = "Order This Product";
+
+    const params = new URLSearchParams();
+    params.set("product", product.name || "");
+    orderLink.href = "contact.html?" + params.toString();
+
+    info.append(title, description, price, orderLink);
+    card.append(imageContainer, info);
+
+    return card;
+  }
+
+  function renderProducts(products) {
+    productsGrid.replaceChildren();
+
+    if (!products.length) {
+      const empty = document.createElement("div");
+      empty.className = "message";
+      empty.textContent =
+        allProducts.length
+          ? "No products match your search."
+          : "No products are available at the moment. Please check back soon.";
+
+      productsGrid.appendChild(empty);
+      return;
+    }
 
     products.forEach(product => {
-      const text = product.innerText.toLowerCase();
-      const productCategory = product.dataset.category;
+      productsGrid.appendChild(createProductCard(product));
+    });
+  }
 
-      const matchesSearch = text.includes(search);
-      const matchesCategory =
-        category === "all" || category === productCategory;
+  async function loadProducts() {
+    productsGrid.replaceChildren();
 
-      if (matchesSearch && matchesCategory) {
-        product.style.display = "block";
-        visibleCount++;
-      } else {
-        product.style.display = "none";
-      }
+    const loading = document.createElement("div");
+    loading.className = "message";
+    loading.textContent = "Loading products...";
+    productsGrid.appendChild(loading);
+
+    const { data, error } = await db
+      .from("products")
+      .select("id, name, description, price_rwf, image_url")
+      .order("id", { ascending: false });
+
+    if (error) {
+      productsGrid.replaceChildren();
+
+      const errorMessage = document.createElement("div");
+      errorMessage.className = "message error";
+      errorMessage.textContent =
+        "We couldn't load products right now. Please try again later.";
+
+      productsGrid.appendChild(errorMessage);
+      console.error("Products loading error:", error);
+      return;
+    }
+
+    allProducts = data || [];
+    renderProducts(allProducts);
+  }
+
+  productSearch.addEventListener("input", () => {
+    const term = productSearch.value.trim().toLowerCase();
+
+    const filtered = allProducts.filter(product => {
+      const name = (product.name || "").toLowerCase();
+      const description = (product.description || "").toLowerCase();
+
+      return name.includes(term) || description.includes(term);
     });
 
-    document.getElementById("emptyMessage").style.display =
-      visibleCount === 0 ? "block" : "none";
-  }
+    renderProducts(filtered);
+  });
+
+  loadProducts();
 </script>
 
 </body>
