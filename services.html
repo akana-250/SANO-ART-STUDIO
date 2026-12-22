@@ -1,97 +1,87 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
   <title>Our Services | SANO ART STUDIO</title>
-
-  <meta name="description" content="Explore creative services at SANO ART STUDIO.">
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    * { box-sizing: border-box; }
+
+    :root {
+      --bg: #09090d;
+      --panel: #15151d;
+      --text: #f5f2f6;
+      --muted: #aaa5b1;
+      --accent: #d12a92;
+      --border: #30303a;
     }
 
     body {
-      background: #080808;
-      color: #f5f5f5;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
       font-family: Arial, sans-serif;
-      line-height: 1.6;
     }
 
     header {
-      background: #101010;
-      border-bottom: 1px solid #292929;
-      padding: 20px 7%;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 20px 7%;
+      border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 15px;
     }
 
     .logo {
-      color: #fff;
-      font-size: 23px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-decoration: none;
+      color: var(--accent);
+      font-weight: 900;
+      letter-spacing: 3px;
+      font-size: 21px;
     }
 
-    .logo span {
-      color: #d12a9b;
-    }
-
-    nav {
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
 
     nav a {
-      color: #ccc;
+      color: var(--muted);
       text-decoration: none;
       font-size: 14px;
-      transition: .3s;
     }
 
-    nav a:hover,
-    nav a.active {
-      color: #e13ba9;
-    }
+    nav a:hover, nav a.active { color: var(--accent); }
 
     .hero {
       text-align: center;
       padding: 85px 20px 55px;
-      background:
-        radial-gradient(circle at center, #261022 0%, #080808 65%);
+      background: radial-gradient(ellipse at top, #431638 0%, #09090d 65%);
     }
 
-    .hero small {
-      color: #df42ad;
+    .eyebrow {
+      color: var(--accent);
       letter-spacing: 4px;
-      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: bold;
     }
 
     .hero h1 {
-      font-size: clamp(35px, 6vw, 58px);
+      font-size: clamp(36px, 6vw, 65px);
       margin: 15px 0;
     }
 
     .hero p {
-      color: #aaa;
-      max-width: 650px;
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.7;
       margin: auto;
     }
 
-    .services-section {
-      padding: 45px 7% 90px;
-      max-width: 1250px;
-      margin: auto;
+    .container {
+      width: min(1100px, 86%);
+      margin: 55px auto 90px;
     }
 
     .section-heading {
@@ -99,276 +89,272 @@
       margin-bottom: 35px;
     }
 
-    .section-heading h2 {
-      font-size: 30px;
-    }
+    .section-heading h2 { font-size: 30px; }
 
-    .section-heading p {
-      color: #999;
-      margin-top: 8px;
-    }
+    .section-heading p { color: var(--muted); }
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .service-card {
-      background: #121212;
-      border: 1px solid #292929;
-      border-radius: 13px;
-      padding: 30px 25px;
-      transition: .3s;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      transition: .25s;
     }
 
     .service-card:hover {
-      transform: translateY(-6px);
-      border-color: #c52b91;
-      box-shadow: 0 10px 35px #c52b9120;
+      transform: translateY(-5px);
+      border-color: var(--accent);
     }
 
     .service-number {
-      color: #d83aa5;
+      color: var(--accent);
       font-size: 13px;
       letter-spacing: 2px;
+      font-weight: bold;
     }
 
     .service-card h3 {
-      font-size: 22px;
-      margin: 15px 0 12px;
+      font-size: 23px;
+      margin: 15px 0 10px;
     }
 
     .service-card p {
-      color: #aaa;
-      font-size: 14px;
-      min-height: 65px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
+      color: var(--muted);
+      line-height: 1.7;
+      min-height: 45px;
     }
 
     .service-link {
       display: inline-block;
-      margin-top: 23px;
-      color: #ed62bd;
+      margin-top: 15px;
+      color: white;
+      background: var(--accent);
       text-decoration: none;
-      font-size: 14px;
+      padding: 11px 17px;
+      border-radius: 7px;
+      font-size: 13px;
       font-weight: bold;
     }
 
-    .service-link:hover {
-      color: white;
-    }
+    .service-link:hover { background: #a91d73; }
 
-    .message {
+    .state {
       text-align: center;
-      padding: 45px 20px;
-      color: #aaa;
-      background: #121212;
-      border: 1px solid #292929;
-      border-radius: 12px;
+      color: var(--muted);
+      padding: 35px 15px;
+      line-height: 1.7;
     }
 
-    .message.error {
-      color: #ff9999;
+    .error { color: #ff9eac; }
+
+    .retry {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
     }
 
     .cta {
       text-align: center;
-      padding: 65px 20px;
-      background: #111;
-      border-top: 1px solid #292929;
+      background: #17121b;
+      border: 1px solid var(--border);
+      padding: 45px 20px;
+      border-radius: 15px;
+      margin-top: 55px;
     }
 
-    .cta h2 {
-      font-size: 29px;
-      margin-bottom: 12px;
-    }
-
-    .cta p {
-      color: #aaa;
-      margin-bottom: 25px;
-    }
+    .cta p { color: var(--muted); line-height: 1.7; }
 
     .cta a {
       display: inline-block;
-      padding: 13px 28px;
-      background: #c52b91;
+      margin-top: 12px;
+      padding: 13px 23px;
+      background: var(--accent);
       color: white;
       text-decoration: none;
-      border-radius: 5px;
+      border-radius: 7px;
       font-weight: bold;
     }
 
-    .cta a:hover {
-      background: #e13ba9;
-    }
-
     footer {
-      background: #050505;
-      border-top: 1px solid #252525;
-      color: #777;
+      border-top: 1px solid var(--border);
+      padding: 25px;
       text-align: center;
-      padding: 25px 15px;
+      color: var(--muted);
       font-size: 13px;
     }
 
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
-        text-align: center;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 14px;
-      }
-
-      .hero {
-        padding-top: 60px;
-      }
-
-      .services-section {
-        padding-left: 5%;
-        padding-right: 5%;
-      }
+    @media(max-width: 650px) {
+      header { padding: 18px 5%; }
+      nav { gap: 12px; }
+      .container { width: 90%; }
+      .services-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 60px; }
     }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <a href="index.html" class="logo">SANO <span>ART</span> STUDIO</a>
+<header>
+  <div class="logo">SANO ART STUDIO</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="shop.html">Shop</a>
+    <a href="announcements.html">News</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
 
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="services.html" class="active">Services</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="shop.html">Shop</a>
-      <a href="announcements.html">News</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
+<section class="hero">
+  <div class="eyebrow">WHAT WE CREATE</div>
+  <h1>Our Services</h1>
+  <p>
+    Explore the creative services offered by SANO ART STUDIO.
+    We bring ideas to life through creativity, design and craftsmanship.
+  </p>
+</section>
 
-  <section class="hero">
-    <small>What We Do</small>
-    <h1>Our Creative Services</h1>
-    <p>
-      We turn ideas into meaningful visual experiences through creativity,
-      craftsmanship and attention to detail.
-    </p>
-  </section>
+<main class="container">
 
-  <main class="services-section">
-    <div class="section-heading">
-      <h2>Explore Our Services</h2>
-      <p>Discover what SANO ART STUDIO can create for you.</p>
-    </div>
+  <div class="section-heading">
+    <h2>Creative Services</h2>
+    <p>Discover what we can create for you.</p>
+  </div>
 
-    <div id="servicesGrid" class="services-grid">
-      <div class="message">Loading services...</div>
-    </div>
-  </main>
+  <div id="servicesGrid" class="services-grid">
+    <div class="state">Loading our services...</div>
+  </div>
 
   <section class="cta">
-    <h2>Have a Creative Project in Mind?</h2>
-    <p>Tell us what you need. Let's create something special together.</p>
+    <h2>Have a Project in Mind?</h2>
+    <p>Tell us what you need. We would love to help bring your idea to life.</p>
     <a href="contact.html">Request a Service</a>
   </section>
 
-  <footer>
-    <p>© <span id="year"></span> SANO ART STUDIO. All Rights Reserved.</p>
-  </footer>
+</main>
 
-  <script>
-    const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
+<footer>
+  © <span id="year"></span> SANO ART STUDIO. All rights reserved.
+</footer>
 
-    const db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+<script>
+  const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
 
-    const servicesGrid = document.getElementById("servicesGrid");
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+  const grid = document.getElementById("servicesGrid");
 
-    function createServiceCard(service, index) {
-      const card = document.createElement("article");
-      card.className = "service-card";
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
 
-      const number = document.createElement("div");
-      number.className = "service-number";
-      number.textContent = `SERVICE ${String(index + 1).padStart(2, "0")}`;
+  function createServiceCard(service, index) {
+    const card = document.createElement("article");
+    card.className = "service-card";
 
-      const title = document.createElement("h3");
-      title.textContent = service.name || "Untitled Service";
+    const number = document.createElement("div");
+    number.className = "service-number";
+    number.textContent = "SERVICE " + String(index + 1).padStart(2, "0");
 
-      const description = document.createElement("p");
-      description.textContent =
-        service.description || "Contact us to learn more about this service.";
+    const title = document.createElement("h3");
+    title.textContent = service.name;
 
-      const link = document.createElement("a");
-      link.className = "service-link";
-      link.textContent = "Request This Service →";
+    const description = document.createElement("p");
+    description.textContent =
+      service.description || "Contact us to learn more about this service.";
 
-      const params = new URLSearchParams();
-      params.set("service", service.name || "");
-      link.href = "contact.html?" + params.toString();
+    const link = document.createElement("a");
+    link.className = "service-link";
+    link.href = "contact.html?service=" + encodeURIComponent(service.name);
+    link.textContent = "Request This Service";
 
-      card.append(number, title, description, link);
+    card.append(number, title, description, link);
+    return card;
+  }
 
-      return card;
-    }
+  async function loadServices() {
+    grid.replaceChildren();
 
-    async function loadServices() {
-      servicesGrid.replaceChildren();
+    const loading = document.createElement("div");
+    loading.className = "state";
+    loading.textContent = "Loading our services...";
+    grid.appendChild(loading);
 
-      const loading = document.createElement("div");
-      loading.className = "message";
-      loading.textContent = "Loading services...";
-      servicesGrid.appendChild(loading);
-
+    try {
       const { data, error } = await db
         .from("services")
         .select("id, name, description")
         .order("id", { ascending: true });
 
-      servicesGrid.replaceChildren();
+      if (error) throw error;
 
-      if (error) {
-        const errorMessage = document.createElement("div");
-        errorMessage.className = "message error";
-        errorMessage.textContent =
-          "We couldn't load services right now. Please try again later.";
-
-        servicesGrid.appendChild(errorMessage);
-        console.error("Services loading error:", error);
-        return;
-      }
+      grid.replaceChildren();
 
       if (!data || data.length === 0) {
-        const emptyMessage = document.createElement("div");
-        emptyMessage.className = "message";
-        emptyMessage.textContent =
-          "Our services are being updated. Please check back soon.";
-
-        servicesGrid.appendChild(emptyMessage);
+        const empty = document.createElement("div");
+        empty.className = "state";
+        empty.textContent =
+          "Our services are being updated. Please check again soon.";
+        grid.appendChild(empty);
         return;
       }
 
       data.forEach((service, index) => {
-        servicesGrid.appendChild(
-          createServiceCard(service, index)
-        );
+        grid.appendChild(createServiceCard(service, index));
       });
-    }
 
-    loadServices();
-  </script>
+    } catch (error) {
+      console.error("Services error:", error);
+
+      grid.replaceChildren();
+
+      const message = document.createElement("div");
+      message.className = "state error";
+      message.textContent =
+        "We could not load services. Please check your internet connection and try again.";
+
+      const retry = document.createElement("button");
+      retry.className = "retry";
+      retry.textContent = "Try Again";
+      retry.addEventListener("click", loadServices);
+
+      grid.append(message, retry);
+    }
+  }
+
+  // Automatically refresh when the services table changes.
+  const servicesChannel = db
+    .channel("public-services-updates")
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "services"
+      },
+      () => loadServices()
+    )
+    .subscribe();
+
+  loadServices();
+</script>
 
 </body>
 </html>
