@@ -8,6 +8,8 @@
 <meta name="description" content="SANO ART STUDIO - Photography, fashion, graphic design and artistic decoration.">
 <title>SANO ART STUDIO | Creativity with Distinction</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
   --bg:#101014;
@@ -107,6 +109,7 @@ h1{
   line-height:1;
   letter-spacing:-2px;
   margin:18px 0;
+  white-space:pre-line;
 }
 h1 span{color:var(--silver)}
 .lead{
@@ -126,17 +129,20 @@ h1 span{color:var(--silver)}
   overflow:hidden;
   position:relative;
   border:1px solid #55515c;
+  background:#19191f;
 }
 .heroart img{
   width:100%;
   height:100%;
   object-fit:cover;
+  display:block;
 }
 .heroart:after{
   content:"";
   position:absolute;
   inset:0;
   background:linear-gradient(90deg,#10101488,transparent);
+  pointer-events:none;
 }
 .heroart strong{
   position:absolute;
@@ -203,12 +209,34 @@ h1 span{color:var(--silver)}
   justify-content:space-between;
   align-items:center;
   gap:20px;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  min-height:190px;
+}
+.contact-strip .banner-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  display:none;
+}
+.contact-strip.has-image .banner-image{display:block}
+.contact-strip:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#101014ed,#101014b8);
+  z-index:-1;
 }
 .contact-strip h2{margin:0 0 7px}
 .contact-strip p{
-  color:var(--muted);
+  color:#dedee3;
   margin:0;
 }
+.banner-content{max-width:700px}
 
 /* FOOTER */
 footer{
@@ -301,13 +329,9 @@ footer{
         <a href="contact.html">Contact</a>
       </div>
 
-      <button
-        class="btn menuBtn"
-        id="menuBtn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="navlinks"
-        onclick="toggleMenu()">
+      <button class="btn menuBtn" id="menuBtn"
+        type="button" aria-expanded="false"
+        aria-controls="navlinks" onclick="toggleMenu()">
         Menu
       </button>
     </nav>
@@ -322,9 +346,10 @@ footer{
     <div>
       <div class="eyebrow">ART · QUALITY · CREATIVITY</div>
 
-      <h1>SANO ART<br><span>STUDIO.</span></h1>
+      <h1 id="heroTitle">SANO ART
+<span>STUDIO.</span></h1>
 
-      <p class="lead">
+      <p class="lead" id="heroSubtitle">
         We turn your ideas into beautiful creations through
         photography, fashion, graphic design and artistic decoration.
         Creativity and quality define everything we do.
@@ -341,7 +366,7 @@ footer{
     </div>
 
     <div class="heroart">
-      <img
+      <img id="heroImage"
         src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1200"
         alt="Creative art and photography">
       <strong>SANO<br><span>ART</span></strong>
@@ -356,7 +381,6 @@ footer{
     </div>
 
     <div class="quicklinks">
-
       <a href="services.html" class="quicklink">
         <h3>Our Services</h3>
         <p>Discover the creative services we offer.</p>
@@ -392,15 +416,18 @@ footer{
         <p>Get in touch and let's create something special.</p>
         <span class="arrow">→</span>
       </a>
-
     </div>
   </section>
 
-  <!-- CONTACT BANNER -->
-  <section class="contact-strip">
-    <div>
-      <h2>Have a creative idea?</h2>
-      <p>Let's work together and bring your vision to life.</p>
+  <!-- HOME BANNER -->
+  <section class="contact-strip" id="homeBanner">
+    <img class="banner-image" id="bannerImage" alt="Home banner">
+
+    <div class="banner-content">
+      <h2 id="bannerTitle">Have a creative idea?</h2>
+      <p id="bannerDescription">
+        Let's work together and bring your vision to life.
+      </p>
     </div>
 
     <a href="contact.html" class="btn primary">
@@ -411,26 +438,96 @@ footer{
 </div>
 </main>
 
-<!-- FOOTER WITH ADMIN LOGIN -->
 <footer>
   <div class="wrap footer-content">
-
     <span>© 2026 SANO ART STUDIO. All rights reserved.</span>
-
     <span>Creativity with distinction.</span>
-
     <div class="footer-links">
       <a href="contact.html">Contact</a>
-
-      <a href="admin.html" class="admin-link">
-        Admin Login
-      </a>
+      <a href="admin.html" class="admin-link">Admin Login</a>
     </div>
-
   </div>
 </footer>
 
 <script>
+/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* LOAD HOME PAGE SETTINGS */
+async function loadHomeSettings(){
+  try{
+    const {data,error} = await db
+      .from("site_settings")
+      .select("hero_title,hero_subtitle,hero_image_url,banner_title,banner_description,banner_image_url")
+      .eq("id","home")
+      .maybeSingle();
+
+    if(error){
+      console.error("Home settings error:",error.message);
+      return;
+    }
+
+    if(!data)return;
+
+    /* HERO TITLE */
+    if(data.hero_title && data.hero_title.trim()){
+      document.getElementById("heroTitle").textContent =
+        data.hero_title;
+    }
+
+    /* HERO SUBTITLE */
+    if(data.hero_subtitle && data.hero_subtitle.trim()){
+      document.getElementById("heroSubtitle").textContent =
+        data.hero_subtitle;
+    }
+
+    /* HERO IMAGE */
+    if(data.hero_image_url){
+      const heroImage=document.getElementById("heroImage");
+      heroImage.src=data.hero_image_url;
+      heroImage.onerror=()=>{
+        console.error("Could not load Home Hero image.");
+      };
+    }
+
+    /* BANNER TITLE */
+    if(data.banner_title && data.banner_title.trim()){
+      document.getElementById("bannerTitle").textContent =
+        data.banner_title;
+    }
+
+    /* BANNER DESCRIPTION */
+    if(data.banner_description && data.banner_description.trim()){
+      document.getElementById("bannerDescription").textContent =
+        data.banner_description;
+    }
+
+    /* BANNER IMAGE */
+    if(data.banner_image_url){
+      const banner=document.getElementById("homeBanner");
+      const bannerImage=document.getElementById("bannerImage");
+
+      bannerImage.src=data.banner_image_url;
+      banner.classList.add("has-image");
+
+      bannerImage.onerror=()=>{
+        banner.classList.remove("has-image");
+        console.error("Could not load Home Banner image.");
+      };
+    }
+
+  }catch(error){
+    console.error("Could not load Home Page:",error);
+  }
+}
+
+/* MOBILE MENU */
 function toggleMenu(){
   const menu=document.getElementById("navlinks");
   const button=document.getElementById("menuBtn");
@@ -449,6 +546,9 @@ document.querySelectorAll("#navlinks a").forEach(link=>{
     document.getElementById("menuBtn").setAttribute("aria-expanded","false");
   });
 });
+
+/* START */
+loadHomeSettings();
 </script>
 
 </body>
