@@ -4,78 +4,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
 <title>SANO ART STUDIO | Admin Dashboard</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#101014;--panel:#19191f;--panel2:#22222a;--pink:#ed4c91;--silver:#c7c7d0;--muted:#92929d;--line:#34343d;--white:#f7f7fa}
+:root{
+ --bg:#101014;
+ --panel:#19191f;
+ --panel2:#22222a;
+ --pink:#ed4c91;
+ --silver:#c7c7d0;
+ --muted:#92929d;
+ --line:#34343d;
+ --white:#f7f7fa;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login-card{width:100%;max-width:420px;background:var(--panel);padding:32px;border:1px solid var(--line);border-radius:16px}
-.logo{font-size:22px;letter-spacing:3px;font-weight:bold;color:var(--silver)}
+.login-wrap{
+ min-height:100vh;
+ display:grid;
+ place-items:center;
+ padding:20px;
+}
+.login-card{
+ width:100%;
+ max-width:420px;
+ background:var(--panel);
+ padding:32px;
+ border:1px solid var(--line);
+ border-radius:16px;
+}
+.logo{
+ font-size:22px;
+ letter-spacing:3px;
+ font-weight:bold;
+ color:var(--silver);
+}
 .logo span{color:var(--pink)}
 .login-card h1{font-size:22px;margin:26px 0 8px}
 .muted{color:var(--muted);font-size:13px;line-height:1.6}
 .field{margin:15px 0}
-label{display:block;font-size:13px;color:var(--silver);margin-bottom:8px}
-input,textarea,select{width:100%;padding:12px;background:#111116;border:1px solid var(--line);border-radius:8px;color:white;outline:none}
+label{
+ display:block;
+ font-size:13px;
+ color:var(--silver);
+ margin-bottom:8px;
+}
+input,textarea,select{
+ width:100%;
+ padding:12px;
+ background:#111116;
+ border:1px solid var(--line);
+ border-radius:8px;
+ color:white;
+ outline:none;
+}
 input:focus,textarea:focus,select:focus{border-color:var(--pink)}
 textarea{min-height:100px;resize:vertical}
-.btn{border:0;padding:11px 16px;border-radius:8px;font-weight:bold;background:var(--pink);color:white}
+.btn{
+ border:0;
+ padding:11px 16px;
+ border-radius:8px;
+ font-weight:bold;
+ background:var(--pink);
+ color:white;
+}
 .btn:hover{filter:brightness(1.1)}
-.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--silver)}
+.btn.secondary{
+ background:var(--panel2);
+ border:1px solid var(--line);
+ color:var(--silver);
+}
 .btn.danger{background:#8f3047}
 .btn.small{padding:7px 10px;font-size:12px}
 .full{width:100%}
-#loginMessage,.message{font-size:13px;margin-top:12px;color:#ff9fba;line-height:1.5}
+#loginMessage,.message{
+ font-size:13px;
+ margin-top:12px;
+ color:#ff9fba;
+ line-height:1.5;
+}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#15151a;border-right:1px solid var(--line);padding:24px 15px;flex-shrink:0}
+.sidebar{
+ width:245px;
+ background:#15151a;
+ border-right:1px solid var(--line);
+ padding:24px 15px;
+ flex-shrink:0;
+}
 .sidebar .logo{padding:4px 10px 25px;font-size:18px}
-.nav-label{font-size:10px;letter-spacing:2px;color:var(--muted);padding:15px 10px 8px}
-.nav-btn{display:block;width:100%;text-align:left;background:transparent;color:#b9b9c2;border:0;padding:12px 11px;border-radius:8px;margin:3px 0;font-size:13px}
-.nav-btn:hover,.nav-btn.active{background:#29212a;color:#fff}
+.nav-label{
+ font-size:10px;
+ letter-spacing:2px;
+ color:var(--muted);
+ padding:15px 10px 8px;
+}
+.nav-btn{
+ display:block;
+ width:100%;
+ text-align:left;
+ background:transparent;
+ color:#b9b9c2;
+ border:0;
+ padding:12px 11px;
+ border-radius:8px;
+ margin:3px 0;
+ font-size:13px;
+}
+.nav-btn:hover,.nav-btn.active{
+ background:#29212a;
+ color:#fff;
+}
 .nav-btn.active{border-left:3px solid var(--pink)}
 .main{flex:1;min-width:0;padding:28px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-bottom:28px;
+}
 .topbar h1{font-size:24px;margin:0}
 .topbar p{margin:6px 0 0;color:var(--muted);font-size:12px}
 .content{max-width:1200px;margin:auto}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
-.stat{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:12px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+ margin-bottom:22px;
+}
+.stat{
+ background:var(--panel);
+ border:1px solid var(--line);
+ padding:18px;
+ border-radius:12px;
+}
 .stat span{display:block;color:var(--muted);font-size:12px}
 .stat strong{display:block;font-size:25px;margin-top:9px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:20px;
+ margin-bottom:18px;
+}
 .panel h2{font-size:17px;margin:0 0 16px}
 .panel h3{font-size:14px;margin:0 0 14px;color:var(--silver)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:0 16px;
+}
 .span-2{grid-column:1/-1}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.preview{width:100%;max-width:240px;height:135px;object-fit:cover;border-radius:8px;background:#292930;margin-top:9px;border:1px solid var(--line)}
+.preview{
+ width:100%;
+ max-width:300px;
+ height:170px;
+ object-fit:cover;
+ border-radius:8px;
+ background:#292930;
+ margin-top:9px;
+ border:1px solid var(--line);
+ display:block;
+}
 .current-image{font-size:11px;color:var(--muted);margin-top:6px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
-.item-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden}
-.item-card img{width:100%;height:155px;object-fit:cover;background:#292930;display:block}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+ gap:14px;
+}
+.item-card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:11px;
+ overflow:hidden;
+}
+.item-card img{
+ width:100%;
+ height:155px;
+ object-fit:cover;
+ background:#292930;
+ display:block;
+}
 .item-body{padding:14px}
 .item-body h3{font-size:15px;margin:0 0 8px}
-.item-body p{font-size:12px;line-height:1.5;color:var(--muted);white-space:pre-wrap;margin:0 0 12px}
+.item-body p{
+ font-size:12px;
+ line-height:1.5;
+ color:var(--muted);
+ white-space:pre-wrap;
+ margin:0 0 12px;
+}
 .item-actions{display:flex;gap:8px;flex-wrap:wrap}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}
+th,td{
+ text-align:left;
+ padding:12px 10px;
+ border-bottom:1px solid var(--line);
+ font-size:12px;
+ vertical-align:top;
+}
 th{color:var(--silver);font-weight:bold}
 td{color:#ddd}
 td a{color:#ff86b7}
-.status{padding:5px 8px;border-radius:20px;background:#333;color:#f3c1d5;font-size:11px}
-.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.status{
+ padding:5px 8px;
+ border-radius:20px;
+ background:#333;
+ color:#f3c1d5;
+ font-size:11px;
+}
+.empty{
+ padding:25px;
+ text-align:center;
+ color:var(--muted);
+ font-size:13px;
+}
 .check-row{display:flex;align-items:center;gap:10px;margin:12px 0}
 .check-row input{width:auto}
 .check-row label{margin:0}
+
 @media(max-width:850px){
  .layout{display:block}
- .sidebar{width:100%;padding:12px;border-right:0;border-bottom:1px solid var(--line)}
+ .sidebar{
+  width:100%;
+  padding:12px;
+  border-right:0;
+  border-bottom:1px solid var(--line);
+ }
  .sidebar .logo{padding:8px 8px 12px}
  .nav-label{display:none}
  .nav-list{display:flex;overflow-x:auto;gap:5px}
@@ -95,6 +263,7 @@ td a{color:#ff86b7}
 }
 </style>
 </head>
+
 <body>
 
 <!-- LOGIN -->
@@ -103,15 +272,18 @@ td a{color:#ff86b7}
   <div class="logo">SANO <span>ART</span> STUDIO</div>
   <h1>Admin Login</h1>
   <p class="muted">Sign in to manage your studio website.</p>
+
   <form id="loginForm">
    <div class="field">
     <label>Email address</label>
     <input id="loginEmail" type="email" required autocomplete="username">
    </div>
+
    <div class="field">
     <label>Password</label>
     <input id="loginPassword" type="password" required autocomplete="current-password">
    </div>
+
    <button class="btn full" type="submit" id="loginButton">Sign In</button>
    <div id="loginMessage"></div>
   </form>
@@ -120,9 +292,11 @@ td a{color:#ff86b7}
 
 <!-- DASHBOARD -->
 <div id="dashboard" class="layout hidden">
+
  <aside class="sidebar">
   <div class="logo">SANO <span>ART</span> STUDIO</div>
   <div class="nav-label">MANAGEMENT</div>
+
   <div class="nav-list">
    <button class="nav-btn active" data-page="overview">Dashboard</button>
    <button class="nav-btn" data-page="home">Home Page</button>
@@ -134,6 +308,7 @@ td a{color:#ff86b7}
    <button class="nav-btn" data-page="bookings">Bookings</button>
    <button class="nav-btn" data-page="customers">Customers</button>
   </div>
+
   <div style="padding:18px 8px 0">
    <button class="btn secondary full" id="logoutButton">Sign Out</button>
   </div>
@@ -145,17 +320,23 @@ td a{color:#ff86b7}
     <h1 id="pageTitle">Dashboard</h1>
     <p>SANO ART STUDIO · Website Management</p>
    </div>
-   <a href="./index.html" target="_blank" class="btn secondary" style="text-decoration:none;font-size:12px">View Website ↗</a>
+   <a href="./index.html" target="_blank" rel="noopener" class="btn secondary" style="text-decoration:none;font-size:12px">View Website ↗</a>
   </div>
+
   <div id="pageContent" class="content"></div>
  </main>
 </div>
 
 <script>
+/* SUPABASE CONNECTION */
 const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
 const BUCKET = "studio-media";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
 
 let currentUser = null;
 let currentPage = "overview";
@@ -163,121 +344,227 @@ let editing = {table:null,id:null};
 
 const configs = {
  services:{
-  title:"Services",table:"services",fields:[
+  title:"Services",
+  table:"services",
+  fields:[
    {name:"name",label:"Service Name",required:true},
    {name:"description",label:"Description",type:"textarea"},
    {name:"image_url",label:"Service Image",type:"image"}
-  ],columns:["name","description","image_url"]
+  ]
  },
  products:{
-  title:"Products",table:"products",fields:[
+  title:"Products",
+  table:"products",
+  fields:[
    {name:"name",label:"Product Name",required:true},
    {name:"description",label:"Description",type:"textarea"},
    {name:"price_rwf",label:"Price (RWF)",type:"number",required:true},
    {name:"image_url",label:"Product Image",type:"image"}
-  ],columns:["name","description","price_rwf","image_url"]
+  ]
  },
  gallery:{
-  title:"Gallery",table:"gallery",fields:[
+  title:"Gallery",
+  table:"gallery",
+  fields:[
    {name:"title",label:"Image Title"},
    {name:"description",label:"Description",type:"textarea"},
    {name:"category",label:"Category"},
    {name:"image_url",label:"Gallery Image",type:"image",required:true}
-  ],columns:["title","description","category","image_url"]
+  ]
  },
  portfolio:{
-  title:"Portfolio",table:"portfolio",fields:[
+  title:"Portfolio",
+  table:"portfolio",
+  fields:[
    {name:"title",label:"Project Title",required:true},
    {name:"category",label:"Category"},
    {name:"description",label:"Description",type:"textarea"},
    {name:"image_url",label:"Project Image",type:"image",required:true}
-  ],columns:["title","category","description","image_url"]
+  ]
  },
  announcements:{
-  title:"Announcements",table:"announcements",fields:[
+  title:"Announcements",
+  table:"announcements",
+  fields:[
    {name:"title",label:"Announcement Title",required:true},
    {name:"message",label:"Message",type:"textarea",required:true},
    {name:"image_url",label:"Announcement Image",type:"image"},
    {name:"is_active",label:"Publish announcement",type:"checkbox"}
-  ],columns:["title","message","image_url","is_active"]
+  ]
  }
 };
 
+/* HELPERS */
 function esc(value){
  return String(value ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
+
 function dateText(value){
  if(!value)return "—";
  const d=new Date(value);
  return isNaN(d)?"—":d.toLocaleString();
 }
+
 function showMessage(id,message,isError=true){
  const el=document.getElementById(id);
- if(el){el.textContent=message;el.style.color=isError?"#ff9fba":"#9fe0b2";}
+ if(el){
+  el.textContent=message;
+  el.style.color=isError?"#ff9fba":"#9fe0b2";
+ }
 }
-function setPage(page){
- currentPage=page;
- editing={table:null,id:null};
- document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- const titles={
-  overview:"Dashboard",home:"Home Page Management",services:"Services",
-  products:"Products",gallery:"Gallery",portfolio:"Portfolio",
-  announcements:"Announcements",bookings:"Bookings",customers:"Customers"
- };
- document.getElementById("pageTitle").textContent=titles[page]||"Dashboard";
- if(page==="overview")loadOverview();
- else if(page==="home")loadHome();
- else if(configs[page])loadCollection(page);
- else if(page==="bookings")loadBookings();
- else if(page==="customers")loadCustomers();
-}
-document.querySelectorAll(".nav-btn").forEach(btn=>{
- btn.addEventListener("click",()=>setPage(btn.dataset.page));
-});
 
+/* IMAGE UPLOAD */
+async function uploadImage(file){
+ if(!file)return null;
+
+ if(!file.type || !file.type.startsWith("image/")){
+  throw new Error("Please select a valid image file.");
+ }
+
+ if(file.size>5*1024*1024){
+  throw new Error("Image must be 5MB or smaller.");
+ }
+
+ if(!currentUser){
+  throw new Error("Please sign in before uploading an image.");
+ }
+
+ const ext=(file.name.split(".").pop()||"jpg")
+  .toLowerCase()
+  .replace(/[^a-z0-9]/g,"")||"jpg";
+
+ const random=(
+  window.crypto && typeof window.crypto.randomUUID==="function"
+   ? window.crypto.randomUUID()
+   : Math.random().toString(36).slice(2)
+ );
+
+ const path=`${currentUser.id}/${Date.now()}-${random}.${ext}`;
+
+ const {data,error}=await db.storage
+  .from(BUCKET)
+  .upload(path,file,{
+   cacheControl:"3600",
+   upsert:false,
+   contentType:file.type
+  });
+
+ if(error){
+  throw new Error("Image upload failed: "+error.message);
+ }
+
+ if(!data?.path){
+  throw new Error("Upload completed but no storage path was returned.");
+ }
+
+ const {data:publicData}=db.storage
+  .from(BUCKET)
+  .getPublicUrl(data.path);
+
+ if(!publicData?.publicUrl){
+  throw new Error("Could not create a public image URL.");
+ }
+
+ return publicData.publicUrl;
+}
+
+/* IMAGE FIELD AND PREVIEW */
+function imageField(name,label,value=""){
+ return `
+ <div class="field span-2">
+  <label>${esc(label)}</label>
+
+  <input
+   type="file"
+   accept="image/*"
+   name="${esc(name)}"
+   data-image="${esc(name)}">
+
+  <div class="current-image">
+   ${value
+    ?"Current image is saved. Choose a new file only if you want to replace it."
+    :"No image uploaded yet."}
+  </div>
+
+  ${value
+   ?`<img class="preview" src="${esc(value)}" alt="Current image" loading="lazy">`
+   :""}
+ </div>`;
+}
+
+/* AUTHENTICATION */
 async function verifyAdmin(user){
  if(!user)return false;
- const {data,error}=await db.from("profiles").select("role").eq("id",user.id).maybeSingle();
+
+ const {data,error}=await db
+  .from("profiles")
+  .select("role")
+  .eq("id",user.id)
+  .maybeSingle();
+
  if(error)throw error;
+
  return data?.role==="admin";
 }
+
 async function enterDashboard(user){
  const allowed=await verifyAdmin(user);
+
  if(!allowed){
   await db.auth.signOut();
   throw new Error("This account does not have the admin role in the profiles table.");
  }
+
  currentUser=user;
+
  document.getElementById("loginScreen").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
+
  setPage("overview");
 }
+
 document.getElementById("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  const button=document.getElementById("loginButton");
- button.disabled=true;button.textContent="Signing in...";
+ button.disabled=true;
+ button.textContent="Signing in...";
+
  showMessage("loginMessage","");
+
  try{
   const {data,error}=await db.auth.signInWithPassword({
    email:document.getElementById("loginEmail").value.trim(),
    password:document.getElementById("loginPassword").value
   });
+
   if(error)throw error;
+
   await enterDashboard(data.user);
+
  }catch(error){
   showMessage("loginMessage",error.message||"Login failed.");
  }finally{
-  button.disabled=false;button.textContent="Sign In";
+  button.disabled=false;
+  button.textContent="Sign In";
  }
 });
+
 document.getElementById("logoutButton").addEventListener("click",async()=>{
  await db.auth.signOut();
+
  currentUser=null;
+
  document.getElementById("dashboard").classList.add("hidden");
  document.getElementById("loginScreen").classList.remove("hidden");
 });
+
 db.auth.onAuthStateChange((event,session)=>{
  if(event==="SIGNED_OUT"){
   currentUser=null;
@@ -285,51 +572,107 @@ db.auth.onAuthStateChange((event,session)=>{
   document.getElementById("loginScreen").classList.remove("hidden");
  }
 });
+
 (async()=>{
  const {data:{session}}=await db.auth.getSession();
+
  if(session?.user){
-  try{await enterDashboard(session.user);}
-  catch(error){showMessage("loginMessage",error.message);}
+  try{
+   await enterDashboard(session.user);
+  }catch(error){
+   showMessage("loginMessage",error.message);
+  }
  }
 })();
 
-async function uploadImage(file){
- if(!file)return null;
- if(!file.type.startsWith("image/"))throw new Error("Please select an image file.");
- if(file.size>5*1024*1024)throw new Error("Image must be 5MB or smaller.");
- const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
- const random=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2);
- const path=`${currentUser.id}/${Date.now()}-${random}.${ext}`;
- const {error}=await db.storage.from(BUCKET).upload(path,file,{
-  cacheControl:"3600",upsert:false,contentType:file.type
+/* NAVIGATION */
+function setPage(page){
+ currentPage=page;
+ editing={table:null,id:null};
+ window.currentEditingRecord=null;
+
+ document.querySelectorAll(".nav-btn").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
  });
- if(error)throw error;
- const {data}=db.storage.from(BUCKET).getPublicUrl(path);
- return data.publicUrl;
+
+ const titles={
+  overview:"Dashboard",
+  home:"Home Page Management",
+  services:"Services",
+  products:"Products",
+  gallery:"Gallery",
+  portfolio:"Portfolio",
+  announcements:"Announcements",
+  bookings:"Bookings",
+  customers:"Customers"
+ };
+
+ document.getElementById("pageTitle").textContent=titles[page]||"Dashboard";
+
+ if(page==="overview")loadOverview();
+ else if(page==="home")loadHome();
+ else if(configs[page])loadCollection(page);
+ else if(page==="bookings")loadBookings();
+ else if(page==="customers")loadCustomers();
 }
-function imageField(name,label,value=""){
- return `<div class="field span-2">
-  <label>${esc(label)}</label>
-  <input type="file" accept="image/*" name="${esc(name)}" data-image="${esc(name)}">
-  <div class="current-image">${value?"Current image is saved. Choose a new file only if you want to replace it.":"No image uploaded yet."}</div>
-  ${value?`<img class="preview" src="${esc(value)}" alt="Current image">`:""}
+
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>setPage(btn.dataset.page));
+});
+
+/* COLLECTION FORMS */
+function inputField(field,value=""){
+ const name=esc(field.name);
+ const label=esc(field.label);
+
+ if(field.type==="image"){
+  return imageField(field.name,field.label,value);
+ }
+
+ if(field.type==="textarea"){
+  return `
+   <div class="field span-2">
+    <label>${label}</label>
+    <textarea name="${name}">${esc(value)}</textarea>
+   </div>`;
+ }
+
+ if(field.type==="checkbox"){
+  return `
+   <div class="field span-2 check-row">
+    <input type="checkbox" name="${name}" id="check_${name}" ${value===false?"":"checked"}>
+    <label for="check_${name}">${label}</label>
+   </div>`;
+ }
+
+ const type=field.type==="number"?"number":"text";
+
+ return `
+ <div class="field">
+  <label>${label}</label>
+  <input
+   type="${type}"
+   name="${name}"
+   value="${esc(value)}"
+   ${field.required?"required":""}
+   ${field.type==="number"?'min="0" step="0.01"':""}>
  </div>`;
 }
-function inputField(field,value=""){
- const name=esc(field.name),label=esc(field.label);
- if(field.type==="image")return imageField(field.name,field.label,value);
- if(field.type==="textarea")return `<div class="field span-2"><label>${label}</label><textarea name="${name}">${esc(value)}</textarea></div>`;
- if(field.type==="checkbox")return `<div class="field span-2 check-row"><input type="checkbox" name="${name}" id="check_${name}" ${value===false?"":"checked"}><label for="check_${name}">${label}</label></div>`;
- const type=field.type==="number"?"number":"text";
- return `<div class="field"><label>${label}</label><input type="${type}" name="${name}" value="${esc(value)}" ${field.required?"required":""} ${field.type==="number"?'min="0" step="0.01"':""}></div>`;
-}
+
 function formMarkup(key,record={}){
  const config=configs[key];
- return `<div class="panel">
+
+ return `
+ <div class="panel">
   <h2 id="formHeading">${record.id?"Edit":"Add"} ${esc(config.title.slice(0,-1))}</h2>
+
   <form id="recordForm" data-key="${key}">
-   <div class="form-grid">${config.fields.map(f=>inputField(f,record[f.name])).join("")}</div>
+   <div class="form-grid">
+    ${config.fields.map(f=>inputField(f,record[f.name])).join("")}
+   </div>
+
    <div id="formMessage" class="message"></div>
+
    <div class="actions">
     <button class="btn" type="submit">Save</button>
     <button class="btn secondary" type="button" id="cancelEdit">Clear / Cancel</button>
@@ -337,29 +680,56 @@ function formMarkup(key,record={}){
   </form>
  </div>`;
 }
+
 async function loadCollection(key,editRecord=null){
  const config=configs[key];
  const content=document.getElementById("pageContent");
+
  content.innerHTML=formMarkup(key,editRecord||{});
- document.getElementById("cancelEdit").addEventListener("click",()=>loadCollection(key));
+
+ document.getElementById("cancelEdit").addEventListener("click",()=>{
+  editing={table:null,id:null};
+  window.currentEditingRecord=null;
+  loadCollection(key);
+ });
+
  document.getElementById("recordForm").addEventListener("submit",saveRecord);
- const {data,error}=await db.from(config.table).select("*").order("id",{ascending:false});
+
+ const {data,error}=await db
+  .from(config.table)
+  .select("*")
+  .order("created_at",{ascending:false});
+
  if(error){
-  content.insertAdjacentHTML("beforeend",`<div class="panel message">${esc(error.message)}</div>`);
+  content.insertAdjacentHTML(
+   "beforeend",
+   `<div class="panel message">${esc(error.message)}</div>`
+  );
   return;
  }
+
  const cards=(data||[]).map(row=>{
   const image=row.image_url||"";
   const title=row.name||row.title||"Untitled";
   const description=row.description||row.message||"";
-  const meta=key==="products"?`RWF ${Number(row.price_rwf||0).toLocaleString()}`:
-   key==="announcements"?(row.is_active?"Active":"Inactive"):(row.category||"");
-  return `<article class="item-card">
-   ${image?`<img src="${esc(image)}" alt="${esc(title)}">`:""}
+
+  const meta=key==="products"
+   ?`RWF ${Number(row.price_rwf||0).toLocaleString()}`
+   :key==="announcements"
+    ?(row.is_active?"Active":"Inactive")
+    :(row.category||"");
+
+  return `
+  <article class="item-card">
+   ${image
+    ?`<img src="${esc(image)}" alt="${esc(title)}" loading="lazy">`
+    :""}
+
    <div class="item-body">
     <h3>${esc(title)}</h3>
     ${meta?`<p>${esc(meta)}</p>`:""}
     <p>${esc(description)}</p>
+
     <div class="item-actions">
      <button class="btn small secondary" data-edit="${esc(row.id)}">Edit</button>
      <button class="btn small danger" data-delete="${esc(row.id)}">Delete</button>
@@ -367,191 +737,464 @@ async function loadCollection(key,editRecord=null){
    </div>
   </article>`;
  }).join("");
- content.insertAdjacentHTML("beforeend",`<h2 style="font-size:17px;margin:25px 0 14px">Saved ${esc(config.title)}</h2>
-  <div class="cards">${cards||'<div class="empty">No records added yet.</div>'}</div>`);
- content.querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>{
-  const row=data.find(r=>String(r.id)===btn.dataset.edit);
-  loadCollection(key,row);
-  window.scrollTo({top:0,behavior:"smooth"});
- }));
- content.querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteRecord(key,btn.dataset.delete)));
+
+ content.insertAdjacentHTML(
+  "beforeend",
+  `<h2 style="font-size:17px;margin:25px 0 14px">Saved ${esc(config.title)}</h2>
+   <div class="cards">${cards||'<div class="empty">No records added yet.</div>'}</div>`
+ );
+
+ content.querySelectorAll("[data-edit]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   const row=data.find(r=>String(r.id)===btn.dataset.edit);
+   editing={table:config.table,id:row.id};
+   window.currentEditingRecord=row;
+   loadCollection(key,row);
+   window.scrollTo({top:0,behavior:"smooth"});
+  });
+ });
+
+ content.querySelectorAll("[data-delete]").forEach(btn=>{
+  btn.addEventListener("click",()=>deleteRecord(key,btn.dataset.delete));
+ });
 }
+
 async function saveRecord(e){
  e.preventDefault();
+
  const form=e.currentTarget;
- const key=form.dataset.key,config=configs[key];
+ const key=form.dataset.key;
+ const config=configs[key];
  const button=form.querySelector('button[type="submit"]');
- button.disabled=true;button.textContent="Saving...";
+
+ button.disabled=true;
+ button.textContent="Saving...";
+
  try{
   const fd=new FormData(form);
   const payload={};
+
   for(const field of config.fields){
    if(field.type==="image"){
     const file=form.querySelector(`[data-image="${field.name}"]`).files[0];
-    const old=editing.table===config.table?window.currentEditingRecord?.[field.name]:null;
-    if(file)payload[field.name]=await uploadImage(file);
-    else if(old)payload[field.name]=old;
-    else if(field.required)throw new Error(`Please upload ${field.label}.`);
+    const old=editing.table===config.table
+     ?window.currentEditingRecord?.[field.name]
+     :null;
+
+    if(file){
+     payload[field.name]=await uploadImage(file);
+    }else if(old){
+     payload[field.name]=old;
+    }else if(field.required){
+     throw new Error(`Please upload ${field.label}.`);
+    }
+
    }else if(field.type==="checkbox"){
     payload[field.name]=form.querySelector(`[name="${field.name}"]`).checked;
+
    }else{
     const value=String(fd.get(field.name)||"").trim();
-    if(field.required&&!value)throw new Error(`${field.label} is required.`);
-    payload[field.name]=field.type==="number"?(value===""?null:Number(value)):value||null;
+
+    if(field.required&&!value){
+     throw new Error(`${field.label} is required.`);
+    }
+
+    payload[field.name]=field.type==="number"
+     ?(value===""?null:Number(value))
+     :value||null;
    }
   }
+
   let result;
+
   if(editing.table===config.table&&editing.id){
-   result=await db.from(config.table).update(payload).eq("id",editing.id);
+   result=await db
+    .from(config.table)
+    .update(payload)
+    .eq("id",editing.id);
   }else{
-   result=await db.from(config.table).insert(payload);
+   result=await db
+    .from(config.table)
+    .insert(payload);
   }
+
   if(result.error)throw result.error;
-  editing={table:null,id:null};window.currentEditingRecord=null;
+
+  editing={table:null,id:null};
+  window.currentEditingRecord=null;
+
   await loadCollection(key);
+
  }catch(error){
+  console.error("Record save error:",error);
   showMessage("formMessage",error.message||"Could not save record.");
  }finally{
-  button.disabled=false;button.textContent="Save";
+  button.disabled=false;
+  button.textContent="Save";
  }
 }
+
 async function deleteRecord(key,id){
  if(!confirm("Delete this record? This cannot be undone."))return;
- const {error}=await db.from(configs[key].table).delete().eq("id",id);
- if(error){alert(error.message);return;}
+
+ const {error}=await db
+  .from(configs[key].table)
+  .delete()
+  .eq("id",id);
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
  await loadCollection(key);
 }
 
-const originalLoadCollection=loadCollection;
-loadCollection=async function(key,editRecord=null){
- editing={table:editRecord?configs[key].table:null,id:editRecord?.id||null};
- window.currentEditingRecord=editRecord;
- await originalLoadCollection(key,editRecord);
-};
-
+/* DASHBOARD OVERVIEW */
 async function loadOverview(){
  const content=document.getElementById("pageContent");
  content.innerHTML='<div class="empty">Loading dashboard...</div>';
- const tables=["services","products","gallery","portfolio","announcements","bookings","customers"];
- const results=await Promise.all(tables.map(t=>db.from(t).select("*",{count:"exact",head:true})));
- const values=results.map(r=>r.count??"—");
- content.innerHTML=`<div class="stats">
-  ${tables.map((t,i)=>`<div class="stat"><span>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</span><strong>${values[i]}</strong></div>`).join("")}
+
+ const tables=[
+  "services","products","gallery","portfolio",
+  "announcements","bookings","customers"
+ ];
+
+ const results=await Promise.all(
+  tables.map(t=>db.from(t).select("*",{count:"exact",head:true}))
+ );
+
+ const values=results.map(r=>r.error?"—":(r.count??0));
+
+ content.innerHTML=`
+ <div class="stats">
+  ${tables.map((t,i)=>`
+   <div class="stat">
+    <span>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</span>
+    <strong>${values[i]}</strong>
+   </div>`).join("")}
  </div>
+
  <div class="panel">
   <h2>Welcome to SANO ART STUDIO</h2>
   <p class="muted">Manage your website content, images, bookings and customers from this dashboard.</p>
+
   <div class="actions">
    <button class="btn" data-goto="home">Manage Home Page</button>
    <button class="btn secondary" data-goto="services">Manage Services</button>
    <button class="btn secondary" data-goto="bookings">View Bookings</button>
   </div>
  </div>`;
- content.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.goto)));
+
+ content.querySelectorAll("[data-goto]").forEach(b=>{
+  b.addEventListener("click",()=>setPage(b.dataset.goto));
+ });
 }
 
+/* HOME PAGE MANAGEMENT */
 async function loadHome(){
  const content=document.getElementById("pageContent");
+
  content.innerHTML='<div class="empty">Loading Home Page settings...</div>';
- const {data,error}=await db.from("site_settings").select("*").eq("id","home").maybeSingle();
- if(error){content.innerHTML=`<div class="panel message">${esc(error.message)}</div>`;return;}
+
+ const {data,error}=await db
+  .from("site_settings")
+  .select("*")
+  .eq("id","home")
+  .maybeSingle();
+
+ if(error){
+  content.innerHTML=`<div class="panel message">${esc(error.message)}</div>`;
+  return;
+ }
+
  const row=data||{};
+
  content.innerHTML=`
  <div class="panel">
   <h2>Hero Section</h2>
   <p class="muted">Manage the main image and text displayed at the top of your Home Page.</p>
+
   <form id="heroForm">
    <div class="form-grid">
-    <div class="field"><label>Main Title</label><input name="hero_title" value="${esc(row.hero_title||"")}" placeholder="Enter main title"></div>
-    <div class="field"><label>Subtitle</label><input name="hero_subtitle" value="${esc(row.hero_subtitle||"")}" placeholder="Enter subtitle"></div>
+    <div class="field">
+     <label>Main Title</label>
+     <input name="hero_title" value="${esc(row.hero_title||"")}" placeholder="Enter main title">
+    </div>
+
+    <div class="field">
+     <label>Subtitle</label>
+     <input name="hero_subtitle" value="${esc(row.hero_subtitle||"")}" placeholder="Enter subtitle">
+    </div>
+
     ${imageField("hero_image_url","Hero Image",row.hero_image_url||"")}
    </div>
+
    <div id="heroMessage" class="message"></div>
    <button class="btn" type="submit">Save Hero Section</button>
   </form>
  </div>
+
  <div class="panel">
   <h2>Home Banner</h2>
   <p class="muted">Manage the banner image and its text.</p>
+
   <form id="bannerForm">
    <div class="form-grid">
-    <div class="field"><label>Banner Title</label><input name="banner_title" value="${esc(row.banner_title||"")}" placeholder="Enter banner title"></div>
-    <div class="field span-2"><label>Banner Description</label><textarea name="banner_description" placeholder="Enter banner description">${esc(row.banner_description||"")}</textarea></div>
+    <div class="field">
+     <label>Banner Title</label>
+     <input name="banner_title" value="${esc(row.banner_title||"")}" placeholder="Enter banner title">
+    </div>
+
+    <div class="field span-2">
+     <label>Banner Description</label>
+     <textarea name="banner_description" placeholder="Enter banner description">${esc(row.banner_description||"")}</textarea>
+    </div>
+
     ${imageField("banner_image_url","Banner Image",row.banner_image_url||"")}
    </div>
+
    <div id="bannerMessage" class="message"></div>
    <button class="btn" type="submit">Save Home Banner</button>
   </form>
  </div>`;
- document.getElementById("heroForm").addEventListener("submit",e=>saveHomePart(e,"hero"));
- document.getElementById("bannerForm").addEventListener("submit",e=>saveHomePart(e,"banner"));
+
+ document.getElementById("heroForm").addEventListener(
+  "submit",
+  e=>saveHomePart(e,"hero")
+ );
+
+ document.getElementById("bannerForm").addEventListener(
+  "submit",
+  e=>saveHomePart(e,"banner")
+ );
 }
+
+/* CORRECTED HOME SAVE FUNCTION */
 async function saveHomePart(e,part){
  e.preventDefault();
+
  const form=e.currentTarget;
- const button=form.querySelector("button[type=submit]");
- button.disabled=true;button.textContent="Saving...";
+ const button=form.querySelector('button[type="submit"]');
+
+ button.disabled=true;
+ button.textContent="Saving...";
+
  try{
-  const payload={id:"home",updated_at:new Date().toISOString()};
-  const fields=part==="hero"?["hero_title","hero_subtitle","hero_image_url"]:
-   ["banner_title","banner_description","banner_image_url"];
+  const payload={
+   updated_at:new Date().toISOString()
+  };
+
+  const fields=part==="hero"
+   ?["hero_title","hero_subtitle","hero_image_url"]
+   :["banner_title","banner_description","banner_image_url"];
+
+  const formData=new FormData(form);
+
   for(const name of fields){
+
    if(name.endsWith("_image_url")){
-    const file=form.querySelector(`[name="${name}"]`).files[0];
-    if(file)payload[name]=await uploadImage(file);
+    const fileInput=form.querySelector(`[name="${name}"]`);
+    const file=fileInput?.files?.[0];
+
+    /*
+      If a new image is selected, upload it.
+      If no new image is selected, leave the existing URL unchanged.
+    */
+    if(file){
+     payload[name]=await uploadImage(file);
+    }
+
    }else{
-    payload[name]=String(new FormData(form).get(name)||"").trim()||null;
+    payload[name]=String(formData.get(name)||"").trim()||null;
    }
   }
-  const {error}=await db.from("site_settings").upsert(payload,{onConflict:"id"});
-  if(error)throw error;
-  showMessage(part+"Message","Saved successfully.",false);
+
+  /*
+    Update only the selected Home section.
+    This prevents Hero saves from clearing Banner fields,
+    and Banner saves from clearing Hero fields.
+  */
+  const {data:updated,error:updateError}=await db
+   .from("site_settings")
+   .update(payload)
+   .eq("id","home")
+   .select("id")
+   .maybeSingle();
+
+  if(updateError)throw updateError;
+
+  /*
+    If the Home row does not exist, create it.
+  */
+  if(!updated){
+   const {error:insertError}=await db
+    .from("site_settings")
+    .insert({
+     id:"home",
+     ...payload
+    });
+
+   if(insertError)throw insertError;
+  }
+
+  /*
+    Reload the Admin form so the saved image preview appears.
+  */
   await loadHome();
+
+  showMessage(
+   part+"Message",
+   "Saved successfully. Your image and settings have been saved.",
+   false
+  );
+
  }catch(error){
-  showMessage(part+"Message",error.message||"Could not save Home settings.");
+  console.error("Home settings save error:",error);
+
+  showMessage(
+   part+"Message",
+   error.message||"Could not save Home settings."
+  );
+
  }finally{
-  button.disabled=false;button.textContent=part==="hero"?"Save Hero Section":"Save Home Banner";
+  button.disabled=false;
+  button.textContent=part==="hero"
+   ?"Save Hero Section"
+   :"Save Home Banner";
  }
 }
 
+/* BOOKINGS */
 async function loadBookings(){
  const content=document.getElementById("pageContent");
+
  content.innerHTML='<div class="empty">Loading bookings...</div>';
- const {data,error}=await db.from("bookings")
+
+ const {data,error}=await db
+  .from("bookings")
   .select("id,description,reference_image_url,status,created_at,customers(full_name,phone,email),services(name)")
-  .order("id",{ascending:false});
- if(error){content.innerHTML=`<div class="panel message">Could not load bookings: ${esc(error.message)}</div>`;return;}
- if(!data.length){content.innerHTML='<div class="panel empty">No bookings received yet.</div>';return;}
- content.innerHTML=`<div class="panel"><div class="table-wrap"><table>
- <thead><tr><th>Customer</th><th>Contact</th><th>Service</th><th>Description</th><th>Reference</th><th>Date</th><th>Status</th></tr></thead>
- <tbody>${data.map(b=>`<tr>
- <td>${esc(b.customers?.full_name||"—")}</td>
- <td>${esc(b.customers?.phone||"—")}<br>${esc(b.customers?.email||"")}</td>
- <td>${esc(b.services?.name||"—")}</td>
- <td>${esc(b.description||"—")}</td>
- <td>${b.reference_image_url?`<a href="${esc(b.reference_image_url)}" target="_blank" rel="noopener">View image</a>`:"—"}</td>
- <td>${esc(dateText(b.created_at))}</td>
- <td><select data-status="${b.id}">
- ${["pending","confirmed","completed","cancelled"].map(s=>`<option value="${s}" ${b.status===s?"selected":""}>${s}</option>`).join("")}
- </select><button class="btn small" data-save-status="${b.id}" style="margin-top:6px">Update</button></td>
- </tr>`).join("")}</tbody></table></div></div>`;
- content.querySelectorAll("[data-save-status]").forEach(btn=>btn.addEventListener("click",async()=>{
-  const id=btn.dataset.saveStatus;
-  const status=content.querySelector(`[data-status="${id}"]`).value;
-  const {error}=await db.from("bookings").update({status}).eq("id",id);
-  if(error)alert(error.message);else alert("Booking status updated.");
- }));
+  .order("created_at",{ascending:false});
+
+ if(error){
+  content.innerHTML=`<div class="panel message">Could not load bookings: ${esc(error.message)}</div>`;
+  return;
+ }
+
+ if(!data.length){
+  content.innerHTML='<div class="panel empty">No bookings received yet.</div>';
+  return;
+ }
+
+ content.innerHTML=`
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Customer</th>
+      <th>Contact</th>
+      <th>Service</th>
+      <th>Description</th>
+      <th>Reference</th>
+      <th>Date</th>
+      <th>Status</th>
+     </tr>
+    </thead>
+
+    <tbody>
+     ${data.map(b=>`
+      <tr>
+       <td>${esc(b.customers?.full_name||"—")}</td>
+       <td>${esc(b.customers?.phone||"—")}<br>${esc(b.customers?.email||"")}</td>
+       <td>${esc(b.services?.name||"—")}</td>
+       <td>${esc(b.description||"—")}</td>
+       <td>
+        ${b.reference_image_url
+         ?`<a href="${esc(b.reference_image_url)}" target="_blank" rel="noopener">View image</a>`
+         :"—"}
+       </td>
+       <td>${esc(dateText(b.created_at))}</td>
+       <td>
+        <select data-status="${esc(b.id)}">
+         ${["pending","confirmed","completed","cancelled"].map(s=>`
+          <option value="${s}" ${b.status===s?"selected":""}>${s}</option>
+         `).join("")}
+        </select>
+
+        <button class="btn small" data-save-status="${esc(b.id)}" style="margin-top:6px">
+         Update
+        </button>
+       </td>
+      </tr>
+     `).join("")}
+    </tbody>
+   </table>
+  </div>
+ </div>`;
+
+ content.querySelectorAll("[data-save-status]").forEach(btn=>{
+  btn.addEventListener("click",async()=>{
+   const id=btn.dataset.saveStatus;
+   const status=content.querySelector(`[data-status="${id}"]`).value;
+
+   const {error}=await db
+    .from("bookings")
+    .update({status})
+    .eq("id",id);
+
+   if(error)alert(error.message);
+   else alert("Booking status updated.");
+  });
+ });
 }
+
+/* CUSTOMERS */
 async function loadCustomers(){
  const content=document.getElementById("pageContent");
+
  content.innerHTML='<div class="empty">Loading customers...</div>';
- const {data,error}=await db.from("customers").select("*").order("id",{ascending:false});
- if(error){content.innerHTML=`<div class="panel message">${esc(error.message)}</div>`;return;}
- content.innerHTML=`<div class="panel"><div class="table-wrap"><table>
- <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Joined</th></tr></thead>
- <tbody>${data.map(c=>`<tr><td>${esc(c.full_name)}</td><td>${esc(c.phone)}</td><td>${esc(c.email||"—")}</td><td>${esc(dateText(c.created_at))}</td></tr>`).join("")}</tbody>
- </table></div>${data.length?"":'<div class="empty">No customers found.</div>'}</div>`;
+
+ const {data,error}=await db
+  .from("customers")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  content.innerHTML=`<div class="panel message">${esc(error.message)}</div>`;
+  return;
+ }
+
+ content.innerHTML=`
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Name</th>
+      <th>Phone</th>
+      <th>Email</th>
+      <th>Joined</th>
+     </tr>
+    </thead>
+
+    <tbody>
+     ${data.map(c=>`
+      <tr>
+       <td>${esc(c.full_name)}</td>
+       <td>${esc(c.phone)}</td>
+       <td>${esc(c.email||"—")}</td>
+       <td>${esc(dateText(c.created_at))}</td>
+      </tr>
+     `).join("")}
+    </tbody>
+   </table>
+  </div>
+
+  ${data.length?"":'<div class="empty">No customers found.</div>'}
+ </div>`;
 }
 </script>
+
 </body>
 </html>
