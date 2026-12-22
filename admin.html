@@ -4,173 +4,1001 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101014">
-<title>SANO ART STUDIO</title>
+<meta name="theme-color" content="#080808">
+<title>Admin Dashboard | SANO ART STUDIO</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root {
-  --bg:#101014;
-  --surface:#19191f;
-  --line:#383840;
-  --white:#f2f2f4;
-  --muted:#aaaab4;
-  --pink:#d72d83;
-  --silver:#c9c9d0;
+:root{
+  --bg:#080808;--panel:#121212;--panel2:#191919;
+  --text:#eee;--muted:#999;--accent:#d52b91;
+  --border:#292929;--green:#43c58a;--red:#ed6262;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--white);
-  font:15px/1.6 Arial,sans-serif;
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.login-screen{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;padding:20px;
 }
-a{text-decoration:none;color:inherit}
-.wrap{width:min(1120px,91%);margin:auto}
-header{
-  position:sticky;top:0;z-index:20;
-  background:#101014ed;border-bottom:1px solid var(--line);
+.login-card{
+  width:min(420px,100%);background:var(--panel);
+  border:1px solid var(--border);border-radius:14px;
+  padding:32px;
 }
-nav{
-  min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:15px;
+.logo{text-align:center;font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--accent)}
+.login-card h1{text-align:center;font-size:21px;margin:28px 0 7px}
+.login-card>p{text-align:center;color:var(--muted);font-size:13px;margin-bottom:25px}
+.field{margin-bottom:16px}
+label{display:block;color:#ccc;font-size:12px;margin-bottom:7px}
+input,select,textarea{
+  width:100%;padding:12px;background:#090909;color:white;
+  border:1px solid #363636;border-radius:7px;outline:none;
 }
-.logo{font-weight:900;letter-spacing:2px;font-size:19px}
-.logo span{color:var(--pink)}
-.navlinks{display:flex;gap:18px;font-size:13px;color:#ddd}
-.navlinks a:hover{color:var(--pink)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:95px;resize:vertical}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:11px 18px;border:1px solid var(--silver);
-  border-radius:5px;color:white;background:transparent;
+  border:0;background:var(--accent);color:white;
+  padding:11px 16px;border-radius:7px;font-size:12px;
   font-weight:bold;cursor:pointer;
 }
-.btn.primary{background:var(--silver);color:#111}
-.menuBtn{display:none}
-.hero{
-  min-height:620px;display:grid;grid-template-columns:1fr 1fr;
-  align-items:center;gap:45px;padding:65px 0;
+.btn:hover{background:#ad1d75}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.secondary{background:#252525;border:1px solid #444}
+.btn.danger{background:#742044}
+.btn.full{width:100%}
+.message{font-size:12px;margin-top:14px;line-height:1.6}
+.message.error{color:#ff8585}
+.message.success{color:#72dba9}
+
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;background:#101010;border-right:1px solid var(--border);
+  padding:25px 17px;position:fixed;top:0;bottom:0;left:0;overflow-y:auto;
 }
-.eyebrow{color:var(--pink);font-size:11px;letter-spacing:3px;font-weight:800}
-h1{font-size:clamp(48px,6vw,78px);line-height:1;letter-spacing:-2px;margin:18px 0}
-h1 span{color:#aaaab4}
-.lead{color:var(--muted);font-size:17px;max-width:470px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.heroart{height:420px;border-radius:12px;overflow:hidden;position:relative;border:1px solid #55515c}
-.heroart img{width:100%;height:100%;object-fit:cover}
-.heroart:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10101477,transparent)}
-.heroart strong{position:absolute;z-index:2;left:22px;bottom:22px;font-size:48px;letter-spacing:5px;line-height:1}
-.heroart strong span{color:var(--pink)}
-.quicklinks{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:10px 0 75px}
-.quicklink{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:20px;transition:.2s}
-.quicklink:hover{border-color:var(--pink);transform:translateY(-3px)}
-.quicklink h3{margin:0 0 5px}
-.quicklink p{margin:0;color:var(--muted);font-size:13px}
-.arrow{color:var(--pink);font-size:20px;margin-top:10px;display:block}
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:850px){
-  .navlinks{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:#19191f;flex-direction:column;border-bottom:1px solid var(--line)}
-  .menuBtn{display:inline-flex}
-  .hero{grid-template-columns:1fr;padding:50px 0}
-  .heroart{height:320px}
-  .quicklinks{grid-template-columns:repeat(2,1fr)}
+.sidebar .logo{text-align:left;font-size:19px;padding:0 10px 28px}
+.menu-label{color:#777;font-size:10px;letter-spacing:2px;margin:20px 10px 10px}
+.menu button{
+  display:block;width:100%;border:0;background:transparent;color:#bbb;
+  text-align:left;padding:12px;border-radius:7px;margin:3px 0;font-size:13px;
 }
-@media(max-width:520px){
-  .quicklinks{grid-template-columns:1fr}
-  .heroart{height:260px}
-  .logo{font-size:15px}
+.menu button:hover,.menu button.active{background:rgba(213,43,145,.13);color:#fff}
+.menu button.active{border-left:3px solid var(--accent)}
+.sidebar-bottom{border-top:1px solid var(--border);margin-top:30px;padding-top:17px}
+.sidebar-bottom button,.sidebar-bottom a{
+  display:block;color:#aaa;font-size:12px;padding:10px;background:none;border:0;text-decoration:none;
+}
+.main{margin-left:245px;width:calc(100% - 245px);padding:25px 4%}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;padding-bottom:25px;border-bottom:1px solid var(--border);
+}
+.topbar h1{font-size:24px}
+.topbar p{font-size:12px;color:var(--muted);margin-top:5px}
+.admin-tag{border:1px solid var(--border);padding:9px 13px;border-radius:30px;font-size:12px}
+.page{display:none;padding-top:28px}
+.page.active{display:block}
+.page-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;margin-bottom:22px;
+}
+.page-heading h2{font-size:22px}
+.page-heading p{font-size:13px;color:var(--muted);margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:25px 0}
+.stat,.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:11px;padding:20px;
+}
+.stat span{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:27px;margin-top:10px}
+.panel{margin-bottom:20px}
+.panel h3{font-size:16px;margin-bottom:15px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:13px 12px;border-bottom:1px solid var(--border);text-align:left;font-size:12px}
+th{color:var(--muted);font-weight:600}
+td{color:#ddd}
+.empty{color:var(--muted);text-align:center;padding:25px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field.full{grid-column:1/-1}
+.toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.toolbar input{max-width:280px}
+.notice{
+  color:#e8b9d5;background:rgba(213,43,145,.08);
+  border:1px solid rgba(213,43,145,.25);border-radius:8px;
+  padding:13px;font-size:12px;margin-bottom:20px;line-height:1.6;
+}
+.quick-links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quick-links button{
+  background:var(--panel2);border:1px solid var(--border);
+  color:#eee;padding:18px;border-radius:9px;text-align:left;
+}
+.quick-links button:hover{border-color:var(--accent)}
+.quick-links span{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.small-btn{padding:7px 10px;font-size:10px}
+.status-select{min-width:115px;padding:7px;font-size:11px}
+.thumb{width:48px;height:42px;object-fit:cover;border-radius:5px}
+#appMessage{margin:15px 0;font-size:12px;line-height:1.6}
+#appMessage.error{color:#ff8585}
+#appMessage.success{color:#72dba9}
+@media(max-width:900px){
+  .sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .sidebar{position:relative;width:100%;bottom:auto;border-right:0;border-bottom:1px solid var(--border)}
+  .layout{display:block}.main{margin:0;width:100%;padding:20px 5%}
+  .menu{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+  .sidebar-bottom{display:flex;justify-content:space-between}
+  .topbar h1{font-size:19px}.admin-tag{font-size:10px}
+  .quick-links{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+}
+@media(max-width:420px){
+  .stats{grid-template-columns:1fr 1fr}
+  .quick-links{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 
-<header>
-<div class="wrap">
-<nav>
-  <a href="index.html" class="logo">SANO <span>ART STUDIO</span></a>
-  <div class="navlinks" id="navlinks">
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="portfolio.html">Portfolio</a>
-    <a href="shop.html">Shop</a>
-    <a href="announcements.html">Announcements</a>
-    <a href="contact.html">Contact</a>
-  </div>
-  <button class="btn menuBtn" onclick="toggleMenu()">Menu</button>
-</nav>
-</div>
-</header>
+<!-- LOGIN -->
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="logo">SANO <span>ART</span> STUDIO</div>
+    <h1>Admin Login</h1>
+    <p>Sign in to manage your studio website.</p>
 
-<main>
-<div class="wrap">
-<section class="hero">
-  <div>
-    <div class="eyebrow">ART · QUALITY · CREATIVITY</div>
-    <h1>SANO ART<br><span>STUDIO.</span></h1>
-    <p class="lead">
-      We turn your ideas into beautiful creations through
-      photography, fashion, graphic design and artistic decoration.
-      Creativity and quality define everything we do.
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">Admin Email</label>
+        <input id="email" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn full" id="loginButton" type="submit">Sign In</button>
+      <div id="loginMessage" class="message"></div>
+    </form>
+    <p style="margin:20px 0 0">
+      <a href="index.html" style="color:#d52b91;font-size:12px">← Back to website</a>
     </p>
-    <div class="actions">
-      <a href="services.html" class="btn primary">Explore Services</a>
-      <a href="contact.html" class="btn">Contact Us</a>
+  </div>
+</section>
+
+<!-- ADMIN APP -->
+<div class="layout hidden" id="adminApp">
+
+<aside class="sidebar">
+  <div class="logo">SANO <span>ART</span> STUDIO</div>
+
+  <div class="menu-label">MAIN MENU</div>
+  <div class="menu">
+    <button class="active" data-page="dashboard">▦ Dashboard</button>
+    <button data-page="bookings">▤ Bookings</button>
+    <button data-page="services">✦ Services</button>
+    <button data-page="products">◈ Products</button>
+    <button data-page="gallery">▧ Gallery</button>
+    <button data-page="portfolio">▣ Portfolio</button>
+    <button data-page="announcements">◉ Announcements</button>
+  </div>
+
+  <div class="menu-label">ACCOUNT</div>
+  <div class="menu">
+    <button data-page="settings">⚙ Settings</button>
+  </div>
+
+  <div class="sidebar-bottom">
+    <a href="index.html">← View Website</a>
+    <button id="logoutButton">↪ Sign Out</button>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <h1 id="pageTitle">Dashboard Overview</h1>
+      <p id="adminEmail">Manage your SANO ART STUDIO website</p>
     </div>
+    <div class="admin-tag">ADMIN PANEL</div>
+  </header>
+
+  <div id="appMessage"></div>
+
+  <div class="notice" style="margin-top:20px">
+    Your dashboard is connected to Supabase. Changes are saved to the database.
+    Keep your admin account secure. Never share your password or secret keys.
   </div>
 
-  <div class="heroart">
-    <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1200"
-         alt="Creative art and photography">
-    <strong>SANO<br><span>ART</span></strong>
-  </div>
-</section>
+  <!-- DASHBOARD -->
+  <section class="page active" id="dashboard">
+    <div class="page-heading">
+      <div><h2>Welcome to your Dashboard</h2><p>Live overview of your studio website.</p></div>
+      <button class="btn secondary" id="refreshDashboard">Refresh Data</button>
+    </div>
 
-<section class="quicklinks">
-  <a href="services.html" class="quicklink">
-    <h3>Our Services</h3>
-    <p>Discover the creative services we offer.</p>
-    <span class="arrow">→</span>
-  </a>
-  <a href="gallery.html" class="quicklink">
-    <h3>Gallery</h3>
-    <p>Explore our collection of photographs and artwork.</p>
-    <span class="arrow">→</span>
-  </a>
-  <a href="portfolio.html" class="quicklink">
-    <h3>Our Portfolio</h3>
-    <p>Discover selected projects from our studio.</p>
-    <span class="arrow">→</span>
-  </a>
-  <a href="shop.html" class="quicklink">
-    <h3>Shop</h3>
-    <p>Browse our products and creative pieces.</p>
-    <span class="arrow">→</span>
-  </a>
-  <a href="announcements.html" class="quicklink">
-    <h3>Announcements</h3>
-    <p>Stay updated with our latest news and offers.</p>
-    <span class="arrow">→</span>
-  </a>
-  <a href="contact.html" class="quicklink">
-    <h3>Contact Us</h3>
-    <p>Get in touch and let's create something special.</p>
-    <span class="arrow">→</span>
-  </a>
-</section>
-</div>
+    <div class="stats">
+      <div class="stat"><span>Total Bookings</span><strong id="bookingCount">0</strong><small>Booking requests</small></div>
+      <div class="stat"><span>Services</span><strong id="serviceCount">0</strong><small>Studio services</small></div>
+      <div class="stat"><span>Products</span><strong id="productCount">0</strong><small>Shop products</small></div>
+      <div class="stat"><span>Announcements</span><strong id="announcementCount">0</strong><small>Studio updates</small></div>
+    </div>
+
+    <div class="panel">
+      <h3>Quick Management</h3>
+      <div class="quick-links">
+        <button data-go="bookings">Manage Bookings<span>View customer requests</span></button>
+        <button data-go="products">Manage Products<span>Add and update products</span></button>
+        <button data-go="services">Manage Services<span>Update studio services</span></button>
+        <button data-go="gallery">Manage Gallery<span>Manage studio images</span></button>
+        <button data-go="portfolio">Manage Portfolio<span>Showcase your projects</span></button>
+        <button data-go="announcements">Manage News<span>Publish announcements</span></button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Recent Bookings</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Customer</th><th>Phone</th><th>Service</th><th>Status</th></tr></thead>
+          <tbody id="recentBookings"><tr><td colspan="4" class="empty">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKINGS -->
+  <section class="page" id="bookings">
+    <div class="page-heading"><div><h2>Booking Requests</h2><p>View and update customer booking requests.</p></div></div>
+    <div class="panel">
+      <div class="toolbar"><input id="bookingSearch" type="search" placeholder="Search bookings..."><button class="btn secondary" id="refreshBookings">Refresh</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Customer</th><th>Phone</th><th>Service</th><th>Description</th><th>Reference</th><th>Status</th><th>Created</th></tr></thead>
+          <tbody id="bookingRows"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="page" id="services">
+    <div class="page-heading"><div><h2>Manage Services</h2><p>Add, edit and remove studio services.</p></div></div>
+    <div class="notice">The current services table does not have a price_rwf column. Service prices are not saved here. Product prices can be managed in Products.</div>
+    <div class="panel">
+      <h3 id="serviceFormTitle">Add a Service</h3>
+      <form id="serviceForm">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <div class="field"><label>Service Name</label><input name="name" required></div>
+          <div class="field full"><label>Description</label><textarea name="description"></textarea></div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Save Service</button>
+          <button class="btn secondary hidden" type="button" id="cancelServiceEdit">Cancel Edit</button>
+        </div>
+      </form>
+    </div>
+    <div class="panel">
+      <h3>Current Services</h3>
+      <div class="table-wrap"><table><thead><tr><th>Name</th><th>Description</th><th>Actions</th></tr></thead><tbody id="serviceRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="page" id="products">
+    <div class="page-heading"><div><h2>Manage Products</h2><p>Add products and set their actual selling prices.</p></div></div>
+    <div class="panel">
+      <h3 id="productFormTitle">Add a Product</h3>
+      <form id="productForm">
+        <input type="hidden" name="id">
+        <input type="hidden" name="old_image_url">
+        <div class="form-grid">
+          <div class="field"><label>Product Name</label><input name="name" required></div>
+          <div class="field"><label>Price (RWF)</label><input name="price_rwf" type="number" min="0" step="0.01" required></div>
+          <div class="field full"><label>Product Image</label><input name="image" type="file" accept="image/*"></div>
+          <div class="field full"><label>Description</label><textarea name="description"></textarea></div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Save Product</button>
+          <button class="btn secondary hidden" type="button" id="cancelProductEdit">Cancel Edit</button>
+        </div>
+      </form>
+    </div>
+    <div class="panel">
+      <h3>Product List</h3>
+      <div class="table-wrap"><table><thead><tr><th>Image</th><th>Product</th><th>Description</th><th>Price</th><th>Actions</th></tr></thead><tbody id="productRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="page" id="gallery">
+    <div class="page-heading"><div><h2>Manage Gallery</h2><p>Upload and manage gallery images.</p></div></div>
+    <div class="panel">
+      <h3 id="galleryFormTitle">Add Gallery Image</h3>
+      <form id="galleryForm">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <div class="field"><label>Image Title</label><input name="title" required></div>
+          <div class="field"><label>Category</label>
+            <select name="category"><option>Photography</option><option>Fashion</option><option>Graphic Design</option><option>Art & Decoration</option></select>
+          </div>
+          <div class="field full"><label>Image File</label><input name="image" type="file" accept="image/*"></div>
+          <div class="field full"><label>Description</label><textarea name="description"></textarea></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Save Gallery Image</button><button class="btn secondary hidden" type="button" id="cancelGalleryEdit">Cancel Edit</button></div>
+      </form>
+    </div>
+    <div class="panel"><h3>Gallery Items</h3><div class="table-wrap"><table><thead><tr><th>Image</th><th>Title</th><th>Category</th><th>Description</th><th>Actions</th></tr></thead><tbody id="galleryRows"></tbody></table></div></div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="page" id="portfolio">
+    <div class="page-heading"><div><h2>Manage Portfolio</h2><p>Showcase completed studio projects.</p></div></div>
+    <div class="panel">
+      <h3 id="portfolioFormTitle">Add Portfolio Project</h3>
+      <form id="portfolioForm">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <div class="field"><label>Project Title</label><input name="title" required></div>
+          <div class="field"><label>Category</label>
+            <select name="category"><option>Photography</option><option>Fashion</option><option>Graphic Design</option><option>Art & Decoration</option></select>
+          </div>
+          <div class="field full"><label>Project Image</label><input name="image" type="file" accept="image/*"></div>
+          <div class="field full"><label>Description</label><textarea name="description"></textarea></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Save Project</button><button class="btn secondary hidden" type="button" id="cancelPortfolioEdit">Cancel Edit</button></div>
+      </form>
+    </div>
+    <div class="panel"><h3>Portfolio Projects</h3><div class="table-wrap"><table><thead><tr><th>Image</th><th>Title</th><th>Category</th><th>Description</th><th>Actions</th></tr></thead><tbody id="portfolioRows"></tbody></table></div></div>
+  </section>
+
+  <!-- ANNOUNCEMENTS -->
+  <section class="page" id="announcements">
+    <div class="page-heading"><div><h2>Manage Announcements</h2><p>Publish studio news and updates.</p></div></div>
+    <div class="panel">
+      <h3 id="announcementFormTitle">Create Announcement</h3>
+      <form id="announcementForm">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <div class="field full"><label>Announcement Title</label><input name="title" required></div>
+          <div class="field full"><label>Message</label><textarea name="message" required></textarea></div>
+          <div class="field full"><label>Optional Image</label><input name="image" type="file" accept="image/*"></div>
+          <div class="field"><label>Visibility</label><select name="is_active"><option value="true">Published</option><option value="false">Hidden</option></select></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Save Announcement</button><button class="btn secondary hidden" type="button" id="cancelAnnouncementEdit">Cancel Edit</button></div>
+      </form>
+    </div>
+    <div class="panel"><h3>Announcements</h3><div class="table-wrap"><table><thead><tr><th>Title</th><th>Message</th><th>Visibility</th><th>Actions</th></tr></thead><tbody id="announcementRows"></tbody></table></div></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="page" id="settings">
+    <div class="page-heading"><div><h2>Admin Settings</h2><p>Account and website information.</p></div></div>
+    <div class="panel">
+      <h3>Signed-in Account</h3>
+      <p id="settingsEmail" style="color:#aaa;font-size:13px;line-height:1.8"></p>
+      <p style="color:#aaa;font-size:13px;margin-top:8px">Access is checked against your Supabase profile role.</p>
+      <button class="btn danger" id="settingsLogout" style="margin-top:18px">Sign Out</button>
+    </div>
+    <div class="panel">
+      <h3>Storage</h3>
+      <p style="color:#aaa;font-size:13px;line-height:1.8">Images are uploaded to the public studio-media bucket. Public website pages can display the uploaded image URLs.</p>
+    </div>
+    <div class="panel">
+      <h3>Payments</h3>
+      <p style="color:#aaa;font-size:13px;line-height:1.8">MTN Mobile Money and Airtel Money payment processing are not connected yet.</p>
+    </div>
+  </section>
 </main>
-
-<footer>
-<div class="wrap">
-  <span>© 2026 SANO ART STUDIO. All rights reserved.</span>
-  <span>Creativity with distinction.</span>
 </div>
-</footer>
 
 <script>
-function toggleMenu(){
-  const menu=document.getElementById("navlinks");
-  menu.style.display=menu.style.display==="flex"?"none":"flex";
+/* SUPABASE PROJECT SETTINGS */
+const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
+
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const loginScreen = document.getElementById("loginScreen");
+const adminApp = document.getElementById("adminApp");
+const loginMessage = document.getElementById("loginMessage");
+const appMessage = document.getElementById("appMessage");
+
+let currentUser = null;
+let cache = {
+  services:[], products:[], gallery:[], portfolio:[],
+  announcements:[], bookings:[]
+};
+
+const titles = {
+  dashboard:"Dashboard Overview",bookings:"Booking Requests",
+  services:"Manage Services",products:"Manage Products",
+  gallery:"Manage Gallery",portfolio:"Manage Portfolio",
+  announcements:"Manage Announcements",settings:"Admin Settings"
+};
+
+function showMessage(element,text,type="success"){
+  element.textContent = text;
+  element.className = "message " + type;
 }
+function showAppMessage(text,type="success"){
+  appMessage.textContent = text;
+  appMessage.className = type;
+}
+function clearAppMessage(){
+  appMessage.textContent = "";
+  appMessage.className = "";
+}
+function showLogin(message=""){
+  adminApp.classList.add("hidden");
+  loginScreen.classList.remove("hidden");
+  loginMessage.textContent = message;
+}
+function showAdmin(){
+  loginScreen.classList.add("hidden");
+  adminApp.classList.remove("hidden");
+  document.getElementById("adminEmail").textContent = currentUser.email;
+  document.getElementById("settingsEmail").textContent = currentUser.email;
+}
+function safeText(value){
+  return value == null ? "" : String(value);
+}
+function cell(row,value){
+  const td = document.createElement("td");
+  td.textContent = safeText(value);
+  row.appendChild(td);
+  return td;
+}
+function emptyRow(tbody,columns,message){
+  tbody.innerHTML = "";
+  const tr = document.createElement("tr");
+  const td = document.createElement("td");
+  td.colSpan = columns;
+  td.className = "empty";
+  td.textContent = message;
+  tr.appendChild(td);
+  tbody.appendChild(tr);
+}
+function makeButton(label,className,callback){
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.className = "btn small-btn " + (className || "secondary");
+  button.addEventListener("click",callback);
+  return button;
+}
+function imageCell(row,url){
+  const td = document.createElement("td");
+  if(url){
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Uploaded image";
+    img.className = "thumb";
+    td.appendChild(img);
+  }else{
+    td.textContent = "No image";
+  }
+  row.appendChild(td);
+}
+function openPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+  document.getElementById("pageTitle").textContent = titles[id] || "Admin Dashboard";
+  clearAppMessage();
+  window.scrollTo({top:0,behavior:"smooth"});
+  loadPageData(id);
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.go)));
+
+/* AUTHENTICATION AND ADMIN ROLE CHECK */
+async function verifyAdmin(user){
+  if(!user) return false;
+
+  const {data,error} = await db
+    .from("profiles")
+    .select("role")
+    .eq("id",user.id)
+    .maybeSingle();
+
+  if(error){
+    console.error("Profile check:",error);
+    throw new Error("Could not verify your admin profile. Check the profiles table and its RLS policy.");
+  }
+  if(!data || data.role !== "admin"){
+    await db.auth.signOut();
+    throw new Error("Access denied. This account is not an authorized administrator.");
+  }
+  currentUser = user;
+  return true;
+}
+
+document.getElementById("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  button.textContent = "Signing in...";
+  loginMessage.textContent = "";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  try{
+    const {data,error} = await db.auth.signInWithPassword({email,password});
+    if(error) throw error;
+    await verifyAdmin(data.user);
+    showAdmin();
+    await loadDashboard();
+    openPage("dashboard");
+  }catch(error){
+    showMessage(loginMessage,error.message || "Login failed.","error");
+  }finally{
+    button.disabled = false;
+    button.textContent = "Sign In";
+  }
+});
+
+async function logout(){
+  await db.auth.signOut();
+  currentUser = null;
+  showLogin("You have signed out.");
+}
+document.getElementById("logoutButton").addEventListener("click",logout);
+document.getElementById("settingsLogout").addEventListener("click",logout);
+
+/* IMAGE UPLOAD */
+async function uploadImage(file){
+  if(!file) return null;
+  if(!file.type.startsWith("image/")) throw new Error("Please select an image file.");
+  if(file.size > 5*1024*1024) throw new Error("Image must be 5 MB or smaller.");
+
+  const extension = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const path = `${currentUser.id}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+
+  const {error} = await db.storage.from("studio-media").upload(path,file,{
+    cacheControl:"3600",upsert:false,contentType:file.type
+  });
+  if(error) throw error;
+
+  const {data} = db.storage.from("studio-media").getPublicUrl(path);
+  return data.publicUrl;
+}
+
+/* DASHBOARD */
+async function loadDashboard(){
+  const tables = ["bookings","services","products","announcements"];
+  const results = await Promise.all(tables.map(table=>db.from(table).select("id",{count:"exact",head:true})));
+  results.forEach((result,index)=>{
+    if(result.error) console.error(result.error);
+  });
+  document.getElementById("bookingCount").textContent = results[0].count ?? "—";
+  document.getElementById("serviceCount").textContent = results[1].count ?? "—";
+  document.getElementById("productCount").textContent = results[2].count ?? "—";
+  document.getElementById("announcementCount").textContent = results[3].count ?? "—";
+
+  const {data,error} = await db.from("bookings")
+    .select("id,status,created_at,customers(full_name,phone),services(name)")
+    .order("created_at",{ascending:false}).limit(5);
+
+  const tbody = document.getElementById("recentBookings");
+  if(error){
+    console.error(error);
+    emptyRow(tbody,4,"Could not load bookings.");
+    return;
+  }
+  tbody.innerHTML = "";
+  if(!data.length){emptyRow(tbody,4,"No booking records yet.");return;}
+  data.forEach(item=>{
+    const tr=document.createElement("tr");
+    cell(tr,item.customers?.full_name || "Customer");
+    cell(tr,item.customers?.phone || "—");
+    cell(tr,item.services?.name || "—");
+    cell(tr,item.status || "pending");
+    tbody.appendChild(tr);
+  });
+}
+
+/* LOAD DATA */
+async function loadServices(){
+  const {data,error}=await db.from("services").select("*").order("id");
+  if(error) throw error;
+  cache.services=data||[];
+  const tbody=document.getElementById("serviceRows");
+  tbody.innerHTML="";
+  if(!data?.length){emptyRow(tbody,3,"No services added yet.");return;}
+  data.forEach(item=>{
+    const tr=document.createElement("tr");
+    cell(tr,item.name);cell(tr,item.description);
+    const td=document.createElement("td");
+    td.append(makeButton("Edit","secondary",()=>editService(item)));
+    td.append(makeButton("Delete","danger",()=>deleteRecord("services",item.id,loadServices)));
+    tr.appendChild(td);tbody.appendChild(tr);
+  });
+}
+async function loadProducts(){
+  const {data,error}=await db.from("products").select("*").order("id",{ascending:false});
+  if(error) throw error;
+  cache.products=data||[];
+  const tbody=document.getElementById("productRows");
+  tbody.innerHTML="";
+  if(!data?.length){emptyRow(tbody,5,"No products added yet.");return;}
+  data.forEach(item=>{
+    const tr=document.createElement("tr");
+    imageCell(tr,item.image_url);cell(tr,item.name);cell(tr,item.description);
+    cell(tr,Number(item.price_rwf).toLocaleString()+" RWF");
+    const td=document.createElement("td");
+    td.append(makeButton("Edit","secondary",()=>editProduct(item)));
+    td.append(makeButton("Delete","danger",()=>deleteRecord("products",item.id,loadProducts)));
+    tr.appendChild(td);tbody.appendChild(tr);
+  });
+}
+async function loadGallery(){
+  const {data,error}=await db.from("gallery").select("*").order("id",{ascending:false});
+  if(error) throw error;
+  cache.gallery=data||[];
+  const tbody=document.getElementById("galleryRows");
+  tbody.innerHTML="";
+  if(!data?.length){emptyRow(tbody,5,"No gallery images added yet.");return;}
+  data.forEach(item=>{
+    const tr=document.createElement("tr");
+    imageCell(tr,item.image_url);cell(tr,item.title);cell(tr,item.category);cell(tr,item.description);
+    const td=document.createElement("td");
+    td.append(makeButton("Edit","secondary",()=>editGallery(item)));
+    td.append(makeButton("Delete","danger",()=>deleteRecord("gallery",item.id,loadGallery)));
+    tr.appendChild(td);tbody.appendChild(tr);
+  });
+}
+async function loadPortfolio(){
+  const {data,error}=await db.from("portfolio").select("*").order("id",{ascending:false});
+  if(error) throw error;
+  cache.portfolio=data||[];
+  const tbody=document.getElementById("portfolioRows");
+  tbody.innerHTML="";
+  if(!data?.length){emptyRow(tbody,5,"No portfolio projects added yet.");return;}
+  data.forEach(item=>{
+    const tr=document.createElement("tr");
+    imageCell(tr,item.image_url);cell(tr,item.title);cell(tr,item.category);cell(tr,item.description);
+    const td=document.createElement("td");
+    td.append(makeButton("Edit","secondary",()=>editPortfolio(item)));
+    td.append(makeButton("Delete","danger",()=>deleteRecord("portfolio",item.id,loadPortfolio)));
+    tr.appendChild(td);tbody.appendChild(tr);
+  });
+}
+async function loadAnnouncements(){
+  const {data,error}=await db.from("announcements").select("*").order("id",{ascending:false});
+  if(error) throw error;
+  cache.announcements=data||[];
+  const tbody=document.getElementById("announcementRows");
+  tbody.innerHTML="";
+  if(!data?.length){emptyRow(tbody,4,"No announcements created yet.");return;}
+  data.forEach(item=>{
+    const tr=document.createElement("tr");
+    cell(tr,item.title);cell(tr,item.message);
+    cell(tr,item.is_active ? "Published" : "Hidden");
+    const td=document.createElement("td");
+    td.append(makeButton("Edit","secondary",()=>editAnnouncement(item)));
+    td.append(makeButton("Delete","danger",()=>deleteRecord("announcements",item.id,loadAnnouncements)));
+    tr.appendChild(td);tbody.appendChild(tr);
+  });
+}
+async function loadBookings(){
+  const {data,error}=await db.from("bookings")
+    .select("id,description,reference_image_url,status,created_at,customers(full_name,phone,email),services(name)")
+    .order("created_at",{ascending:false});
+  const tbody=document.getElementById("bookingRows");
+  if(error) throw error;
+  cache.bookings=data||[];
+  renderBookings();
+}
+function renderBookings(){
+  const term=(document.getElementById("bookingSearch").value||"").toLowerCase();
+  const tbody=document.getElementById("bookingRows");
+  tbody.innerHTML="";
+  const filtered=cache.bookings.filter(item=>{
+    const c=item.customers||{};
+    const s=item.services||{};
+    return [c.full_name,c.phone,c.email,s.name,item.description,item.status]
+      .some(value=>safeText(value).toLowerCase().includes(term));
+  });
+  if(!filtered.length){emptyRow(tbody,7,"No matching bookings found.");return;}
+  filtered.forEach(item=>{
+    const tr=document.createElement("tr");
+    cell(tr,item.customers?.full_name||"—");
+    cell(tr,item.customers?.phone||"—");
+    cell(tr,item.services?.name||"—");
+    cell(tr,item.description||"—");
+    const ref=cell(tr,"");
+    if(item.reference_image_url){
+      const a=document.createElement("a");a.href=item.reference_image_url;
+      a.target="_blank";a.rel="noopener";a.textContent="View image";
+      a.style.color="#f18ac7";ref.appendChild(a);
+    }else ref.textContent="—";
+    const statusCell=document.createElement("td");
+    const select=document.createElement("select");
+    select.className="status-select";
+    ["pending","confirmed","completed","cancelled"].forEach(status=>{
+      const option=document.createElement("option");
+      option.value=status;option.textContent=status;
+      select.appendChild(option);
+    });
+    select.value=item.status||"pending";
+    select.addEventListener("change",async()=>{
+      const {error}=await db.from("bookings").update({status:select.value}).eq("id",item.id);
+      if(error){showAppMessage(error.message,"error");select.value=item.status;}
+      else{item.status=select.value;showAppMessage("Booking status updated.");}
+    });
+    statusCell.appendChild(select);tr.appendChild(statusCell);
+    cell(tr,item.created_at?new Date(item.created_at).toLocaleDateString():"—");
+    tbody.appendChild(tr);
+  });
+}
+
+async function loadPageData(page){
+  try{
+    if(page==="dashboard") await loadDashboard();
+    if(page==="bookings") await loadBookings();
+    if(page==="services") await loadServices();
+    if(page==="products") await loadProducts();
+    if(page==="gallery") await loadGallery();
+    if(page==="portfolio") await loadPortfolio();
+    if(page==="announcements") await loadAnnouncements();
+  }catch(error){
+    console.error(error);
+    showAppMessage("Could not load data: "+error.message,"error");
+  }
+}
+async function deleteRecord(table,id,reload){
+  if(!confirm("Are you sure you want to delete this record?")) return;
+  const {error}=await db.from(table).delete().eq("id",id);
+  if(error){showAppMessage(error.message,"error");return;}
+  showAppMessage("Record deleted. Any uploaded image file may remain in Storage.");
+  await reload();
+  await loadDashboard();
+}
+
+/* SERVICE FORM */
+const serviceForm=document.getElementById("serviceForm");
+function editService(item){
+  serviceForm.elements.id.value=item.id;
+  serviceForm.elements.name.value=item.name||"";
+  serviceForm.elements.description.value=item.description||"";
+  document.getElementById("serviceFormTitle").textContent="Edit Service";
+  document.getElementById("cancelServiceEdit").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetServiceForm(){
+  serviceForm.reset();serviceForm.elements.id.value="";
+  document.getElementById("serviceFormTitle").textContent="Add a Service";
+  document.getElementById("cancelServiceEdit").classList.add("hidden");
+}
+document.getElementById("cancelServiceEdit").addEventListener("click",resetServiceForm);
+serviceForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const id=serviceForm.elements.id.value;
+  const payload={
+    name:serviceForm.elements.name.value.trim(),
+    description:serviceForm.elements.description.value.trim()||null
+  };
+  try{
+    const result=id
+      ? await db.from("services").update(payload).eq("id",id)
+      : await db.from("services").insert(payload);
+    if(result.error) throw result.error;
+    resetServiceForm();await loadServices();await loadDashboard();
+    showAppMessage("Service saved successfully.");
+  }catch(error){showAppMessage(error.message,"error");}
+});
+
+/* PRODUCT FORM */
+const productForm=document.getElementById("productForm");
+function editProduct(item){
+  productForm.elements.id.value=item.id;
+  productForm.elements.name.value=item.name||"";
+  productForm.elements.price_rwf.value=item.price_rwf;
+  productForm.elements.description.value=item.description||"";
+  productForm.elements.old_image_url.value=item.image_url||"";
+  document.getElementById("productFormTitle").textContent="Edit Product";
+  document.getElementById("cancelProductEdit").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetProductForm(){
+  productForm.reset();productForm.elements.id.value="";
+  productForm.elements.old_image_url.value="";
+  document.getElementById("productFormTitle").textContent="Add a Product";
+  document.getElementById("cancelProductEdit").classList.add("hidden");
+}
+document.getElementById("cancelProductEdit").addEventListener("click",resetProductForm);
+productForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=productForm.querySelector('[type="submit"]');
+  button.disabled=true;
+  try{
+    const id=productForm.elements.id.value;
+    const file=productForm.elements.image.files[0];
+    let imageUrl=productForm.elements.old_image_url.value||null;
+    if(file) imageUrl=await uploadImage(file);
+    const payload={
+      name:productForm.elements.name.value.trim(),
+      description:productForm.elements.description.value.trim()||null,
+      price_rwf:Number(productForm.elements.price_rwf.value),
+      image_url:imageUrl
+    };
+    const result=id
+      ? await db.from("products").update(payload).eq("id",id)
+      : await db.from("products").insert(payload);
+    if(result.error) throw result.error;
+    resetProductForm();await loadProducts();await loadDashboard();
+    showAppMessage("Product saved successfully.");
+  }catch(error){showAppMessage(error.message,"error");}
+  finally{button.disabled=false;}
+});
+
+/* GALLERY FORM */
+const galleryForm=document.getElementById("galleryForm");
+function editGallery(item){
+  galleryForm.elements.id.value=item.id;
+  galleryForm.elements.title.value=item.title||"";
+  galleryForm.elements.category.value=item.category||"Photography";
+  galleryForm.elements.description.value=item.description||"";
+  galleryForm.dataset.oldImage=item.image_url||"";
+  document.getElementById("galleryFormTitle").textContent="Edit Gallery Image";
+  document.getElementById("cancelGalleryEdit").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetGalleryForm(){
+  galleryForm.reset();galleryForm.elements.id.value="";galleryForm.dataset.oldImage="";
+  document.getElementById("galleryFormTitle").textContent="Add Gallery Image";
+  document.getElementById("cancelGalleryEdit").classList.add("hidden");
+}
+document.getElementById("cancelGalleryEdit").addEventListener("click",resetGalleryForm);
+galleryForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=galleryForm.querySelector('[type="submit"]');button.disabled=true;
+  try{
+    const id=galleryForm.elements.id.value;
+    const file=galleryForm.elements.image.files[0];
+    let imageUrl=galleryForm.dataset.oldImage||null;
+    if(file) imageUrl=await uploadImage(file);
+    if(!id&&!imageUrl) throw new Error("Please select an image.");
+    const payload={
+      title:galleryForm.elements.title.value.trim(),
+      category:galleryForm.elements.category.value,
+      description:galleryForm.elements.description.value.trim()||null
+    };
+    if(imageUrl) payload.image_url=imageUrl;
+    const result=id
+      ? await db.from("gallery").update(payload).eq("id",id)
+      : await db.from("gallery").insert(payload);
+    if(result.error) throw result.error;
+    resetGalleryForm();await loadGallery();
+    showAppMessage("Gallery image saved successfully.");
+  }catch(error){showAppMessage(error.message,"error");}
+  finally{button.disabled=false;}
+});
+
+/* PORTFOLIO FORM */
+const portfolioForm=document.getElementById("portfolioForm");
+function editPortfolio(item){
+  portfolioForm.elements.id.value=item.id;
+  portfolioForm.elements.title.value=item.title||"";
+  portfolioForm.elements.category.value=item.category||"Photography";
+  portfolioForm.elements.description.value=item.description||"";
+  portfolioForm.dataset.oldImage=item.image_url||"";
+  document.getElementById("portfolioFormTitle").textContent="Edit Portfolio Project";
+  document.getElementById("cancelPortfolioEdit").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetPortfolioForm(){
+  portfolioForm.reset();portfolioForm.elements.id.value="";portfolioForm.dataset.oldImage="";
+  document.getElementById("portfolioFormTitle").textContent="Add Portfolio Project";
+  document.getElementById("cancelPortfolioEdit").classList.add("hidden");
+}
+document.getElementById("cancelPortfolioEdit").addEventListener("click",resetPortfolioForm);
+portfolioForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=portfolioForm.querySelector('[type="submit"]');button.disabled=true;
+  try{
+    const id=portfolioForm.elements.id.value;
+    const file=portfolioForm.elements.image.files[0];
+    let imageUrl=portfolioForm.dataset.oldImage||null;
+    if(file) imageUrl=await uploadImage(file);
+    if(!id&&!imageUrl) throw new Error("Please select a project image.");
+    const payload={
+      title:portfolioForm.elements.title.value.trim(),
+      category:portfolioForm.elements.category.value,
+      description:portfolioForm.elements.description.value.trim()||null
+    };
+    if(imageUrl) payload.image_url=imageUrl;
+    const result=id
+      ? await db.from("portfolio").update(payload).eq("id",id)
+      : await db.from("portfolio").insert({...payload,image_url:imageUrl});
+    if(result.error) throw result.error;
+    resetPortfolioForm();await loadPortfolio();
+    showAppMessage("Portfolio project saved successfully.");
+  }catch(error){showAppMessage(error.message,"error");}
+  finally{button.disabled=false;}
+});
+
+/* ANNOUNCEMENT FORM */
+const announcementForm=document.getElementById("announcementForm");
+function editAnnouncement(item){
+  announcementForm.elements.id.value=item.id;
+  announcementForm.elements.title.value=item.title||"";
+  announcementForm.elements.message.value=item.message||"";
+  announcementForm.elements.is_active.value=String(item.is_active);
+  announcementForm.dataset.oldImage=item.image_url||"";
+  document.getElementById("announcementFormTitle").textContent="Edit Announcement";
+  document.getElementById("cancelAnnouncementEdit").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetAnnouncementForm(){
+  announcementForm.reset();announcementForm.elements.id.value="";announcementForm.dataset.oldImage="";
+  document.getElementById("announcementFormTitle").textContent="Create Announcement";
+  document.getElementById("cancelAnnouncementEdit").classList.add("hidden");
+}
+document.getElementById("cancelAnnouncementEdit").addEventListener("click",resetAnnouncementForm);
+announcementForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=announcementForm.querySelector('[type="submit"]');button.disabled=true;
+  try{
+    const id=announcementForm.elements.id.value;
+    const file=announcementForm.elements.image.files[0];
+    let imageUrl=announcementForm.dataset.oldImage||null;
+    if(file) imageUrl=await uploadImage(file);
+    const payload={
+      title:announcementForm.elements.title.value.trim(),
+      message:announcementForm.elements.message.value.trim(),
+      is_active:announcementForm.elements.is_active.value==="true",
+      image_url:imageUrl
+    };
+    const result=id
+      ? await db.from("announcements").update(payload).eq("id",id)
+      : await db.from("announcements").insert(payload);
+    if(result.error) throw result.error;
+    resetAnnouncementForm();await loadAnnouncements();await loadDashboard();
+    showAppMessage("Announcement saved successfully.");
+  }catch(error){showAppMessage(error.message,"error");}
+  finally{button.disabled=false;}
+});
+
+/* SEARCH AND REFRESH */
+document.getElementById("bookingSearch").addEventListener("input",renderBookings);
+document.getElementById("refreshBookings").addEventListener("click",()=>loadPageData("bookings"));
+document.getElementById("refreshDashboard").addEventListener("click",()=>loadDashboard());
+
+/* CHECK EXISTING SESSION */
+(async function initialize(){
+  try{
+    const {data,error}=await db.auth.getSession();
+    if(error) throw error;
+    const user=data.session?.user;
+    if(!user){showLogin();return;}
+    await verifyAdmin(user);
+    showAdmin();
+    await loadDashboard();
+  }catch(error){
+    console.error(error);
+    showLogin(error.message||"Please sign in.");
+  }
+})();
+
+/* HANDLE SESSION CHANGES */
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    currentUser=null;
+    showLogin();
+  }
+});
 </script>
 </body>
 </html>
