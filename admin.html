@@ -2,1223 +2,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090d">
-  <title>Admin Dashboard | SANO ART STUDIO</title>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <style>
-    :root {
-      --bg:#09090d;
-      --panel:#12121a;
-      --panel2:#191923;
-      --line:#292936;
-      --text:#f5f5f7;
-      --muted:#a2a2b1;
-      --pink:#ed3d9b;
-      --silver:#c9c9d3;
-      --danger:#e44c5b;
-      --green:#38c995;
-    }
-
-    * { box-sizing:border-box; }
-    body {
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font-family:Arial,Helvetica,sans-serif;
-    }
-    button,input,textarea,select { font:inherit; }
-    button { cursor:pointer; }
-    .hidden { display:none !important; }
-
-    .login-wrap {
-      min-height:100vh;
-      display:grid;
-      place-items:center;
-      padding:20px;
-    }
-    .login-card {
-      width:min(420px,100%);
-      background:var(--panel);
-      border:1px solid var(--line);
-      padding:32px;
-      border-radius:18px;
-    }
-    .brand {
-      font-size:23px;
-      font-weight:900;
-      letter-spacing:2px;
-      text-align:center;
-    }
-    .brand span { color:var(--pink); }
-    .sub {
-      text-align:center;
-      color:var(--muted);
-      font-size:13px;
-      margin:9px 0 25px;
-    }
-
-    input,textarea,select {
-      width:100%;
-      padding:12px 13px;
-      color:white;
-      background:#0c0c12;
-      border:1px solid var(--line);
-      border-radius:9px;
-      outline:none;
-      margin:7px 0 13px;
-    }
-    input:focus,textarea:focus,select:focus {
-      border-color:var(--pink);
-    }
-    textarea { min-height:95px; resize:vertical; }
-    label {
-      color:var(--silver);
-      font-size:12px;
-      font-weight:bold;
-    }
-    .btn {
-      border:0;
-      padding:11px 15px;
-      border-radius:8px;
-      font-weight:bold;
-      color:white;
-      background:var(--pink);
-    }
-    .btn:hover { opacity:.88; }
-    .btn.secondary {
-      background:var(--panel2);
-      border:1px solid var(--line);
-    }
-    .btn.danger { background:var(--danger); }
-    .btn.small { padding:7px 10px; font-size:12px; }
-    .full { width:100%; }
-
-    .message {
-      color:var(--muted);
-      font-size:13px;
-      margin-top:12px;
-      line-height:1.5;
-    }
-    .error { color:#ff8490; }
-    .success { color:var(--green); }
-
-    .layout {
-      display:grid;
-      grid-template-columns:245px minmax(0,1fr);
-      min-height:100vh;
-    }
-    aside {
-      background:#0d0d13;
-      border-right:1px solid var(--line);
-      padding:23px 15px;
-      position:sticky;
-      top:0;
-      height:100vh;
-      overflow-y:auto;
-    }
-    .side-brand {
-      font-size:19px;
-      font-weight:900;
-      letter-spacing:1.5px;
-      padding:5px 10px 28px;
-    }
-    .side-brand span { color:var(--pink); }
-    .nav-label {
-      color:#777786;
-      font-size:10px;
-      font-weight:bold;
-      letter-spacing:1.5px;
-      padding:12px 10px 8px;
-    }
-    .nav-btn {
-      width:100%;
-      text-align:left;
-      padding:12px;
-      color:#c5c5d0;
-      border:0;
-      background:transparent;
-      border-radius:8px;
-      margin:2px 0;
-      font-size:13px;
-    }
-    .nav-btn:hover,.nav-btn.active {
-      color:white;
-      background:#24202c;
-    }
-    .nav-btn.active { border-left:3px solid var(--pink); }
-
-    main { min-width:0; padding:28px; }
-    .topbar {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:15px;
-      margin-bottom:28px;
-      flex-wrap:wrap;
-    }
-    h1 { margin:0; font-size:26px; }
-    .muted { color:var(--muted); font-size:13px; }
-    .user-info { color:var(--muted); font-size:12px; }
-
-    .stats {
-      display:grid;
-      grid-template-columns:repeat(4,minmax(0,1fr));
-      gap:14px;
-      margin-bottom:25px;
-    }
-    .stat {
-      background:var(--panel);
-      border:1px solid var(--line);
-      padding:20px;
-      border-radius:13px;
-    }
-    .stat span { color:var(--muted); font-size:12px; }
-    .stat strong {
-      display:block;
-      font-size:29px;
-      margin-top:10px;
-    }
-
-    .panel {
-      background:var(--panel);
-      border:1px solid var(--line);
-      border-radius:13px;
-      padding:20px;
-      margin-bottom:20px;
-      min-width:0;
-    }
-    .panel-head {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
-      margin-bottom:15px;
-    }
-    h2 { font-size:17px; margin:0; }
-    h3 { font-size:14px; margin:0 0 14px; }
-    .grid-two {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:14px;
-    }
-    .form-actions {
-      display:flex;
-      gap:9px;
-      flex-wrap:wrap;
-    }
-
-    .table-wrap { overflow-x:auto; }
-    table {
-      width:100%;
-      border-collapse:collapse;
-      min-width:650px;
-    }
-    th,td {
-      text-align:left;
-      padding:12px 10px;
-      border-bottom:1px solid var(--line);
-      font-size:12px;
-      vertical-align:middle;
-    }
-    th { color:var(--muted); font-weight:bold; }
-    td { color:#e2e2e8; }
-    .actions { display:flex; gap:6px; flex-wrap:wrap; }
-    .thumb {
-      width:52px;
-      height:45px;
-      border-radius:6px;
-      object-fit:cover;
-      background:#242431;
-    }
-    .status {
-      display:inline-block;
-      padding:5px 8px;
-      border-radius:20px;
-      background:#272330;
-      color:#e7c3da;
-      font-size:11px;
-    }
-    .empty {
-      color:var(--muted);
-      text-align:center;
-      padding:25px;
-      font-size:13px;
-    }
-    .section { display:none; }
-    .section.active { display:block; }
-    .notice {
-      padding:12px;
-      border:1px solid var(--line);
-      background:#171721;
-      border-radius:8px;
-      font-size:12px;
-      color:var(--muted);
-      margin-bottom:15px;
-    }
-
-    @media(max-width:900px) {
-      .layout { grid-template-columns:1fr; }
-      aside {
-        position:relative;
-        height:auto;
-        padding:12px;
-        border-right:0;
-        border-bottom:1px solid var(--line);
-      }
-      .side-brand { padding:8px 5px 13px; }
-      .nav-list {
-        display:flex;
-        overflow-x:auto;
-        gap:5px;
-      }
-      .nav-label { display:none; }
-      .nav-btn { width:auto; white-space:nowrap; }
-      main { padding:20px 14px; }
-    }
-    @media(max-width:600px) {
-      .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .grid-two { grid-template-columns:1fr; }
-      .stat { padding:15px; }
-      .stat strong { font-size:24px; }
-      h1 { font-size:22px; }
-      .panel { padding:14px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<title>SANO ART STUDIO</title>
+<style>
+:root {
+  --bg:#101014;
+  --surface:#19191f;
+  --line:#383840;
+  --white:#f2f2f4;
+  --muted:#aaaab4;
+  --pink:#d72d83;
+  --silver:#c9c9d0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font:15px/1.6 Arial,sans-serif;
+}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1120px,91%);margin:auto}
+header{
+  position:sticky;top:0;z-index:20;
+  background:#101014ed;border-bottom:1px solid var(--line);
+}
+nav{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.logo{font-weight:900;letter-spacing:2px;font-size:19px}
+.logo span{color:var(--pink)}
+.navlinks{display:flex;gap:18px;font-size:13px;color:#ddd}
+.navlinks a:hover{color:var(--pink)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:11px 18px;border:1px solid var(--silver);
+  border-radius:5px;color:white;background:transparent;
+  font-weight:bold;cursor:pointer;
+}
+.btn.primary{background:var(--silver);color:#111}
+.menuBtn{display:none}
+.hero{
+  min-height:620px;display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:45px;padding:65px 0;
+}
+.eyebrow{color:var(--pink);font-size:11px;letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(48px,6vw,78px);line-height:1;letter-spacing:-2px;margin:18px 0}
+h1 span{color:#aaaab4}
+.lead{color:var(--muted);font-size:17px;max-width:470px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.heroart{height:420px;border-radius:12px;overflow:hidden;position:relative;border:1px solid #55515c}
+.heroart img{width:100%;height:100%;object-fit:cover}
+.heroart:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10101477,transparent)}
+.heroart strong{position:absolute;z-index:2;left:22px;bottom:22px;font-size:48px;letter-spacing:5px;line-height:1}
+.heroart strong span{color:var(--pink)}
+.quicklinks{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:10px 0 75px}
+.quicklink{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:20px;transition:.2s}
+.quicklink:hover{border-color:var(--pink);transform:translateY(-3px)}
+.quicklink h3{margin:0 0 5px}
+.quicklink p{margin:0;color:var(--muted);font-size:13px}
+.arrow{color:var(--pink);font-size:20px;margin-top:10px;display:block}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){
+  .navlinks{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:#19191f;flex-direction:column;border-bottom:1px solid var(--line)}
+  .menuBtn{display:inline-flex}
+  .hero{grid-template-columns:1fr;padding:50px 0}
+  .heroart{height:320px}
+  .quicklinks{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+  .quicklinks{grid-template-columns:1fr}
+  .heroart{height:260px}
+  .logo{font-size:15px}
+}
+</style>
 </head>
-
 <body>
 
-  <!-- LOGIN -->
-  <div id="loginScreen" class="login-wrap">
-    <div class="login-card">
-      <div class="brand">SANO <span>ART</span> STUDIO</div>
-      <p class="sub">Secure Administration Panel</p>
+<header>
+<div class="wrap">
+<nav>
+  <a href="index.html" class="logo">SANO <span>ART STUDIO</span></a>
+  <div class="navlinks" id="navlinks">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="shop.html">Shop</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <button class="btn menuBtn" onclick="toggleMenu()">Menu</button>
+</nav>
+</div>
+</header>
 
-      <form id="loginForm">
-        <label for="email">Admin Email</label>
-        <input id="email" type="email" autocomplete="username"
-          placeholder="Enter admin email" required>
-
-        <label for="password">Password</label>
-        <input id="password" type="password"
-          autocomplete="current-password" placeholder="Enter password" required>
-
-        <button class="btn full" id="loginButton" type="submit">
-          Sign In
-        </button>
-      </form>
-      <div id="loginMessage" class="message" role="status"></div>
+<main>
+<div class="wrap">
+<section class="hero">
+  <div>
+    <div class="eyebrow">ART · QUALITY · CREATIVITY</div>
+    <h1>SANO ART<br><span>STUDIO.</span></h1>
+    <p class="lead">
+      We turn your ideas into beautiful creations through
+      photography, fashion, graphic design and artistic decoration.
+      Creativity and quality define everything we do.
+    </p>
+    <div class="actions">
+      <a href="services.html" class="btn primary">Explore Services</a>
+      <a href="contact.html" class="btn">Contact Us</a>
     </div>
   </div>
 
-  <!-- ADMIN APP -->
-  <div id="adminApp" class="layout hidden">
-
-    <aside>
-      <div class="side-brand">SANO <span>ART</span></div>
-
-      <div class="nav-label">MAIN MENU</div>
-      <nav class="nav-list">
-        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
-        <button class="nav-btn" data-section="bookings">Bookings</button>
-        <button class="nav-btn" data-section="services">Services</button>
-        <button class="nav-btn" data-section="products">Products</button>
-        <button class="nav-btn" data-section="gallery">Gallery</button>
-        <button class="nav-btn" data-section="portfolio">Portfolio</button>
-        <button class="nav-btn" data-section="announcements">Announcements</button>
-      </nav>
-
-      <div class="nav-label">ACCOUNT</div>
-      <button class="nav-btn" data-section="settings">Settings</button>
-      <button class="nav-btn" id="logoutButton">Sign Out</button>
-    </aside>
-
-    <main>
-      <div class="topbar">
-        <div>
-          <h1 id="pageTitle">Dashboard</h1>
-          <div class="muted">Manage your studio website</div>
-        </div>
-        <div class="user-info" id="adminEmail"></div>
-      </div>
-
-      <!-- DASHBOARD -->
-      <section id="dashboard" class="section active">
-        <div class="stats">
-          <div class="stat"><span>Total Services</span><strong id="statServices">—</strong></div>
-          <div class="stat"><span>Total Products</span><strong id="statProducts">—</strong></div>
-          <div class="stat"><span>Total Bookings</span><strong id="statBookings">—</strong></div>
-          <div class="stat"><span>Announcements</span><strong id="statAnnouncements">—</strong></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Recent Bookings</h2>
-            <button class="btn secondary small" data-goto="bookings">View All</button>
-          </div>
-          <div id="recentBookings" class="empty">Loading bookings...</div>
-        </div>
-      </section>
-
-      <!-- SERVICES -->
-      <section id="services" class="section">
-        <div class="panel">
-          <div class="panel-head"><h2 id="serviceFormTitle">Add Service</h2></div>
-          <form id="serviceForm">
-            <input type="hidden" id="serviceId">
-            <label>Service Name</label>
-            <input id="serviceName" maxlength="120" required placeholder="e.g. Photography">
-            <label>Description</label>
-            <textarea id="serviceDescription" maxlength="3000" placeholder="Describe this service"></textarea>
-            <div class="form-actions">
-              <button class="btn" type="submit">Save Service</button>
-              <button class="btn secondary" type="button" data-reset="serviceForm">Clear</button>
-            </div>
-          </form>
-        </div>
-        <div class="panel">
-          <h2>Services List</h2>
-          <div id="servicesList" class="empty">Loading...</div>
-        </div>
-      </section>
-
-      <!-- PRODUCTS -->
-      <section id="products" class="section">
-        <div class="panel">
-          <h2 id="productFormTitle">Add Product</h2>
-          <form id="productForm">
-            <input type="hidden" id="productId">
-            <label>Product Name</label>
-            <input id="productName" maxlength="150" required placeholder="Product name">
-
-            <label>Description</label>
-            <textarea id="productDescription" maxlength="3000"></textarea>
-
-            <label>Price (RWF)</label>
-            <input id="productPrice" type="number" min="0" step="1" required placeholder="Enter actual price">
-
-            <label>Product Image</label>
-            <input id="productImage" type="file" accept="image/*">
-            <div class="muted">Maximum image size: 5 MB. Leave empty to keep the current image when editing.</div>
-
-            <div class="form-actions">
-              <button class="btn" type="submit">Save Product</button>
-              <button class="btn secondary" type="button" data-reset="productForm">Clear</button>
-            </div>
-          </form>
-        </div>
-        <div class="panel">
-          <h2>Products List</h2>
-          <div id="productsList" class="empty">Loading...</div>
-        </div>
-      </section>
-
-      <!-- GALLERY -->
-      <section id="gallery" class="section">
-        <div class="panel">
-          <h2 id="galleryFormTitle">Add Gallery Image</h2>
-          <form id="galleryForm">
-            <input type="hidden" id="galleryId">
-            <label>Title</label>
-            <input id="galleryTitle" maxlength="150" placeholder="Image title">
-            <label>Category</label>
-            <input id="galleryCategory" maxlength="100" placeholder="Photography, Fashion, Graphic Design...">
-            <label>Description</label>
-            <textarea id="galleryDescription" maxlength="3000"></textarea>
-            <label>Image</label>
-            <input id="galleryImage" type="file" accept="image/*">
-            <div class="muted">Maximum image size: 5 MB.</div>
-            <div class="form-actions">
-              <button class="btn" type="submit">Save Image</button>
-              <button class="btn secondary" type="button" data-reset="galleryForm">Clear</button>
-            </div>
-          </form>
-        </div>
-        <div class="panel">
-          <h2>Gallery Items</h2>
-          <div id="galleryList" class="empty">Loading...</div>
-        </div>
-      </section>
-
-      <!-- PORTFOLIO -->
-      <section id="portfolio" class="section">
-        <div class="panel">
-          <h2 id="portfolioFormTitle">Add Portfolio Project</h2>
-          <form id="portfolioForm">
-            <input type="hidden" id="portfolioId">
-            <label>Project Title</label>
-            <input id="portfolioTitle" maxlength="150" required>
-            <label>Category</label>
-            <input id="portfolioCategory" maxlength="100" placeholder="Photography, Fashion, Design...">
-            <label>Description</label>
-            <textarea id="portfolioDescription" maxlength="3000"></textarea>
-            <label>Project Image</label>
-            <input id="portfolioImage" type="file" accept="image/*">
-            <div class="muted">Maximum image size: 5 MB.</div>
-            <div class="form-actions">
-              <button class="btn" type="submit">Save Project</button>
-              <button class="btn secondary" type="button" data-reset="portfolioForm">Clear</button>
-            </div>
-          </form>
-        </div>
-        <div class="panel">
-          <h2>Portfolio Projects</h2>
-          <div id="portfolioList" class="empty">Loading...</div>
-        </div>
-      </section>
-
-      <!-- ANNOUNCEMENTS -->
-      <section id="announcements" class="section">
-        <div class="panel">
-          <h2 id="announcementFormTitle">Add Announcement</h2>
-          <form id="announcementForm">
-            <input type="hidden" id="announcementId">
-            <label>Title</label>
-            <input id="announcementTitle" maxlength="180" required>
-            <label>Message</label>
-            <textarea id="announcementMessage" maxlength="5000" required></textarea>
-            <label>Image (optional)</label>
-            <input id="announcementImage" type="file" accept="image/*">
-            <label>
-              <input id="announcementActive" type="checkbox" checked
-                style="width:auto;margin:8px 5px 8px 0">
-              Publish announcement
-            </label>
-            <div class="form-actions">
-              <button class="btn" type="submit">Save Announcement</button>
-              <button class="btn secondary" type="button" data-reset="announcementForm">Clear</button>
-            </div>
-          </form>
-        </div>
-        <div class="panel">
-          <h2>Announcements List</h2>
-          <div id="announcementsList" class="empty">Loading...</div>
-        </div>
-      </section>
-
-      <!-- BOOKINGS -->
-      <section id="bookings" class="section">
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Customer Bookings</h2>
-            <button class="btn secondary small" id="refreshBookings">Refresh</button>
-          </div>
-          <input id="bookingSearch" placeholder="Search customer, phone or service...">
-          <div id="bookingsList" class="empty">Loading bookings...</div>
-        </div>
-      </section>
-
-      <!-- SETTINGS -->
-      <section id="settings" class="section">
-        <div class="panel">
-          <h2>Account</h2>
-          <p class="muted">Signed in as:</p>
-          <p id="settingsEmail"></p>
-          <button class="btn danger" id="settingsLogout">Sign Out</button>
-        </div>
-        <div class="panel">
-          <h2>Website Configuration</h2>
-          <div class="notice">
-            This dashboard manages content stored in Supabase. Payment processing,
-            WhatsApp notifications, and email notifications are not configured here.
-          </div>
-          <p class="muted">Storage bucket: studio-media</p>
-          <p class="muted">Currency: RWF</p>
-        </div>
-      </section>
-
-      <div id="globalMessage" class="message" role="status"></div>
-    </main>
+  <div class="heroart">
+    <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1200"
+         alt="Creative art and photography">
+    <strong>SANO<br><span>ART</span></strong>
   </div>
+</section>
+
+<section class="quicklinks">
+  <a href="services.html" class="quicklink">
+    <h3>Our Services</h3>
+    <p>Discover the creative services we offer.</p>
+    <span class="arrow">→</span>
+  </a>
+  <a href="gallery.html" class="quicklink">
+    <h3>Gallery</h3>
+    <p>Explore our collection of photographs and artwork.</p>
+    <span class="arrow">→</span>
+  </a>
+  <a href="portfolio.html" class="quicklink">
+    <h3>Our Portfolio</h3>
+    <p>Discover selected projects from our studio.</p>
+    <span class="arrow">→</span>
+  </a>
+  <a href="shop.html" class="quicklink">
+    <h3>Shop</h3>
+    <p>Browse our products and creative pieces.</p>
+    <span class="arrow">→</span>
+  </a>
+  <a href="announcements.html" class="quicklink">
+    <h3>Announcements</h3>
+    <p>Stay updated with our latest news and offers.</p>
+    <span class="arrow">→</span>
+  </a>
+  <a href="contact.html" class="quicklink">
+    <h3>Contact Us</h3>
+    <p>Get in touch and let's create something special.</p>
+    <span class="arrow">→</span>
+  </a>
+</section>
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+  <span>© 2026 SANO ART STUDIO. All rights reserved.</span>
+  <span>Creativity with distinction.</span>
+</div>
+</footer>
 
 <script>
-(() => {
-  "use strict";
-
-  // SUPABASE CONFIGURATION
-  const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
-  const BUCKET = "studio-media";
-
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  let currentUser = null;
-  let records = {
-    services: [],
-    products: [],
-    gallery: [],
-    portfolio: [],
-    announcements: [],
-    bookings: []
-  };
-
-  const $ = id => document.getElementById(id);
-
-  function message(target, text, type = "") {
-    const el = $(target);
-    el.textContent = text;
-    el.className = "message " + type;
-  }
-
-  function setBusy(button, busy, busyText = "Please wait...") {
-    if (!button) return;
-    if (busy) {
-      button.dataset.originalText = button.textContent;
-      button.disabled = true;
-      button.textContent = busyText;
-    } else {
-      button.disabled = false;
-      button.textContent = button.dataset.originalText || "Save";
-    }
-  }
-
-  function escapeText(value) {
-    return String(value ?? "");
-  }
-
-  function make(tag, text, className) {
-    const el = document.createElement(tag);
-    if (text !== undefined && text !== null) el.textContent = String(text);
-    if (className) el.className = className;
-    return el;
-  }
-
-  function cell(row, value) {
-    const td = make("td", value);
-    row.appendChild(td);
-    return td;
-  }
-
-  function money(value) {
-    return Number(value || 0).toLocaleString("en-RW") + " RWF";
-  }
-
-  function dateText(value) {
-    if (!value) return "—";
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString();
-  }
-
-  function showApp(user) {
-    currentUser = user;
-    $("loginScreen").classList.add("hidden");
-    $("adminApp").classList.remove("hidden");
-    $("adminEmail").textContent = user.email || "";
-    $("settingsEmail").textContent = user.email || "";
-    loadDashboard();
-  }
-
-  async function verifyAdmin(user) {
-    const { data, error } = await db
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    if (error) throw error;
-    if (!data || data.role !== "admin") {
-      await db.auth.signOut();
-      throw new Error("This account is not authorized as an administrator.");
-    }
-  }
-
-  async function signOut() {
-    const { error } = await db.auth.signOut();
-    if (error) {
-      message("globalMessage", error.message, "error");
-      return;
-    }
-    currentUser = null;
-    $("adminApp").classList.add("hidden");
-    $("loginScreen").classList.remove("hidden");
-    $("loginForm").reset();
-    message("loginMessage", "You have signed out.", "success");
-  }
-
-  $("loginForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    const button = $("loginButton");
-    setBusy(button, true, "Signing in...");
-    message("loginMessage", "Checking account...");
-
-    try {
-      const { data, error } = await db.auth.signInWithPassword({
-        email: $("email").value.trim(),
-        password: $("password").value
-      });
-
-      if (error) throw error;
-      await verifyAdmin(data.user);
-      showApp(data.user);
-      message("loginMessage", "");
-    } catch (error) {
-      message("loginMessage", error.message || "Sign in failed.", "error");
-    } finally {
-      setBusy(button, false);
-    }
-  });
-
-  $("logoutButton").addEventListener("click", signOut);
-  $("settingsLogout").addEventListener("click", signOut);
-
-  db.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_OUT") {
-      currentUser = null;
-      $("adminApp").classList.add("hidden");
-      $("loginScreen").classList.remove("hidden");
-    }
-  });
-
-  async function checkExistingSession() {
-    try {
-      const { data, error } = await db.auth.getSession();
-      if (error) throw error;
-      const user = data.session?.user;
-      if (!user) return;
-      await verifyAdmin(user);
-      showApp(user);
-    } catch (error) {
-      message("loginMessage", error.message || "Please sign in again.", "error");
-    }
-  }
-
-  // NAVIGATION
-  function openSection(name) {
-    document.querySelectorAll(".section").forEach(section => {
-      section.classList.toggle("active", section.id === name);
-    });
-
-    document.querySelectorAll(".nav-btn[data-section]").forEach(button => {
-      button.classList.toggle("active", button.dataset.section === name);
-    });
-
-    const titles = {
-      dashboard:"Dashboard",
-      bookings:"Bookings",
-      services:"Services",
-      products:"Products",
-      gallery:"Gallery",
-      portfolio:"Portfolio",
-      announcements:"Announcements",
-      settings:"Settings"
-    };
-    $("pageTitle").textContent = titles[name] || "Dashboard";
-
-    if (name === "bookings") loadBookings();
-    if (name === "services") loadServices();
-    if (name === "products") loadProducts();
-    if (name === "gallery") loadGallery();
-    if (name === "portfolio") loadPortfolio();
-    if (name === "announcements") loadAnnouncements();
-  }
-
-  document.querySelectorAll("[data-section]").forEach(button => {
-    button.addEventListener("click", () => openSection(button.dataset.section));
-  });
-
-  document.querySelectorAll("[data-goto]").forEach(button => {
-    button.addEventListener("click", () => openSection(button.dataset.goto));
-  });
-
-  document.querySelectorAll("[data-reset]").forEach(button => {
-    button.addEventListener("click", () => resetForm(button.dataset.reset));
-  });
-
-  function resetForm(formId) {
-    const form = $(formId);
-    form.reset();
-    const hidden = form.querySelector('input[type="hidden"]');
-    if (hidden) hidden.value = "";
-    const title = $(formId.replace("Form", "FormTitle"));
-    if (title) {
-      const labels = {
-        serviceForm:"Add Service",
-        productForm:"Add Product",
-        galleryForm:"Add Gallery Image",
-        portfolioForm:"Add Portfolio Project",
-        announcementForm:"Add Announcement"
-      };
-      title.textContent = labels[formId] || "Add Item";
-    }
-  }
-
-  // SAFE TABLE RENDERING
-  function makeTable(headers) {
-    const wrapper = make("div", undefined, "table-wrap");
-    const table = document.createElement("table");
-    const thead = document.createElement("thead");
-    const tr = document.createElement("tr");
-    headers.forEach(header => tr.appendChild(make("th", header)));
-    thead.appendChild(tr);
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    table.appendChild(tbody);
-    wrapper.appendChild(table);
-    return { wrapper, tbody };
-  }
-
-  function actionButton(label, action, id, danger = false) {
-    const button = make("button", label, "btn small " + (danger ? "danger" : "secondary"));
-    button.type = "button";
-    button.addEventListener("click", () => action(id));
-    return button;
-  }
-
-  function addActions(td, id, editFn, deleteFn) {
-    const box = make("div", undefined, "actions");
-    box.append(
-      actionButton("Edit", editFn, id),
-      actionButton("Delete", deleteFn, id, true)
-    );
-    td.appendChild(box);
-  }
-
-  async function loadRows(table, target, columns, renderer) {
-    const targetEl = $(target);
-    targetEl.textContent = "Loading...";
-    const { data, error } = await db.from(table).select(columns).order("id", { ascending:false });
-    if (error) {
-      targetEl.textContent = "Could not load " + table + ": " + error.message;
-      return [];
-    }
-    records[table] = data || [];
-    targetEl.replaceChildren();
-    if (!data || !data.length) {
-      targetEl.appendChild(make("div", "No records found.", "empty"));
-      return [];
-    }
-    const tableData = makeTable(renderer.headers);
-    data.forEach(item => renderer.row(item, tableData.tbody));
-    targetEl.appendChild(tableData.wrapper);
-    return data;
-  }
-
-  async function loadDashboard() {
-    const tables = ["services","products","bookings","announcements"];
-    for (const table of tables) {
-      const { count, error } = await db.from(table).select("*", {
-        count:"exact", head:true
-      });
-      $( "stat" + table.charAt(0).toUpperCase() + table.slice(1) ).textContent =
-        error ? "—" : count;
-    }
-    await loadBookings(true);
-  }
-
-  // IMAGE UPLOAD
-  async function uploadImage(file) {
-    if (!file) return null;
-    if (!file.type.startsWith("image/")) {
-      throw new Error("Please choose an image file.");
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      throw new Error("Image must not exceed 5 MB.");
-    }
-    if (!currentUser) throw new Error("Please sign in again.");
-
-    const extension = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-    const path = currentUser.id + "/" + Date.now() + "-" +
-      crypto.randomUUID() + "." + extension;
-
-    const { error } = await db.storage.from(BUCKET).upload(path, file, {
-      cacheControl:"3600",
-      upsert:false,
-      contentType:file.type
-    });
-    if (error) throw error;
-
-    const { data } = db.storage.from(BUCKET).getPublicUrl(path);
-    return data.publicUrl;
-  }
-
-  // GENERIC CRUD
-  async function saveRecord(table, id, values) {
-    let query;
-    if (id) {
-      query = db.from(table).update(values).eq("id", id);
-    } else {
-      query = db.from(table).insert(values);
-    }
-    const { error } = await query;
-    if (error) throw error;
-  }
-
-  async function deleteRecord(table, id, reload) {
-    if (!confirm("Are you sure you want to delete this item?")) return;
-    const { error } = await db.from(table).delete().eq("id", id);
-    if (error) {
-      message("globalMessage", error.message, "error");
-      return;
-    }
-    message("globalMessage", "Record deleted successfully.", "success");
-    await reload();
-    await loadDashboard();
-  }
-
-  // SERVICES
-  async function loadServices() {
-    await loadRows("services","servicesList","id,name,description,created_at", {
-      headers:["Service","Description","Actions"],
-      row(item, tbody) {
-        const tr = document.createElement("tr");
-        cell(tr,item.name);
-        cell(tr,item.description || "—");
-        const td = document.createElement("td");
-        addActions(td,item.id,editService,id => deleteRecord("services",id,loadServices));
-        tr.appendChild(td);
-        tbody.appendChild(tr);
-      }
-    });
-  }
-
-  function editService(id) {
-    const item = records.services.find(x => x.id === id);
-    if (!item) return;
-    $("serviceId").value = item.id;
-    $("serviceName").value = item.name || "";
-    $("serviceDescription").value = item.description || "";
-    $("serviceFormTitle").textContent = "Edit Service";
-    $("serviceForm").scrollIntoView({behavior:"smooth"});
-  }
-
-  $("serviceForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    const button = event.submitter;
-    setBusy(button,true);
-    try {
-      await saveRecord("services",$("serviceId").value,{
-        name:$("serviceName").value.trim(),
-        description:$("serviceDescription").value.trim() || null
-      });
-      resetForm("serviceForm");
-      message("globalMessage","Service saved successfully.","success");
-      await loadServices();
-      await loadDashboard();
-    } catch(error) {
-      message("globalMessage",error.message,"error");
-    } finally { setBusy(button,false); }
-  });
-
-  // PRODUCTS
-  async function loadProducts() {
-    await loadRows("products","productsList","id,name,description,price_rwf,image_url,created_at", {
-      headers:["Image","Product","Price","Actions"],
-      row(item,tbody) {
-        const tr = document.createElement("tr");
-        const imgCell = document.createElement("td");
-        if (item.image_url) {
-          const img = document.createElement("img");
-          img.src = item.image_url;
-          img.alt = item.name || "Product";
-          img.className = "thumb";
-          imgCell.appendChild(img);
-        } else imgCell.textContent = "No image";
-        tr.appendChild(imgCell);
-        cell(tr,item.name);
-        cell(tr,money(item.price_rwf));
-        const td = document.createElement("td");
-        addActions(td,item.id,editProduct,id => deleteRecord("products",id,loadProducts));
-        tr.appendChild(td);
-        tbody.appendChild(tr);
-      }
-    });
-  }
-
-  function editProduct(id) {
-    const item = records.products.find(x => x.id === id);
-    if (!item) return;
-    $("productId").value = item.id;
-    $("productName").value = item.name || "";
-    $("productDescription").value = item.description || "";
-    $("productPrice").value = item.price_rwf ?? "";
-    $("productFormTitle").textContent = "Edit Product";
-    $("productForm").scrollIntoView({behavior:"smooth"});
-  }
-
-  $("productForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    const button = event.submitter;
-    setBusy(button,true);
-    try {
-      const id = $("productId").value;
-      const existing = records.products.find(x => String(x.id) === String(id));
-      const file = $("productImage").files[0];
-      const imageUrl = file ? await uploadImage(file) : (existing?.image_url || null);
-      await saveRecord("products",id,{
-        name:$("productName").value.trim(),
-        description:$("productDescription").value.trim() || null,
-        price_rwf:Number($("productPrice").value),
-        image_url:imageUrl
-      });
-      resetForm("productForm");
-      message("globalMessage","Product saved successfully.","success");
-      await loadProducts();
-      await loadDashboard();
-    } catch(error) {
-      message("globalMessage",error.message,"error");
-    } finally { setBusy(button,false); }
-  });
-
-  // GALLERY
-  async function loadGallery() {
-    await loadRows("gallery","galleryList","id,title,description,image_url,category,created_at", {
-      headers:["Image","Title","Category","Actions"],
-      row(item,tbody) {
-        const tr = document.createElement("tr");
-        const tdImg = document.createElement("td");
-        if (item.image_url) {
-          const img = document.createElement("img");
-          img.src = item.image_url;
-          img.alt = item.title || "Gallery image";
-          img.className = "thumb";
-          tdImg.appendChild(img);
-        } else tdImg.textContent = "No image";
-        tr.appendChild(tdImg);
-        cell(tr,item.title || "Untitled");
-        cell(tr,item.category || "—");
-        const td = document.createElement("td");
-        addActions(td,item.id,editGallery,id => deleteRecord("gallery",id,loadGallery));
-        tr.appendChild(td);
-        tbody.appendChild(tr);
-      }
-    });
-  }
-
-  function editGallery(id) {
-    const item = records.gallery.find(x => x.id === id);
-    if (!item) return;
-    $("galleryId").value = item.id;
-    $("galleryTitle").value = item.title || "";
-    $("galleryCategory").value = item.category || "";
-    $("galleryDescription").value = item.description || "";
-    $("galleryFormTitle").textContent = "Edit Gallery Image";
-    $("galleryForm").scrollIntoView({behavior:"smooth"});
-  }
-
-  $("galleryForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    const button = event.submitter;
-    setBusy(button,true);
-    try {
-      const id = $("galleryId").value;
-      const existing = records.gallery.find(x => String(x.id) === String(id));
-      const file = $("galleryImage").files[0];
-      const imageUrl = file ? await uploadImage(file) : existing?.image_url;
-      if (!imageUrl) throw new Error("Please select an image.");
-      await saveRecord("gallery",id,{
-        title:$("galleryTitle").value.trim() || null,
-        category:$("galleryCategory").value.trim() || null,
-        description:$("galleryDescription").value.trim() || null,
-        image_url:imageUrl
-      });
-      resetForm("galleryForm");
-      message("globalMessage","Gallery image saved.","success");
-      await loadGallery();
-    } catch(error) {
-      message("globalMessage",error.message,"error");
-    } finally { setBusy(button,false); }
-  });
-
-  // PORTFOLIO
-  async function loadPortfolio() {
-    await loadRows("portfolio","portfolioList","id,title,description,image_url,category,created_at", {
-      headers:["Image","Project","Category","Actions"],
-      row(item,tbody) {
-        const tr = document.createElement("tr");
-        const tdImg = document.createElement("td");
-        const img = document.createElement("img");
-        img.src = item.image_url;
-        img.alt = item.title || "Portfolio image";
-        img.className = "thumb";
-        tdImg.appendChild(img);
-        tr.appendChild(tdImg);
-        cell(tr,item.title);
-        cell(tr,item.category || "—");
-        const td = document.createElement("td");
-        addActions(td,item.id,editPortfolio,id => deleteRecord("portfolio",id,loadPortfolio));
-        tr.appendChild(td);
-        tbody.appendChild(tr);
-      }
-    });
-  }
-
-  function editPortfolio(id) {
-    const item = records.portfolio.find(x => x.id === id);
-    if (!item) return;
-    $("portfolioId").value = item.id;
-    $("portfolioTitle").value = item.title || "";
-    $("portfolioCategory").value = item.category || "";
-    $("portfolioDescription").value = item.description || "";
-    $("portfolioFormTitle").textContent = "Edit Portfolio Project";
-    $("portfolioForm").scrollIntoView({behavior:"smooth"});
-  }
-
-  $("portfolioForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    const button = event.submitter;
-    setBusy(button,true);
-    try {
-      const id = $("portfolioId").value;
-      const existing = records.portfolio.find(x => String(x.id) === String(id));
-      const file = $("portfolioImage").files[0];
-      const imageUrl = file ? await uploadImage(file) : existing?.image_url;
-      if (!imageUrl) throw new Error("Please select a project image.");
-      await saveRecord("portfolio",id,{
-        title:$("portfolioTitle").value.trim(),
-        category:$("portfolioCategory").value.trim() || null,
-        description:$("portfolioDescription").value.trim() || null,
-        image_url:imageUrl
-      });
-      resetForm("portfolioForm");
-      message("globalMessage","Portfolio project saved.","success");
-      await loadPortfolio();
-    } catch(error) {
-      message("globalMessage",error.message,"error");
-    } finally { setBusy(button,false); }
-  });
-
-  // ANNOUNCEMENTS
-  async function loadAnnouncements() {
-    await loadRows("announcements","announcementsList","id,title,message,image_url,is_active,created_at", {
-      headers:["Title","Status","Actions"],
-      row(item,tbody) {
-        const tr = document.createElement("tr");
-        cell(tr,item.title);
-        cell(tr,item.is_active ? "Published" : "Hidden");
-        const td = document.createElement("td");
-        addActions(td,item.id,editAnnouncement,id => deleteRecord("announcements",id,loadAnnouncements));
-        tr.appendChild(td);
-        tbody.appendChild(tr);
-      }
-    });
-  }
-
-  function editAnnouncement(id) {
-    const item = records.announcements.find(x => x.id === id);
-    if (!item) return;
-    $("announcementId").value = item.id;
-    $("announcementTitle").value = item.title || "";
-    $("announcementMessage").value = item.message || "";
-    $("announcementActive").checked = !!item.is_active;
-    $("announcementFormTitle").textContent = "Edit Announcement";
-    $("announcementForm").scrollIntoView({behavior:"smooth"});
-  }
-
-  $("announcementForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    const button = event.submitter;
-    setBusy(button,true);
-    try {
-      const id = $("announcementId").value;
-      const existing = records.announcements.find(x => String(x.id) === String(id));
-      const file = $("announcementImage").files[0];
-      const imageUrl = file ? await uploadImage(file) : (existing?.image_url || null);
-      await saveRecord("announcements",id,{
-        title:$("announcementTitle").value.trim(),
-        message:$("announcementMessage").value.trim(),
-        image_url:imageUrl,
-        is_active:$("announcementActive").checked
-      });
-      resetForm("announcementForm");
-      message("globalMessage","Announcement saved successfully.","success");
-      await loadAnnouncements();
-      await loadDashboard();
-    } catch(error) {
-      message("globalMessage",error.message,"error");
-    } finally { setBusy(button,false); }
-  });
-
-  // BOOKINGS
-  async function loadBookings(dashboardOnly = false) {
-    const target = dashboardOnly ? $("recentBookings") : $("bookingsList");
-    target.textContent = "Loading bookings...";
-
-    const { data, error } = await db
-      .from("bookings")
-      .select("id,description,status,created_at,customers(full_name,phone,email),services(name)")
-      .order("created_at",{ascending:false})
-      .limit(dashboardOnly ? 5 : 200);
-
-    if (error) {
-      target.textContent = "Could not load bookings: " + error.message;
-      return;
-    }
-
-    records.bookings = data || [];
-    target.replaceChildren();
-
-    if (!data?.length) {
-      target.appendChild(make("div","No bookings received yet.","empty"));
-      if (dashboardOnly) $("statBookings").textContent = "0";
-      return;
-    }
-
-    if (dashboardOnly) $("statBookings").textContent =
-      $("statBookings").textContent === "—" ? String(data.length) : $("statBookings").textContent;
-
-    const headers = ["Customer","Phone","Service","Date","Status"];
-    if (!dashboardOnly) headers.push("Update Status");
-    const tableData = makeTable(headers);
-
-    data.forEach(item => {
-      const tr = document.createElement("tr");
-      cell(tr,item.customers?.full_name || "Unknown");
-      cell(tr,item.customers?.phone || "—");
-      cell(tr,item.services?.name || "—");
-      cell(tr,dateText(item.created_at));
-      const statusCell = cell(tr,item.status || "pending");
-      const badge = make("span",item.status || "pending","status");
-      statusCell.replaceChildren(badge);
-
-      if (!dashboardOnly) {
-        const td = document.createElement("td");
-        const select = document.createElement("select");
-        ["pending","confirmed","in_progress","completed","cancelled"].forEach(status => {
-          const option = make("option",status);
-          option.value = status;
-          option.selected = status === (item.status || "pending");
-          select.appendChild(option);
-        });
-        select.addEventListener("change", async () => {
-          select.disabled = true;
-          const { error } = await db.from("bookings")
-            .update({status:select.value}).eq("id",item.id);
-          select.disabled = false;
-          if (error) {
-            message("globalMessage",error.message,"error");
-            return;
-          }
-          item.status = select.value;
-          badge.textContent = select.value;
-          message("globalMessage","Booking status updated.","success");
-        });
-        td.appendChild(select);
-        tr.appendChild(td);
-      }
-      tableData.tbody.appendChild(tr);
-    });
-
-    target.appendChild(tableData.wrapper);
-  }
-
-  $("refreshBookings").addEventListener("click",() => loadBookings());
-  $("bookingSearch").addEventListener("input",() => {
-    const term = $("bookingSearch").value.toLowerCase().trim();
-    const rows = $("bookingsList").querySelectorAll("tbody tr");
-    rows.forEach(row => {
-      row.style.display = row.textContent.toLowerCase().includes(term) ? "" : "none";
-    });
-  });
-
-  // INITIALIZE
-  checkExistingSession();
-
-})();
+function toggleMenu(){
+  const menu=document.getElementById("navlinks");
+  menu.style.display=menu.style.display==="flex"?"none":"flex";
+}
 </script>
 </body>
 </html>
