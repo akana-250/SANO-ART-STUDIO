@@ -1,209 +1,374 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101014">
-<title>Our Services | SANO ART STUDIO</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services | SANO ART STUDIO</title>
 
-<style>
-:root{
-  --bg:#101014;
-  --surface:#19191f;
-  --line:#383840;
-  --white:#f2f2f4;
-  --muted:#aaaab4;
-  --pink:#d72d83;
-  --silver:#c9c9d0;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--white);
-  font:15px/1.6 Arial,sans-serif;
-}
-a{text-decoration:none;color:inherit}
-.wrap{width:min(1120px,91%);margin:auto}
+  <meta name="description" content="Explore creative services at SANO ART STUDIO.">
 
-header{
-  position:sticky;top:0;z-index:20;
-  background:#101014ed;border-bottom:1px solid var(--line);
-}
-nav{
-  min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:15px;
-}
-.logo{font-weight:900;letter-spacing:2px;font-size:19px}
-.logo span{color:var(--pink)}
-.navlinks{display:flex;gap:17px;font-size:13px;color:#ddd}
-.navlinks a:hover{color:var(--pink)}
-.btn{
-  display:inline-flex;justify-content:center;align-items:center;
-  padding:10px 17px;border:1px solid var(--silver);
-  border-radius:5px;background:transparent;color:white;
-  font-weight:bold;
-}
-.btn.primary{background:var(--silver);color:#111}
-.menuBtn{display:none}
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-.pageIntro{
-  padding:75px 0 45px;text-align:center;
-  max-width:760px;margin:auto;
-}
-.eyebrow{
-  color:var(--pink);font-size:11px;
-  letter-spacing:3px;font-weight:800;
-}
-h1{font-size:clamp(38px,5vw,60px);line-height:1.1;margin:12px 0}
-.muted{color:var(--muted)}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-.services{
-  display:grid;grid-template-columns:repeat(2,1fr);
-  gap:22px;padding-bottom:80px;
-}
-.service{
-  overflow:hidden;background:var(--surface);
-  border:1px solid var(--line);border-radius:10px;
-}
-.service img{
-  width:100%;height:280px;object-fit:cover;display:block;
-}
-.serviceInfo{padding:24px}
-.serviceInfo h2{font-size:24px;margin:0 0 10px}
-.serviceInfo p{color:var(--muted);min-height:50px}
-.serviceNumber{
-  color:var(--pink);font-size:11px;
-  letter-spacing:2px;font-weight:bold;
-}
-.serviceInfo .btn{margin-top:12px}
-.service:hover{border-color:var(--pink)}
+    body {
+      background: #080808;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
 
-footer{
-  border-top:1px solid var(--line);
-  padding:25px 0;color:var(--muted);font-size:13px;
-}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header {
+      background: #101010;
+      border-bottom: 1px solid #292929;
+      padding: 20px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
 
-@media(max-width:850px){
-  .navlinks{
-    display:none;position:absolute;top:76px;left:0;right:0;
-    padding:20px;background:#19191f;flex-direction:column;
-  }
-  .menuBtn{display:inline-flex}
-}
-@media(max-width:600px){
-  .services{grid-template-columns:1fr}
-  .service img{height:230px}
-  .pageIntro{padding:50px 0 30px}
-  .logo{font-size:15px}
-}
-</style>
+    .logo {
+      color: #fff;
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #d12a9b;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #e13ba9;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 85px 20px 55px;
+      background:
+        radial-gradient(circle at center, #261022 0%, #080808 65%);
+    }
+
+    .hero small {
+      color: #df42ad;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 58px);
+      margin: 15px 0;
+    }
+
+    .hero p {
+      color: #aaa;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .services-section {
+      padding: 45px 7% 90px;
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+    }
+
+    .section-heading p {
+      color: #999;
+      margin-top: 8px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: #121212;
+      border: 1px solid #292929;
+      border-radius: 13px;
+      padding: 30px 25px;
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: #c52b91;
+      box-shadow: 0 10px 35px #c52b9120;
+    }
+
+    .service-number {
+      color: #d83aa5;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      margin: 15px 0 12px;
+    }
+
+    .service-card p {
+      color: #aaa;
+      font-size: 14px;
+      min-height: 65px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .service-link {
+      display: inline-block;
+      margin-top: 23px;
+      color: #ed62bd;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .service-link:hover {
+      color: white;
+    }
+
+    .message {
+      text-align: center;
+      padding: 45px 20px;
+      color: #aaa;
+      background: #121212;
+      border: 1px solid #292929;
+      border-radius: 12px;
+    }
+
+    .message.error {
+      color: #ff9999;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 65px 20px;
+      background: #111;
+      border-top: 1px solid #292929;
+    }
+
+    .cta h2 {
+      font-size: 29px;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #aaa;
+      margin-bottom: 25px;
+    }
+
+    .cta a {
+      display: inline-block;
+      padding: 13px 28px;
+      background: #c52b91;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .cta a:hover {
+      background: #e13ba9;
+    }
+
+    footer {
+      background: #050505;
+      border-top: 1px solid #252525;
+      color: #777;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .hero {
+        padding-top: 60px;
+      }
+
+      .services-section {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-<div class="wrap">
-<nav>
-<a href="index.html" class="logo">SANO <span>ART STUDIO</span></a>
+  <header>
+    <a href="index.html" class="logo">SANO <span>ART</span> STUDIO</a>
 
-<div class="navlinks" id="navlinks">
-<a href="index.html">Home</a>
-<a href="services.html">Services</a>
-<a href="gallery.html">Gallery</a>
-<a href="portfolio.html">Portfolio</a>
-<a href="shop.html">Shop</a>
-<a href="announcements.html">Announcements</a>
-<a href="contact.html">Contact</a>
-</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="shop.html">Shop</a>
+      <a href="announcements.html">News</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
 
-<button class="btn menuBtn" onclick="toggleMenu()">Menu</button>
-</nav>
-</div>
-</header>
+  <section class="hero">
+    <small>What We Do</small>
+    <h1>Our Creative Services</h1>
+    <p>
+      We turn ideas into meaningful visual experiences through creativity,
+      craftsmanship and attention to detail.
+    </p>
+  </section>
 
-<main class="wrap">
+  <main class="services-section">
+    <div class="section-heading">
+      <h2>Explore Our Services</h2>
+      <p>Discover what SANO ART STUDIO can create for you.</p>
+    </div>
 
-<section class="pageIntro">
-<div class="eyebrow">WHAT WE DO</div>
-<h1>Our Creative Services</h1>
-<p class="muted">
-We bring your ideas to life through creativity, quality
-and attention to every detail. Discover our services.
-</p>
-</section>
+    <div id="servicesGrid" class="services-grid">
+      <div class="message">Loading services...</div>
+    </div>
+  </main>
 
-<section class="services">
+  <section class="cta">
+    <h2>Have a Creative Project in Mind?</h2>
+    <p>Tell us what you need. Let's create something special together.</p>
+    <a href="contact.html">Request a Service</a>
+  </section>
 
-<article class="service">
-<img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1000" alt="Photography">
-<div class="serviceInfo">
-<div class="serviceNumber">01 / PHOTOGRAPHY</div>
-<h2>Photos & Frames</h2>
-<p>
-Professional photography, photo printing and
-beautiful custom frames for your special memories.
-</p>
-<a href="contact.html" class="btn primary">Book This Service</a>
-</div>
-</article>
+  <footer>
+    <p>© <span id="year"></span> SANO ART STUDIO. All Rights Reserved.</p>
+  </footer>
 
-<article class="service">
-<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1000" alt="Fashion design">
-<div class="serviceInfo">
-<div class="serviceNumber">02 / FASHION</div>
-<h2>Clothing Design</h2>
-<p>
-Custom clothing prints, lettering, personalized
-designs and creative fashion ideas.
-</p>
-<a href="contact.html" class="btn primary">Book This Service</a>
-</div>
-</article>
+  <script>
+    const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
 
-<article class="service">
-<img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1000" alt="Graphic design">
-<div class="serviceInfo">
-<div class="serviceNumber">03 / GRAPHICS</div>
-<h2>Graphic Design</h2>
-<p>
-Professional logos, flyers, posters, business
-branding and creative visual designs.
-</p>
-<a href="contact.html" class="btn primary">Book This Service</a>
-</div>
-</article>
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-<article class="service">
-<img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000" alt="Art and decoration">
-<div class="serviceInfo">
-<div class="serviceNumber">04 / ART & SPACE</div>
-<h2>Art & Decoration</h2>
-<p>
-Creative artwork and beautiful decorations
-for homes, offices and special events.
-</p>
-<a href="contact.html" class="btn primary">Book This Service</a>
-</div>
-</article>
+    const servicesGrid = document.getElementById("servicesGrid");
 
-</section>
-</main>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
-<footer>
-<div class="wrap">
-<span>© 2026 SANO ART STUDIO. All rights reserved.</span>
-<span>Creativity with distinction.</span>
-</div>
-</footer>
+    function createServiceCard(service, index) {
+      const card = document.createElement("article");
+      card.className = "service-card";
 
-<script>
-function toggleMenu(){
-  const menu=document.getElementById("navlinks");
-  menu.style.display=menu.style.display==="flex"?"none":"flex";
-}
-</script>
+      const number = document.createElement("div");
+      number.className = "service-number";
+      number.textContent = `SERVICE ${String(index + 1).padStart(2, "0")}`;
+
+      const title = document.createElement("h3");
+      title.textContent = service.name || "Untitled Service";
+
+      const description = document.createElement("p");
+      description.textContent =
+        service.description || "Contact us to learn more about this service.";
+
+      const link = document.createElement("a");
+      link.className = "service-link";
+      link.textContent = "Request This Service →";
+
+      const params = new URLSearchParams();
+      params.set("service", service.name || "");
+      link.href = "contact.html?" + params.toString();
+
+      card.append(number, title, description, link);
+
+      return card;
+    }
+
+    async function loadServices() {
+      servicesGrid.replaceChildren();
+
+      const loading = document.createElement("div");
+      loading.className = "message";
+      loading.textContent = "Loading services...";
+      servicesGrid.appendChild(loading);
+
+      const { data, error } = await db
+        .from("services")
+        .select("id, name, description")
+        .order("id", { ascending: true });
+
+      servicesGrid.replaceChildren();
+
+      if (error) {
+        const errorMessage = document.createElement("div");
+        errorMessage.className = "message error";
+        errorMessage.textContent =
+          "We couldn't load services right now. Please try again later.";
+
+        servicesGrid.appendChild(errorMessage);
+        console.error("Services loading error:", error);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        const emptyMessage = document.createElement("div");
+        emptyMessage.className = "message";
+        emptyMessage.textContent =
+          "Our services are being updated. Please check back soon.";
+
+        servicesGrid.appendChild(emptyMessage);
+        return;
+      }
+
+      data.forEach((service, index) => {
+        servicesGrid.appendChild(
+          createServiceCard(service, index)
+        );
+      });
+    }
+
+    loadServices();
+  </script>
 
 </body>
 </html>
