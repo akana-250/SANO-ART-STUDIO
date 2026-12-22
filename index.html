@@ -5,784 +5,172 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101014">
-<title>Admin Dashboard | SANO ART STUDIO</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<title>SANO ART STUDIO</title>
 <style>
-:root{
+:root {
   --bg:#101014;
   --surface:#19191f;
-  --surface2:#222229;
   --line:#383840;
   --white:#f2f2f4;
   --muted:#aaaab4;
   --pink:#d72d83;
   --silver:#c9c9d0;
-  --green:#4ade80;
-  --red:#fb7185;
 }
-
 *{box-sizing:border-box}
-
+html{scroll-behavior:smooth}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
+  margin:0;background:var(--bg);color:var(--white);
   font:15px/1.6 Arial,sans-serif;
 }
-
-button,input{
-  font:inherit;
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1120px,91%);margin:auto}
+header{
+  position:sticky;top:0;z-index:20;
+  background:#101014ed;border-bottom:1px solid var(--line);
 }
-
-button{cursor:pointer}
-
-.hidden{display:none!important}
-
-.login-screen{
-  min-height:100vh;
-  display:grid;
-  place-items:center;
-  padding:20px;
+nav{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
 }
-
-.login-card{
-  width:min(430px,100%);
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:35px;
-  box-shadow:0 20px 60px #0006;
-}
-
-.logo{
-  font-size:22px;
-  font-weight:900;
-  letter-spacing:2px;
-  margin-bottom:8px;
-}
-
+.logo{font-weight:900;letter-spacing:2px;font-size:19px}
 .logo span{color:var(--pink)}
-
-.subtitle{
-  color:var(--muted);
-  margin:0 0 28px;
-}
-
-.eyebrow{
-  color:var(--pink);
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:3px;
-}
-
-label{
-  display:block;
-  margin:17px 0 7px;
-  font-size:13px;
-  font-weight:bold;
-}
-
-input{
-  width:100%;
-  padding:13px;
-  color:white;
-  background:#101014;
-  border:1px solid var(--line);
-  border-radius:6px;
-  outline:none;
-}
-
-input:focus{
-  border-color:var(--pink);
-}
-
+.navlinks{display:flex;gap:18px;font-size:13px;color:#ddd}
+.navlinks a:hover{color:var(--pink)}
 .btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:12px 18px;
-  border:1px solid var(--silver);
-  border-radius:6px;
-  color:white;
-  background:transparent;
-  font-weight:bold;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:11px 18px;border:1px solid var(--silver);
+  border-radius:5px;color:white;background:transparent;
+  font-weight:bold;cursor:pointer;
 }
-
-.btn.primary{
-  background:var(--silver);
-  color:#111;
+.btn.primary{background:var(--silver);color:#111}
+.menuBtn{display:none}
+.hero{
+  min-height:620px;display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:45px;padding:65px 0;
 }
-
-.btn:disabled{
-  opacity:.6;
-  cursor:wait;
+.eyebrow{color:var(--pink);font-size:11px;letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(48px,6vw,78px);line-height:1;letter-spacing:-2px;margin:18px 0}
+h1 span{color:#aaaab4}
+.lead{color:var(--muted);font-size:17px;max-width:470px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.heroart{height:420px;border-radius:12px;overflow:hidden;position:relative;border:1px solid #55515c}
+.heroart img{width:100%;height:100%;object-fit:cover}
+.heroart:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10101477,transparent)}
+.heroart strong{position:absolute;z-index:2;left:22px;bottom:22px;font-size:48px;letter-spacing:5px;line-height:1}
+.heroart strong span{color:var(--pink)}
+.quicklinks{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:10px 0 75px}
+.quicklink{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:20px;transition:.2s}
+.quicklink:hover{border-color:var(--pink);transform:translateY(-3px)}
+.quicklink h3{margin:0 0 5px}
+.quicklink p{margin:0;color:var(--muted);font-size:13px}
+.arrow{color:var(--pink);font-size:20px;margin-top:10px;display:block}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){
+  .navlinks{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:#19191f;flex-direction:column;border-bottom:1px solid var(--line)}
+  .menuBtn{display:inline-flex}
+  .hero{grid-template-columns:1fr;padding:50px 0}
+  .heroart{height:320px}
+  .quicklinks{grid-template-columns:repeat(2,1fr)}
 }
-
-.login-card .btn{
-  width:100%;
-  margin-top:22px;
-}
-
-.message{
-  margin-top:15px;
-  padding:11px;
-  border-radius:6px;
-  font-size:13px;
-  display:none;
-}
-
-.message.error{
-  display:block;
-  background:#7f1d1d33;
-  border:1px solid #ef444455;
-  color:#fca5a5;
-}
-
-.message.success{
-  display:block;
-  background:#14532d33;
-  border:1px solid #4ade8055;
-  color:#86efac;
-}
-
-.small-note{
-  margin-top:22px;
-  color:var(--muted);
-  font-size:12px;
-  text-align:center;
-}
-
-.dashboard{
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:245px 1fr;
-}
-
-.sidebar{
-  background:var(--surface);
-  border-right:1px solid var(--line);
-  padding:25px 16px;
-}
-
-.sidebar .logo{
-  padding:0 10px 25px;
-  font-size:18px;
-}
-
-.sidebar nav{
-  display:grid;
-  gap:7px;
-}
-
-.nav-item{
-  width:100%;
-  text-align:left;
-  border:1px solid transparent;
-  border-radius:6px;
-  padding:12px;
-  background:transparent;
-  color:#ddd;
-}
-
-.nav-item:hover,
-.nav-item.active{
-  background:#d72d8318;
-  border-color:#d72d8355;
-  color:white;
-}
-
-.sidebar-bottom{
-  margin-top:35px;
-  border-top:1px solid var(--line);
-  padding:18px 10px 0;
-}
-
-.admin-email{
-  color:var(--muted);
-  font-size:12px;
-  overflow-wrap:anywhere;
-  margin-bottom:14px;
-}
-
-.logout{
-  width:100%;
-  border:1px solid #ef444477;
-  color:#fca5a5;
-  background:transparent;
-  border-radius:6px;
-  padding:10px;
-}
-
-.main{
-  min-width:0;
-  padding:30px;
-}
-
-.topbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  border-bottom:1px solid var(--line);
-  padding-bottom:22px;
-}
-
-.topbar h1{
-  margin:0;
-  font-size:27px;
-}
-
-.topbar p{
-  margin:4px 0 0;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.status{
-  color:var(--green);
-  font-size:12px;
-  border:1px solid #4ade8055;
-  padding:7px 12px;
-  border-radius:20px;
-}
-
-.welcome{
-  margin:28px 0;
-}
-
-.welcome h2{
-  margin:0 0 5px;
-  font-size:23px;
-}
-
-.welcome p{
-  color:var(--muted);
-  margin:0;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-}
-
-.stat{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:9px;
-  padding:20px;
-}
-
-.stat p{
-  color:var(--muted);
-  margin:0;
-  font-size:13px;
-}
-
-.stat h3{
-  font-size:32px;
-  margin:8px 0 0;
-}
-
-.section-card{
-  margin-top:25px;
-  padding:22px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:var(--surface);
-}
-
-.section-card h2{
-  margin:0 0 8px;
-  font-size:19px;
-}
-
-.section-card p{
-  color:var(--muted);
-  margin:0;
-}
-
-.quick-actions{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin-top:18px;
-}
-
-.action-card{
-  padding:16px;
-  border:1px solid var(--line);
-  border-radius:7px;
-  background:var(--surface2);
-}
-
-.action-card strong{
-  display:block;
-  margin-bottom:5px;
-}
-
-.action-card span{
-  color:var(--muted);
-  font-size:12px;
-}
-
-.notice{
-  margin-top:20px;
-  padding:14px;
-  border:1px solid #d72d8355;
-  background:#d72d8310;
-  border-radius:7px;
-  color:#e9b4d0;
-  font-size:13px;
-}
-
-.loading{
-  color:var(--muted);
-  font-size:13px;
-  margin-top:18px;
-}
-
-@media(max-width:950px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .quick-actions{grid-template-columns:repeat(2,1fr)}
-}
-
-@media(max-width:700px){
-  .dashboard{grid-template-columns:1fr}
-  .sidebar{
-    border-right:0;
-    border-bottom:1px solid var(--line);
-    padding:15px;
-  }
-  .sidebar .logo{padding:0 5px 15px}
-  .sidebar nav{
-    grid-template-columns:repeat(2,1fr);
-  }
-  .sidebar-bottom{margin-top:15px}
-  .main{padding:20px 15px}
-}
-
-@media(max-width:430px){
-  .stats,.quick-actions{grid-template-columns:1fr}
-  .login-card{padding:25px 20px}
+@media(max-width:520px){
+  .quicklinks{grid-template-columns:1fr}
+  .heroart{height:260px}
+  .logo{font-size:15px}
 }
 </style>
 </head>
-
 <body>
 
-<!-- LOGIN SCREEN -->
-<section class="login-screen" id="loginScreen">
-  <div class="login-card">
+<header>
+<div class="wrap">
+<nav>
+  <a href="index.html" class="logo">SANO <span>ART STUDIO</span></a>
+  <div class="navlinks" id="navlinks">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="shop.html">Shop</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <button class="btn menuBtn" onclick="toggleMenu()">Menu</button>
+</nav>
+</div>
+</header>
 
-    <div class="logo">SANO <span>ART STUDIO</span></div>
-
-    <div class="eyebrow">ADMINISTRATION</div>
-
-    <h1>Admin Login</h1>
-
-    <p class="subtitle">
-      Sign in to access your studio dashboard.
+<main>
+<div class="wrap">
+<section class="hero">
+  <div>
+    <div class="eyebrow">ART · QUALITY · CREATIVITY</div>
+    <h1>SANO ART<br><span>STUDIO.</span></h1>
+    <p class="lead">
+      We turn your ideas into beautiful creations through
+      photography, fashion, graphic design and artistic decoration.
+      Creativity and quality define everything we do.
     </p>
+    <div class="actions">
+      <a href="services.html" class="btn primary">Explore Services</a>
+      <a href="contact.html" class="btn">Contact Us</a>
+    </div>
+  </div>
 
-    <form id="loginForm">
-
-      <label for="email">Email Address</label>
-      <input
-        type="email"
-        id="email"
-        placeholder="Enter your admin email"
-        autocomplete="username"
-        required
-      >
-
-      <label for="password">Password</label>
-      <input
-        type="password"
-        id="password"
-        placeholder="Enter your password"
-        autocomplete="current-password"
-        required
-      >
-
-      <button class="btn primary" id="loginButton" type="submit">
-        Sign In
-      </button>
-
-    </form>
-
-    <div class="message" id="loginMessage"></div>
-
-    <p class="small-note">
-      Authorized studio administrators only.
-    </p>
-
+  <div class="heroart">
+    <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1200"
+         alt="Creative art and photography">
+    <strong>SANO<br><span>ART</span></strong>
   </div>
 </section>
 
-
-<!-- ADMIN DASHBOARD -->
-<section class="dashboard hidden" id="dashboard">
-
-  <aside class="sidebar">
-
-    <div class="logo">SANO <span>ART STUDIO</span></div>
-
-    <nav>
-      <button class="nav-item active" type="button">Dashboard</button>
-      <button class="nav-item" type="button" data-coming="Bookings">Bookings</button>
-      <button class="nav-item" type="button" data-coming="Services">Services</button>
-      <button class="nav-item" type="button" data-coming="Products">Products</button>
-      <button class="nav-item" type="button" data-coming="Gallery">Gallery</button>
-      <button class="nav-item" type="button" data-coming="Portfolio">Portfolio</button>
-      <button class="nav-item" type="button" data-coming="Announcements">Announcements</button>
-      <button class="nav-item" type="button" data-coming="Settings">Settings</button>
-    </nav>
-
-    <div class="sidebar-bottom">
-      <div class="admin-email" id="adminEmail"></div>
-      <button class="logout" id="logoutButton" type="button">
-        Logout
-      </button>
-    </div>
-
-  </aside>
-
-
-  <main class="main">
-
-    <header class="topbar">
-      <div>
-        <h1>Admin Dashboard</h1>
-        <p>SANO ART STUDIO management panel</p>
-      </div>
-
-      <div class="status">● Admin verified</div>
-    </header>
-
-    <section class="welcome">
-      <h2>Welcome back, <span id="adminName">Admin</span>.</h2>
-      <p>Here is an overview of your studio.</p>
-    </section>
-
-    <section class="stats">
-
-      <div class="stat">
-        <p>Total Services</p>
-        <h3 id="servicesCount">—</h3>
-      </div>
-
-      <div class="stat">
-        <p>Total Products</p>
-        <h3 id="productsCount">—</h3>
-      </div>
-
-      <div class="stat">
-        <p>Total Bookings</p>
-        <h3 id="bookingsCount">—</h3>
-      </div>
-
-      <div class="stat">
-        <p>Announcements</p>
-        <h3 id="announcementsCount">—</h3>
-      </div>
-
-    </section>
-
-    <section class="section-card">
-      <h2>Studio Management</h2>
-      <p>
-        Your administrator account is connected to the studio database.
-        The management sections will be connected step by step.
-      </p>
-
-      <div class="quick-actions">
-
-        <div class="action-card">
-          <strong>Bookings</strong>
-          <span>View and manage customer requests.</span>
-        </div>
-
-        <div class="action-card">
-          <strong>Services</strong>
-          <span>Manage studio services.</span>
-        </div>
-
-        <div class="action-card">
-          <strong>Products</strong>
-          <span>Manage products and RWF prices.</span>
-        </div>
-
-        <div class="action-card">
-          <strong>Gallery</strong>
-          <span>Upload and manage studio images.</span>
-        </div>
-
-        <div class="action-card">
-          <strong>Portfolio</strong>
-          <span>Manage completed creative projects.</span>
-        </div>
-
-        <div class="action-card">
-          <strong>Announcements</strong>
-          <span>Publish studio news and offers.</span>
-        </div>
-
-      </div>
-
-      <div class="notice">
-        Login and database access are connected. The management tools
-        are not yet enabled in this version.
-      </div>
-
-      <p class="loading" id="statsMessage"></p>
-    </section>
-
-  </main>
-
+<section class="quicklinks">
+  <a href="services.html" class="quicklink">
+    <h3>Our Services</h3>
+    <p>Discover the creative services we offer.</p>
+    <span class="arrow">→</span>
+  </a>
+  <a href="gallery.html" class="quicklink">
+    <h3>Gallery</h3>
+    <p>Explore our collection of photographs and artwork.</p>
+    <span class="arrow">→</span>
+  </a>
+  <a href="portfolio.html" class="quicklink">
+    <h3>Our Portfolio</h3>
+    <p>Discover selected projects from our studio.</p>
+    <span class="arrow">→</span>
+  </a>
+  <a href="shop.html" class="quicklink">
+    <h3>Shop</h3>
+    <p>Browse our products and creative pieces.</p>
+    <span class="arrow">→</span>
+  </a>
+  <a href="announcements.html" class="quicklink">
+    <h3>Announcements</h3>
+    <p>Stay updated with our latest news and offers.</p>
+    <span class="arrow">→</span>
+  </a>
+  <a href="contact.html" class="quicklink">
+    <h3>Contact Us</h3>
+    <p>Get in touch and let's create something special.</p>
+    <span class="arrow">→</span>
+  </a>
 </section>
+</div>
+</main>
 
+<footer>
+<div class="wrap">
+  <span>© 2026 SANO ART STUDIO. All rights reserved.</span>
+  <span>Creativity with distinction.</span>
+</div>
+</footer>
 
 <script>
-/* SUPABASE CONNECTION */
-
-const SUPABASE_URL =
-  "https://vjzyvmphofmjpktaaeuv.supabase.co";
-
-const SUPABASE_ANON_KEY =
-  "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
-
-
-/* PAGE ELEMENTS */
-
-const loginScreen = document.getElementById("loginScreen");
-const dashboard = document.getElementById("dashboard");
-const loginForm = document.getElementById("loginForm");
-const loginButton = document.getElementById("loginButton");
-const loginMessage = document.getElementById("loginMessage");
-const logoutButton = document.getElementById("logoutButton");
-
-
-/* SHOW LOGIN MESSAGE */
-
-function showLoginMessage(message, type = "error"){
-  loginMessage.textContent = message;
-  loginMessage.className = "message " + type;
+function toggleMenu(){
+  const menu=document.getElementById("navlinks");
+  menu.style.display=menu.style.display==="flex"?"none":"flex";
 }
-
-
-/* DISPLAY LOGIN */
-
-function showLogin(){
-  dashboard.classList.add("hidden");
-  loginScreen.classList.remove("hidden");
-}
-
-
-/* DISPLAY DASHBOARD */
-
-function showDashboard(profile, user){
-
-  loginScreen.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-
-  document.getElementById("adminEmail").textContent =
-    user.email || "";
-
-  document.getElementById("adminName").textContent =
-    profile.full_name || "Admin";
-
-  loadDashboardStats();
-}
-
-
-/* VERIFY ADMIN ROLE */
-
-async function verifyAdmin(user){
-
-  const { data: profile, error } = await db
-    .from("profiles")
-    .select("id, full_name, role")
-    .eq("id", user.id)
-    .single();
-
-  if(error || !profile || profile.role !== "admin"){
-    await db.auth.signOut();
-
-    showLogin();
-
-    showLoginMessage(
-      "Access denied. This account is not registered as a studio administrator."
-    );
-
-    return false;
-  }
-
-  showDashboard(profile, user);
-
-  return true;
-}
-
-
-/* ADMIN LOGIN */
-
-loginForm.addEventListener("submit", async function(event){
-
-  event.preventDefault();
-
-  const email =
-    document.getElementById("email").value.trim();
-
-  const password =
-    document.getElementById("password").value;
-
-  loginButton.disabled = true;
-  loginButton.textContent = "Signing in...";
-
-  loginMessage.className = "message";
-
-  try{
-
-    const { data, error } = await db.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
-
-    if(error){
-      throw error;
-    }
-
-    const verified = await verifyAdmin(data.user);
-
-    if(verified){
-      loginForm.reset();
-    }
-
-  }catch(error){
-
-    showLoginMessage(
-      error.message || "Login failed. Please try again."
-    );
-
-  }finally{
-
-    loginButton.disabled = false;
-    loginButton.textContent = "Sign In";
-
-  }
-
-});
-
-
-/* LOAD DASHBOARD COUNTS */
-
-async function loadDashboardStats(){
-
-  const message = document.getElementById("statsMessage");
-
-  message.textContent = "Loading dashboard data...";
-
-  const tables = [
-    {table:"services", element:"servicesCount"},
-    {table:"products", element:"productsCount"},
-    {table:"bookings", element:"bookingsCount"},
-    {table:"announcements", element:"announcementsCount"}
-  ];
-
-  let hasError = false;
-
-  for(const item of tables){
-
-    const { count, error } = await db
-      .from(item.table)
-      .select("*", {count:"exact", head:true});
-
-    if(error){
-      document.getElementById(item.element).textContent = "—";
-      hasError = true;
-    }else{
-      document.getElementById(item.element).textContent =
-        count ?? 0;
-    }
-
-  }
-
-  message.textContent = hasError
-    ? "Some statistics could not be loaded. Check database permissions."
-    : "Dashboard data successfully loaded.";
-
-}
-
-
-/* LOGOUT */
-
-logoutButton.addEventListener("click", async function(){
-
-  logoutButton.disabled = true;
-  logoutButton.textContent = "Signing out...";
-
-  const { error } = await db.auth.signOut();
-
-  logoutButton.disabled = false;
-  logoutButton.textContent = "Logout";
-
-  if(error){
-    alert("Unable to sign out: " + error.message);
-    return;
-  }
-
-  showLogin();
-});
-
-
-/* FUTURE MANAGEMENT SECTIONS */
-
-document.querySelectorAll("[data-coming]").forEach(button => {
-
-  button.addEventListener("click", function(){
-
-    const section = this.dataset.coming;
-
-    alert(
-      section +
-      " management will be connected in the next development stage."
-    );
-
-  });
-
-});
-
-
-/* CHECK EXISTING SESSION */
-
-async function initializeAdmin(){
-
-  showLogin();
-
-  const { data, error } = await db.auth.getSession();
-
-  if(error || !data.session){
-    return;
-  }
-
-  await verifyAdmin(data.session.user);
-
-}
-
-
-/* START */
-
-initializeAdmin();
-
 </script>
-
 </body>
 </html>
