@@ -1,274 +1,105 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>Contact & Booking | SANO ART STUDIO</title>
-  <style>
-    :root {
-      --bg: #080808;
-      --panel: #121212;
-      --silver: #e8e8e8;
-      --muted: #a5a5a5;
-      --accent: #d52b91;
-      --border: rgba(255,255,255,.12);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg);
-      color: var(--silver);
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(8,8,8,.95);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-    }
-
-    .nav {
-      max-width: 1200px;
-      margin: auto;
-      padding: 18px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
-
-    .logo span { color: var(--accent); }
-
-    nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: #ccc;
-      font-size: 13px;
-      transition: .3s;
-    }
-
-    nav a:hover, nav a.active { color: var(--accent); }
-
-    .hero {
-      padding: 85px 5% 65px;
-      text-align: center;
-      background:
-        linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.92)),
-        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85") center/cover;
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    h1 {
-      font-size: clamp(38px, 7vw, 65px);
-      margin: 15px 0;
-      line-height: 1.1;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      color: #ccc;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 65px 5%;
-    }
-
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1.4fr .8fr;
-      gap: 30px;
-      align-items: start;
-    }
-
-    .form-card, .info-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 30px;
-    }
-
-    h2 { font-size: 25px; margin-bottom: 8px; }
-
-    .subtext {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 25px;
-    }
-
-    .form-group { margin-bottom: 19px; }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 14px;
-      background: #090909;
-      color: white;
-      border: 1px solid #333;
-      border-radius: 8px;
-      outline: none;
-      font: inherit;
-      font-size: 14px;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    textarea {
-      min-height: 140px;
-      resize: vertical;
-    }
-
-    input[type="file"] { padding: 12px; }
-
-    .file-help {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 7px;
-    }
-
-    .selected-file {
-      color: var(--accent);
-      font-size: 13px;
-      margin-top: 8px;
-      overflow-wrap: anywhere;
-    }
-
-    .btn {
-      display: inline-block;
-      border: 0;
-      border-radius: 8px;
-      background: var(--accent);
-      color: white;
-      padding: 15px 25px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: .3s;
-      font-size: 14px;
-    }
-
-    .btn:hover {
-      background: #ae1d75;
-      transform: translateY(-2px);
-    }
-
-    .btn-submit { width: 100%; }
-
-    .info-card { margin-bottom: 18px; }
-
-    .info-icon {
-      color: var(--accent);
-      font-size: 25px;
-      margin-bottom: 10px;
-    }
-
-    .info-card h3 { margin-bottom: 7px; }
-
-    .info-card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .notice {
-      display: none;
-      margin-top: 18px;
-      padding: 14px;
-      border: 1px solid rgba(213,43,145,.5);
-      border-radius: 8px;
-      background: rgba(213,43,145,.08);
-      color: #f3c6e1;
-      font-size: 13px;
-    }
-
-    .product-notice {
-      display: none;
-      margin-bottom: 20px;
-      padding: 14px;
-      background: rgba(213,43,145,.08);
-      border: 1px solid rgba(213,43,145,.35);
-      border-radius: 8px;
-      color: #f3c6e1;
-      font-size: 14px;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 25px 5%;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    @media(max-width: 800px) {
-      .contact-layout { grid-template-columns: 1fr; }
-      .nav { flex-direction: column; }
-      nav { justify-content: center; gap: 13px; }
-      .form-card, .info-card { padding: 22px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="SANO ART STUDIO - Photography, fashion, graphic design and artistic decoration.">
+<title>Contact &amp; Booking | SANO ART STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#111;color:#f5f3ef;font:15px/1.7 Montserrat,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+.wrap{width:min(1180px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#111}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:76px}
+.logo{letter-spacing:4px;font-weight:600;font-size:15px}
+.navlinks{display:flex;gap:26px;font-size:13px;color:#bbb}
+.navlinks a:hover{color:#fff}
+.menuBtn{display:none;background:none;border:1px solid #555;color:inherit;padding:8px 14px;font:inherit;cursor:pointer}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;background:#2a2825}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.8))}
+.hero .wrap{position:relative;z-index:1;padding:60px 0}
+h1{font-size:clamp(40px,7vw,86px);max-width:800px;white-space:pre-line}
+.lead{max-width:520px;color:#ddd;margin:16px 0 28px}
+.btn{display:inline-block;padding:13px 28px;border:1px solid #f5f3ef;font-size:13px;font-weight:500;transition:.25s}
+.btn:hover{background:#f5f3ef;color:#111}
+.btn.solid{background:#f5f3ef;color:#111}
+.btn.solid:hover{background:#d8d3ca}
+section.block{padding:90px 0}
+.label{font-size:11px;letter-spacing:4px;color:#999;margin-bottom:10px}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:36px}
+.work{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.work a{position:relative;height:430px;overflow:hidden;background:#222}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work a:hover img{transform:scale(1.05)}
+.work span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.services{background:#f5f3ef;color:#111}
+.services a{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid #d5d1c9;font-size:18px}
+.services a:hover{padding-left:12px}
+a{transition:.25s}
+.banner{position:relative;text-align:center;padding:100px 0;overflow:hidden;isolation:isolate}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:none}
+.banner.has-image img{display:block}
+.banner.has-image:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.65);z-index:-1}
+.banner h2{margin-bottom:10px}
+.banner p{color:#ccc;margin-bottom:28px}
+footer{border-top:1px solid #2c2c2c;padding:28px 0;font-size:12px;color:#888}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:800px){
+  .menuBtn{display:block}
+  .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#111;flex-direction:column;padding:20px 5%;gap:16px}
+  .navlinks.open{display:flex}
+  .work{grid-template-columns:1fr}
+  .work a{height:300px}
+  section.block{padding:60px 0}
+}
+.intro{padding:80px 0 50px;text-align:center}
+.contact-layout{display:grid;grid-template-columns:1.4fr .8fr;gap:60px;padding-bottom:90px;align-items:start}
+.form-card h2{font-size:32px;margin-bottom:6px}
+.subtext,.file-help,.info-card p{color:#999;font-size:13px}
+.subtext{margin-bottom:24px}
+.form-group{margin-bottom:20px}
+label{display:block;font-size:12px;margin-bottom:6px;color:#ccc}
+input,select,textarea{width:100%;padding:13px;background:#181818;color:#f5f3ef;border:1px solid #333;font:14px Montserrat,sans-serif}
+input:focus,select:focus,textarea:focus{border-color:#f5f3ef;outline:none}
+textarea{min-height:140px;resize:vertical}
+.selected-file{font-size:13px;margin-top:6px;overflow-wrap:anywhere}
+.btn-submit{width:100%;background:#f5f3ef;color:#111;cursor:pointer;font-family:inherit}
+.info-card{border-top:1px solid #333;padding:22px 0}
+.info-card h3{font:600 24px 'Cormorant Garamond',Georgia,serif;margin-bottom:6px}
+.notice,.product-notice{display:none;padding:14px;border:1px solid #555;font-size:13px;margin:18px 0}
+@media(max-width:800px){.contact-layout{grid-template-columns:1fr;gap:36px}}
+</style>
 </head>
 <body>
 
 <header>
-  <div class="nav">
-    <a href="index.html" class="logo">SANO <span>ART</span> STUDIO</a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
+  <nav class="wrap">
+    <a href="index.html" class="logo">SANO ART STUDIO</a>
+    <div class="navlinks" id="navlinks">
       <a href="gallery.html">Gallery</a>
       <a href="portfolio.html">Portfolio</a>
+      <a href="services.html">Services</a>
       <a href="shop.html">Shop</a>
-      <a href="announcements.html">News</a>
-      <a href="contact.html" class="active">Contact</a>
-    </nav>
-  </div>
+      <a href="announcements.html">Announcements</a>
+      <a href="contact.html" aria-current="page" style="color:#fff">Contact</a>
+    </div>
+    <button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  </nav>
 </header>
 
-<section class="hero">
-  <div class="eyebrow">Let's Create Something Special</div>
-  <h1>Contact & Booking</h1>
-  <p>
-    Tell us about your idea, project or order. Our studio is ready to help
-    bring your creative vision to life.
-  </p>
-</section>
+<div class="intro wrap">
+  <div class="label">LET'S WORK TOGETHER</div>
+  <h1>Contact &amp; Booking</h1>
+  <p class="lead" style="margin:14px auto 0">Tell us about your idea, project or order.</p>
+</div>
 
-<main class="container">
+<main class="wrap">
   <div class="contact-layout">
 
     <section class="form-card">
@@ -340,7 +171,6 @@
 
     <aside>
       <div class="info-card">
-        <div class="info-icon">✦</div>
         <h3>Creative Services</h3>
         <p>
           From photography and fashion to graphic design and decoration,
@@ -349,29 +179,10 @@
       </div>
 
       <div class="info-card">
-        <div class="info-icon">◈</div>
         <h3>Custom Orders</h3>
         <p>
           Every project is different. Share your requirements so we can
           understand your vision.
-        </p>
-      </div>
-
-      <div class="info-card">
-        <div class="info-icon">✧</div>
-        <h3>Payments</h3>
-        <p>
-          Payment options, including MTN Mobile Money and Airtel Money,
-          will be displayed once payment integration is configured.
-        </p>
-      </div>
-
-      <div class="info-card">
-        <div class="info-icon">◆</div>
-        <h3>Studio Location</h3>
-        <p>
-          Studio contact details and location will be added here when
-          the official information is provided.
         </p>
       </div>
     </aside>
@@ -380,9 +191,16 @@
 </main>
 
 <footer>
-  © 2026 SANO ART STUDIO. All Rights Reserved.
+  <div class="wrap">
+    <span>© 2026 SANO ART STUDIO. All rights reserved.</span>
+    <a href="admin.html">Admin Login</a>
+  </div>
 </footer>
 
+<script>
+const menu=document.getElementById("navlinks"), menuBtn=document.getElementById("menuBtn");
+menuBtn.addEventListener("click",()=>menuBtn.setAttribute("aria-expanded",menu.classList.toggle("open")));
+</script>
 <script>
   const params = new URLSearchParams(window.location.search);
   const product = params.get("product");
@@ -421,6 +239,7 @@
     document.getElementById("formNotice").style.display = "block";
   });
 </script>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="studio.js"></script>
 </body>
 </html>
