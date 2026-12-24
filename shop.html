@@ -1,262 +1,100 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore products from SANO ART STUDIO.">
-  <title>Shop | SANO ART STUDIO</title>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <style>
-    * { box-sizing:border-box; margin:0; padding:0; }
-
-    body {
-      background:#080808;
-      color:#f5f5f5;
-      font-family:Arial,sans-serif;
-      line-height:1.6;
-    }
-
-    header {
-      background:#101010;
-      border-bottom:1px solid #292929;
-      padding:20px 7%;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:18px;
-      flex-wrap:wrap;
-    }
-
-    .logo {
-      color:white;
-      font-size:23px;
-      font-weight:bold;
-      letter-spacing:2px;
-      text-decoration:none;
-    }
-
-    .logo span { color:#d12a9b; }
-
-    nav { display:flex; gap:20px; flex-wrap:wrap; }
-    nav a {
-      color:#ccc;
-      text-decoration:none;
-      font-size:14px;
-    }
-    nav a:hover, nav a.active { color:#e13ba9; }
-
-    .hero {
-      text-align:center;
-      padding:80px 20px 55px;
-      background:radial-gradient(circle at center,#261022 0%,#080808 65%);
-    }
-
-    .hero small {
-      color:#df42ad;
-      letter-spacing:4px;
-      text-transform:uppercase;
-    }
-
-    .hero h1 {
-      font-size:clamp(35px,6vw,58px);
-      margin:15px 0;
-    }
-
-    .hero p {
-      color:#aaa;
-      max-width:650px;
-      margin:auto;
-    }
-
-    .shop-section {
-      max-width:1250px;
-      margin:auto;
-      padding:45px 7% 90px;
-    }
-
-    .shop-heading {
-      text-align:center;
-      margin-bottom:30px;
-    }
-
-    .shop-heading h2 { font-size:30px; }
-    .shop-heading p { color:#999; margin-top:8px; }
-
-    .shop-tools {
-      max-width:550px;
-      margin:0 auto 30px;
-    }
-
-    .shop-tools input {
-      width:100%;
-      padding:14px;
-      background:#121212;
-      color:white;
-      border:1px solid #333;
-      border-radius:7px;
-      outline:none;
-    }
-
-    .shop-tools input:focus { border-color:#d12a9b; }
-
-    .products-grid {
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-      gap:24px;
-    }
-
-    .product-card {
-      background:#121212;
-      border:1px solid #292929;
-      border-radius:13px;
-      overflow:hidden;
-      transition:.3s;
-    }
-
-    .product-card:hover {
-      transform:translateY(-5px);
-      border-color:#c52b91;
-      box-shadow:0 10px 35px #c52b9120;
-    }
-
-    .product-image {
-      width:100%;
-      aspect-ratio:4/3;
-      background:#20202a;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      overflow:hidden;
-    }
-
-    .product-image img {
-      width:100%;
-      height:100%;
-      object-fit:cover;
-    }
-
-    .image-placeholder {
-      color:#777;
-      font-size:13px;
-      letter-spacing:2px;
-    }
-
-    .product-info { padding:22px; }
-
-    .product-info h3 {
-      font-size:20px;
-      margin-bottom:9px;
-      overflow-wrap:anywhere;
-    }
-
-    .product-description {
-      color:#aaa;
-      font-size:14px;
-      min-height:45px;
-      white-space:pre-wrap;
-      overflow-wrap:anywhere;
-    }
-
-    .product-price {
-      color:#ed62bd;
-      font-size:18px;
-      font-weight:bold;
-      margin-top:15px;
-    }
-
-    .product-link {
-      display:inline-block;
-      margin-top:18px;
-      padding:11px 20px;
-      border-radius:5px;
-      background:#c52b91;
-      color:white;
-      text-decoration:none;
-      font-size:13px;
-      font-weight:bold;
-    }
-
-    .product-link:hover { background:#e13ba9; }
-
-    .message {
-      text-align:center;
-      padding:35px 20px;
-      color:#aaa;
-      background:#121212;
-      border:1px solid #292929;
-      border-radius:10px;
-      grid-column:1/-1;
-    }
-
-    .message.error { color:#ff9999; }
-
-    .cta {
-      text-align:center;
-      padding:65px 20px;
-      background:#111;
-      border-top:1px solid #292929;
-    }
-
-    .cta h2 { font-size:29px; margin-bottom:12px; }
-    .cta p { color:#aaa; margin-bottom:24px; }
-
-    .cta a {
-      display:inline-block;
-      padding:13px 28px;
-      background:#c52b91;
-      color:white;
-      text-decoration:none;
-      border-radius:5px;
-      font-weight:bold;
-    }
-
-    footer {
-      background:#050505;
-      border-top:1px solid #252525;
-      color:#777;
-      text-align:center;
-      padding:25px 15px;
-      font-size:13px;
-    }
-
-    @media(max-width:600px) {
-      header { justify-content:center; text-align:center; }
-      nav { justify-content:center; gap:13px; }
-      .hero { padding-top:60px; }
-      .shop-section { padding-left:5%; padding-right:5%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="SANO ART STUDIO - Photography, fashion, graphic design and artistic decoration.">
+<title>Shop | SANO ART STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#111;color:#f5f3ef;font:15px/1.7 Montserrat,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+.wrap{width:min(1180px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#111}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:76px}
+.logo{letter-spacing:4px;font-weight:600;font-size:15px}
+.navlinks{display:flex;gap:26px;font-size:13px;color:#bbb}
+.navlinks a:hover{color:#fff}
+.menuBtn{display:none;background:none;border:1px solid #555;color:inherit;padding:8px 14px;font:inherit;cursor:pointer}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;background:#2a2825}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.8))}
+.hero .wrap{position:relative;z-index:1;padding:60px 0}
+h1{font-size:clamp(40px,7vw,86px);max-width:800px;white-space:pre-line}
+.lead{max-width:520px;color:#ddd;margin:16px 0 28px}
+.btn{display:inline-block;padding:13px 28px;border:1px solid #f5f3ef;font-size:13px;font-weight:500;transition:.25s}
+.btn:hover{background:#f5f3ef;color:#111}
+.btn.solid{background:#f5f3ef;color:#111}
+.btn.solid:hover{background:#d8d3ca}
+section.block{padding:90px 0}
+.label{font-size:11px;letter-spacing:4px;color:#999;margin-bottom:10px}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:36px}
+.work{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.work a{position:relative;height:430px;overflow:hidden;background:#222}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work a:hover img{transform:scale(1.05)}
+.work span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.services{background:#f5f3ef;color:#111}
+.services a{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid #d5d1c9;font-size:18px}
+.services a:hover{padding-left:12px}
+a{transition:.25s}
+.banner{position:relative;text-align:center;padding:100px 0;overflow:hidden;isolation:isolate}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:none}
+.banner.has-image img{display:block}
+.banner.has-image:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.65);z-index:-1}
+.banner h2{margin-bottom:10px}
+.banner p{color:#ccc;margin-bottom:28px}
+footer{border-top:1px solid #2c2c2c;padding:28px 0;font-size:12px;color:#888}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:800px){
+  .menuBtn{display:block}
+  .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#111;flex-direction:column;padding:20px 5%;gap:16px}
+  .navlinks.open{display:flex}
+  .work{grid-template-columns:1fr}
+  .work a{height:300px}
+  section.block{padding:60px 0}
+}
+.shop{padding-bottom:90px}
+.shop-heading{text-align:center;padding:80px 0 30px}
+.shop-heading p{color:#999}
+.shop-heading h2{margin-bottom:8px;font-size:clamp(40px,7vw,72px)}
+.shop-tools{max-width:460px;margin:0 auto 40px}
+.shop-tools input{width:100%;padding:13px;background:#181818;color:#f5f3ef;border:1px solid #333;font:14px Montserrat,sans-serif}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 20px}
+.product-image{aspect-ratio:4/5;background:#1c1c1c;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.image-placeholder{font-size:11px;letter-spacing:3px;color:#777}
+.product-info{padding-top:14px}
+.product-info h3{font:600 23px 'Cormorant Garamond',Georgia,serif;overflow-wrap:anywhere}
+.product-description{font-size:13px;color:#aaa;white-space:pre-wrap;overflow-wrap:anywhere}
+.product-price{margin:8px 0 14px;font-weight:600}
+.product-link{display:inline-block;border:1px solid #f5f3ef;padding:10px 20px;font-size:12px}
+.product-link:hover{background:#f5f3ef;color:#111}
+.message{grid-column:1/-1;text-align:center;padding:40px;border:1px solid #333;color:#aaa}
+</style>
 </head>
-
 <body>
 
 <header>
-  <a href="index.html" class="logo">SANO <span>ART</span> STUDIO</a>
-
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="portfolio.html">Portfolio</a>
-    <a href="shop.html" class="active">Shop</a>
-    <a href="announcements.html">News</a>
-    <a href="contact.html">Contact</a>
+  <nav class="wrap">
+    <a href="index.html" class="logo">SANO ART STUDIO</a>
+    <div class="navlinks" id="navlinks">
+      <a href="gallery.html">Gallery</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html" aria-current="page" style="color:#fff">Shop</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
   </nav>
 </header>
 
-<section class="hero">
-  <small>Our Collection</small>
-  <h1>Explore Our Shop</h1>
-  <p>
-    Discover creative products from SANO ART STUDIO.
-    Find something that matches your style and vision.
-  </p>
-</section>
-
-<main class="shop-section">
+<main class="wrap shop">
   <div class="shop-heading">
     <h2>Our Products</h2>
     <p>Browse the products currently available from our studio.</p>
@@ -276,16 +114,18 @@
   </div>
 </main>
 
-<section class="cta">
-  <h2>Looking for Something Special?</h2>
-  <p>Contact our studio to discuss your order or custom project.</p>
-  <a href="contact.html">Contact Our Studio</a>
-</section>
-
 <footer>
-  <p>© <span id="year"></span> SANO ART STUDIO. All Rights Reserved.</p>
+  <div class="wrap">
+    <span>© 2026 SANO ART STUDIO. All rights reserved.</span>
+    <a href="admin.html">Admin Login</a>
+  </div>
 </footer>
 
+<script>
+const menu=document.getElementById("navlinks"), menuBtn=document.getElementById("menuBtn");
+menuBtn.addEventListener("click",()=>menuBtn.setAttribute("aria-expanded",menu.classList.toggle("open")));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
   const SUPABASE_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
@@ -299,9 +139,6 @@
   const productSearch = document.getElementById("productSearch");
 
   let allProducts = [];
-
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
 
   function formatPrice(price) {
     const amount = Number(price);
@@ -436,6 +273,5 @@
 
   loadProducts();
 </script>
-
 </body>
 </html>
