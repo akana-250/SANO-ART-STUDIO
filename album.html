@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your Photos | SANO ART STUDIO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;color:#f5f3ef;font:15px/1.6 Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+main{width:100%;max-width:420px;text-align:center}
+.logo{letter-spacing:4px;font-weight:bold;margin-bottom:30px}
+h1{font:600 30px Georgia,serif;margin-bottom:16px}
+input{width:100%;padding:14px;background:#181818;color:#fff;border:1px solid #444;text-align:center;font-size:22px;letter-spacing:8px}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;background:#f5f3ef;color:#111;font:bold 14px Arial,sans-serif;cursor:pointer;text-decoration:none}
+.warn{border:1px solid #e0b252;color:#f3d28c;padding:16px;margin:20px 0;text-align:left;font-size:14px}
+#msg{margin-top:14px;color:#ff9fba;font-size:13px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">SANO ART STUDIO</div>
+
+  <form id="pinForm">
+    <h1>Your photos</h1>
+    <p>Andika PIN wahawe / Enter your PIN</p>
+    <p><input id="pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" aria-label="PIN" required></p>
+    <button class="btn" type="submit">View my photos</button>
+    <div id="msg" role="status"></div>
+  </form>
+
+  <section id="album" hidden>
+    <h1 id="name"></h1>
+    <div class="warn">
+      <p><strong>IBURIRA:</strong> Bika (download) amafoto yawe mbere ya <strong class="date"></strong>. Ufite ukwezi kumwe gusa. Nyuma y'icyo gihe azasibwa.</p>
+      <p style="margin-top:10px"><strong>IMPORTANT:</strong> Please download your photos before <strong class="date"></strong>. They are kept for one month only, then deleted.</p>
+    </div>
+    <a id="open" class="btn" target="_blank" rel="noopener noreferrer">Open my photos</a>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const form = document.getElementById("pinForm");
+const msg = document.getElementById("msg");
+const code = new URLSearchParams(location.search).get("c");
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!code) { msg.textContent = "This link is not complete."; return; }
+  if (!window.supabase) { msg.textContent = "Check your internet and reload."; return; }
+  const db = window.supabase.createClient(
+    "https://vjzyvmphofmjpktaaeuv.supabase.co",
+    "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL");
+  msg.textContent = "Please wait...";
+  const { data, error } = await db.rpc("get_album", { p_code: code, p_pin: document.getElementById("pin").value.trim() });
+  if (error) { console.error(error); msg.textContent = "Something went wrong. Try again."; return; }
+  if (!data || !data.length) { msg.textContent = "Wrong PIN, or this album has expired. Contact the studio: 0780985577."; return; }
+  const a = data[0];
+  document.getElementById("name").textContent = a.client_name;
+  const date = new Date(a.expires_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  document.querySelectorAll(".date").forEach(n => n.textContent = date);
+  document.getElementById("open").href = a.drive_link;
+  form.hidden = true;
+  document.getElementById("album").hidden = false;
+});
+</script>
+</body>
+</html>
