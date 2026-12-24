@@ -305,6 +305,7 @@ td a{color:#f5f3ef}
    <button class="nav-btn" data-page="gallery">Gallery</button>
    <button class="nav-btn" data-page="portfolio">Portfolio</button>
    <button class="nav-btn" data-page="announcements">Announcements</button>
+   <button class="nav-btn" data-page="albums">Client Albums</button>
    <button class="nav-btn" data-page="bookings">Bookings</button>
    <button class="nav-btn" data-page="customers">Customers</button>
   </div>
@@ -603,6 +604,7 @@ function setPage(page){
   gallery:"Gallery",
   portfolio:"Portfolio",
   announcements:"Announcements",
+  albums:"Client Albums",
   bookings:"Bookings",
   customers:"Customers"
  };
@@ -612,6 +614,7 @@ function setPage(page){
  if(page==="overview")loadOverview();
  else if(page==="home")loadHome();
  else if(configs[page])loadCollection(page);
+ else if(page==="albums")loadAlbums();
  else if(page==="bookings")loadBookings();
  else if(page==="customers")loadCustomers();
 }
@@ -1069,6 +1072,65 @@ async function saveHomePart(e,part){
    ?"Save Hero Section"
    :"Save Home Banner";
  }
+}
+
+/* CLIENT ALBUMS */
+async function loadAlbums(){
+ const content=document.getElementById("pageContent");
+ content.innerHTML='<div class="empty">Loading albums...</div>';
+ const {data,error}=await db.from("client_albums").select("*").order("created_at",{ascending:false});
+ if(currentPage!=="albums")return;
+ if(error){content.innerHTML=`<div class="panel message">${esc(error.message)}</div>`;return;}
+
+ content.innerHTML=`
+ <div class="panel">
+  <h2>New Client Album</h2>
+  <form id="albumForm">
+   <div class="field"><label>Client name</label><input name="client_name" required></div>
+   <div class="field"><label>Google Drive folder link</label><input name="drive_link" type="url" required placeholder="https://drive.google.com/..."></div>
+   <div id="albumMessage" class="message"></div>
+   <button class="btn" type="submit">Create album</button>
+  </form>
+ </div>
+ <div class="cards">${data.map(a=>{
+  const expired=new Date(a.expires_at)<new Date();
+  return `<article class="item-card"><div class="item-body">
+   <h3>${esc(a.client_name)}</h3>
+   <p>PIN: ${esc(a.pin)}\n${expired?"EXPIRED - delete the Drive folder":"Expires: "+esc(dateText(a.expires_at))}${a.failed_attempts>=5?"\nLOCKED (5 wrong PINs)":""}</p>
+   <div class="item-actions">
+    <button class="btn small" data-copy="${esc(a.id)}">Copy message</button>
+    <button class="btn small secondary" data-unlock="${esc(a.id)}">Unlock</button>
+    <button class="btn small danger" data-remove="${esc(a.id)}">Delete</button>
+   </div></div></article>`;
+ }).join("")||'<div class="empty">No albums yet.</div>'}</div>`;
+
+ document.getElementById("albumForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const fd=new FormData(e.currentTarget);
+  const link=String(fd.get("drive_link")).trim();
+  if(!link.startsWith("https://drive.google.com/")){showMessage("albumMessage","Paste a Google Drive link.");return;}
+  const pin=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,"0");
+  const {error}=await db.from("client_albums").insert({client_name:String(fd.get("client_name")).trim(),drive_link:link,pin});
+  if(error){showMessage("albumMessage",error.message);return;}
+  loadAlbums();
+ });
+
+ content.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const a=data.find(r=>r.id===b.dataset.copy);
+  const url=new URL("album.html?c="+a.code,location.href).href;
+  const text=`Muraho ${a.client_name}! Amafoto yawe ari hano: ${url}\nPIN: ${a.pin}\nYabike mbere ya ${new Date(a.expires_at).toLocaleDateString("en-GB")}. Nyuma y'icyo gihe azasibwa.`;
+  try{await navigator.clipboard.writeText(text);b.textContent="Copied";}
+  catch{prompt("Copy this message:",text);}
+ }));
+ content.querySelectorAll("[data-unlock]").forEach(b=>b.addEventListener("click",async()=>{
+  const {error}=await db.from("client_albums").update({failed_attempts:0}).eq("id",b.dataset.unlock);
+  if(error)alert(error.message);else loadAlbums();
+ }));
+ content.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",async()=>{
+  if(!confirm("Delete this album?"))return;
+  const {error}=await db.from("client_albums").delete().eq("id",b.dataset.remove);
+  if(error)alert(error.message);else loadAlbums();
+ }));
 }
 
 /* BOOKINGS */
