@@ -1,558 +1,168 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#111111">
 <meta name="description" content="SANO ART STUDIO - Photography, fashion, graphic design and artistic decoration.">
 <title>SANO ART STUDIO | Creativity with Distinction</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0f172a;
-  --surface:#1e293b;
-  --line:#334155;
-  --white:#f2f2f4;
-  --muted:#aaaab4;
-  --pink:#38bdf8;
-  --silver:#c9c9d0;
-}
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font:15px/1.6 Arial,sans-serif;
-}
-a{text-decoration:none;color:inherit}
-.wrap{width:min(1120px,91%);margin:auto}
-
-/* HEADER */
-header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:#0f172af5;
-  border-bottom:1px solid var(--line);
-}
-nav{
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-}
-.logo{
-  font-size:19px;
-  font-weight:900;
-  letter-spacing:2px;
-  white-space:nowrap;
-}
-.logo span{color:var(--pink)}
-.navlinks{
-  display:flex;
-  align-items:center;
-  gap:17px;
-  font-size:13px;
-  color:#ddd;
-}
-.navlinks a:hover{color:var(--pink)}
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:11px 18px;
-  border:1px solid var(--silver);
-  border-radius:5px;
-  color:white;
-  background:transparent;
-  font-weight:bold;
-  cursor:pointer;
-  transition:.2s;
-}
-.btn:hover{
-  border-color:var(--pink);
-  color:var(--pink);
-}
-.btn.primary{
-  background:var(--silver);
-  color:#111;
-}
-.btn.primary:hover{
-  background:var(--pink);
-  color:#0f172a;
-  border-color:var(--pink);
-}
-.menuBtn{display:none}
-
-/* HERO */
-.hero{
-  min-height:620px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:45px;
-  padding:65px 0;
-}
-.eyebrow{
-  color:var(--pink);
-  font-size:11px;
-  letter-spacing:3px;
-  font-weight:800;
-}
-h1{
-  font-size:clamp(48px,6vw,78px);
-  line-height:1;
-  letter-spacing:-2px;
-  margin:18px 0;
-  white-space:pre-line;
-}
-h1 span{color:var(--silver)}
-.lead{
-  color:var(--muted);
-  font-size:17px;
-  max-width:470px;
-}
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:28px;
-}
-.heroart{
-  height:420px;
-  border-radius:12px;
-  overflow:hidden;
-  position:relative;
-  border:1px solid #475569;
-  background:#1e293b;
-}
-.heroart img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.heroart:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,#0f172a88,transparent);
-  pointer-events:none;
-}
-.heroart strong{
-  position:absolute;
-  z-index:2;
-  left:22px;
-  bottom:22px;
-  font-size:48px;
-  letter-spacing:5px;
-  line-height:1;
-}
-.heroart strong span{color:var(--pink)}
-
-/* QUICK LINKS */
-.section-heading{
-  text-align:center;
-  margin:15px 0 30px;
-}
-.section-heading h2{
-  font-size:30px;
-  margin:0 0 8px;
-}
-.section-heading p{
-  color:var(--muted);
-  margin:0;
-}
-.quicklinks{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-  padding:10px 0 75px;
-}
-.quicklink{
-  border:1px solid var(--line);
-  background:var(--surface);
-  border-radius:8px;
-  padding:22px;
-  transition:.2s;
-}
-.quicklink:hover{
-  border-color:var(--pink);
-  transform:translateY(-3px);
-}
-.quicklink h3{margin:0 0 5px}
-.quicklink p{
-  margin:0;
-  color:var(--muted);
-  font-size:13px;
-}
-.arrow{
-  color:var(--pink);
-  font-size:20px;
-  margin-top:10px;
-  display:block;
-}
-
-/* CONTACT BANNER */
-.contact-strip{
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:35px;
-  margin:0 0 70px;
-  background:linear-gradient(120deg,#1e293b,#0c3452);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-  min-height:190px;
-}
-.contact-strip .banner-image{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  z-index:-2;
-  display:none;
-}
-.contact-strip.has-image .banner-image{display:block}
-.contact-strip:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,#0f172aed,#0f172ab8);
-  z-index:-1;
-}
-.contact-strip h2{margin:0 0 7px}
-.contact-strip p{
-  color:#dedee3;
-  margin:0;
-}
-.banner-content{max-width:700px}
-
-/* FOOTER */
-footer{
-  border-top:1px solid var(--line);
-  padding:25px 0;
-  color:var(--muted);
-  font-size:13px;
-}
-.footer-content{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-}
-.footer-links{
-  display:flex;
-  gap:18px;
-  align-items:center;
-  flex-wrap:wrap;
-}
-.footer-links a:hover{color:var(--pink)}
-.admin-link{
-  color:var(--pink);
-  border:1px solid #1d5f85;
-  padding:7px 13px;
-  border-radius:4px;
-}
-.admin-link:hover{
-  background:var(--pink);
-  color:#0f172a;
-}
-
-/* RESPONSIVE */
-@media(max-width:900px){
-  .navlinks{
-    display:none;
-    position:absolute;
-    top:76px;
-    left:0;
-    right:0;
-    padding:20px 5%;
-    background:#1e293b;
-    flex-direction:column;
-    align-items:flex-start;
-    border-bottom:1px solid var(--line);
-  }
+body{background:#111;color:#f5f3ef;font:15px/1.7 Montserrat,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+.wrap{width:min(1180px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#111}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:76px}
+.logo{letter-spacing:4px;font-weight:600;font-size:15px}
+.navlinks{display:flex;gap:26px;font-size:13px;color:#bbb}
+.navlinks a:hover{color:#fff}
+.menuBtn{display:none;background:none;border:1px solid #555;color:inherit;padding:8px 14px;font:inherit;cursor:pointer}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;background:#2a2825}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.8))}
+.hero .wrap{position:relative;z-index:1;padding:60px 0}
+h1{font-size:clamp(40px,7vw,86px);max-width:800px;white-space:pre-line}
+.lead{max-width:520px;color:#ddd;margin:16px 0 28px}
+.btn{display:inline-block;padding:13px 28px;border:1px solid #f5f3ef;font-size:13px;font-weight:500;transition:.25s}
+.btn:hover{background:#f5f3ef;color:#111}
+.btn.solid{background:#f5f3ef;color:#111}
+.btn.solid:hover{background:#d8d3ca}
+section.block{padding:90px 0}
+.label{font-size:11px;letter-spacing:4px;color:#999;margin-bottom:10px}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:36px}
+.work{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.work a{position:relative;height:430px;overflow:hidden;background:#222}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work a:hover img{transform:scale(1.05)}
+.work span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.services{background:#f5f3ef;color:#111}
+.services a{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid #d5d1c9;font-size:18px}
+.services a:hover{padding-left:12px}
+a{transition:.25s}
+.banner{position:relative;text-align:center;padding:100px 0;overflow:hidden;isolation:isolate}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:none}
+.banner.has-image img{display:block}
+.banner.has-image:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.65);z-index:-1}
+.banner h2{margin-bottom:10px}
+.banner p{color:#ccc;margin-bottom:28px}
+footer{border-top:1px solid #2c2c2c;padding:28px 0;font-size:12px;color:#888}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:800px){
+  .menuBtn{display:block}
+  .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#111;flex-direction:column;padding:20px 5%;gap:16px}
   .navlinks.open{display:flex}
-  .menuBtn{display:inline-flex}
-  .hero{
-    grid-template-columns:1fr;
-    padding:50px 0;
-  }
-  .heroart{height:350px}
-  .quicklinks{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:520px){
-  .quicklinks{grid-template-columns:1fr}
-  .heroart{height:260px}
-  .logo{font-size:15px}
-  .contact-strip{
-    align-items:flex-start;
-    flex-direction:column;
-    padding:25px;
-  }
-  .footer-content{
-    flex-direction:column;
-    align-items:flex-start;
-  }
+  .work{grid-template-columns:1fr}
+  .work a{height:300px}
+  section.block{padding:60px 0}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="wrap">
-    <nav>
-      <a href="index.html" class="logo">
-        SANO <span>ART STUDIO</span>
-      </a>
-
-      <div class="navlinks" id="navlinks">
-        <a href="index.html">Home</a>
-        <a href="services.html">Services</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="shop.html">Shop</a>
-        <a href="announcements.html">Announcements</a>
-        <a href="contact.html">Contact</a>
-      </div>
-
-      <button class="btn menuBtn" id="menuBtn"
-        type="button" aria-expanded="false"
-        aria-controls="navlinks" onclick="toggleMenu()">
-        Menu
-      </button>
-    </nav>
-  </div>
+  <nav class="wrap">
+    <a href="index.html" class="logo">SANO ART STUDIO</a>
+    <div class="navlinks" id="navlinks">
+      <a href="gallery.html">Gallery</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  </nav>
 </header>
 
 <main>
-<div class="wrap">
-
-  <!-- HERO SECTION -->
   <section class="hero">
-    <div>
-      <div class="eyebrow">ART · QUALITY · CREATIVITY</div>
+    <img id="heroImage" src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1600" alt="Creative art and photography">
+    <div class="wrap">
+      <h1 id="heroTitle">Creativity with distinction.</h1>
+      <p class="lead" id="heroSubtitle">Photography, fashion, graphic design and artistic decoration.</p>
+      <a href="contact.html" class="btn solid">Book a session</a>
+    </div>
+  </section>
 
-      <h1 id="heroTitle">SANO ART
-<span>STUDIO.</span></h1>
-
-      <p class="lead" id="heroSubtitle">
-        We turn your ideas into beautiful creations through
-        photography, fashion, graphic design and artistic decoration.
-        Creativity and quality define everything we do.
-      </p>
-
-      <div class="actions">
-        <a href="services.html" class="btn primary">
-          Explore Services
-        </a>
-        <a href="contact.html" class="btn">
-          Contact Us
-        </a>
+  <section class="block">
+    <div class="wrap">
+      <div class="label">SELECTED WORK</div>
+      <h2>What we create</h2>
+      <div class="work">
+        <a href="gallery.html"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1000" alt="Photography"><span>Photography</span></a>
+        <a href="gallery.html"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800" alt="Fashion"><span>Fashion</span></a>
+        <a href="gallery.html"><img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800" alt="Art"><span>Art</span></a>
       </div>
     </div>
+  </section>
 
-    <div class="heroart">
-      <img id="heroImage"
-        src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1200"
-        alt="Creative art and photography">
-      <strong>SANO<br><span>ART</span></strong>
+  <section class="block services">
+    <div class="wrap">
+      <div class="label">SERVICES</div>
+      <h2>How we can help</h2>
+      <a href="services.html">Photography <span>→</span></a>
+      <a href="services.html">Fashion design <span>→</span></a>
+      <a href="services.html">Graphic design <span>→</span></a>
+      <a href="services.html">Art and decoration <span>→</span></a>
     </div>
   </section>
 
-  <!-- WEBSITE PAGES -->
-  <section>
-    <div class="section-heading">
-      <h2>Explore Our Studio</h2>
-      <p>Discover creativity, quality and services in one place.</p>
-    </div>
-
-    <div class="quicklinks">
-      <a href="services.html" class="quicklink">
-        <h3>Our Services</h3>
-        <p>Discover the creative services we offer.</p>
-        <span class="arrow">→</span>
-      </a>
-
-      <a href="gallery.html" class="quicklink">
-        <h3>Gallery</h3>
-        <p>Explore our collection of photographs and artwork.</p>
-        <span class="arrow">→</span>
-      </a>
-
-      <a href="portfolio.html" class="quicklink">
-        <h3>Our Portfolio</h3>
-        <p>Discover selected projects from our studio.</p>
-        <span class="arrow">→</span>
-      </a>
-
-      <a href="shop.html" class="quicklink">
-        <h3>Shop</h3>
-        <p>Browse our products and creative pieces.</p>
-        <span class="arrow">→</span>
-      </a>
-
-      <a href="announcements.html" class="quicklink">
-        <h3>Announcements</h3>
-        <p>Stay updated with our latest news and offers.</p>
-        <span class="arrow">→</span>
-      </a>
-
-      <a href="contact.html" class="quicklink">
-        <h3>Contact Us</h3>
-        <p>Get in touch and let's create something special.</p>
-        <span class="arrow">→</span>
-      </a>
+  <section class="banner" id="homeBanner">
+    <img id="bannerImage" alt="">
+    <div class="wrap">
+      <h2 id="bannerTitle">Have a project in mind?</h2>
+      <p id="bannerDescription">Let's work together and bring your vision to life.</p>
+      <a href="contact.html" class="btn">Contact us</a>
     </div>
   </section>
-
-  <!-- HOME BANNER -->
-  <section class="contact-strip" id="homeBanner">
-    <img class="banner-image" id="bannerImage" alt="Home banner">
-
-    <div class="banner-content">
-      <h2 id="bannerTitle">Have a creative idea?</h2>
-      <p id="bannerDescription">
-        Let's work together and bring your vision to life.
-      </p>
-    </div>
-
-    <a href="contact.html" class="btn primary">
-      Start a Project
-    </a>
-  </section>
-
-</div>
 </main>
 
 <footer>
-  <div class="wrap footer-content">
+  <div class="wrap">
     <span>© 2026 SANO ART STUDIO. All rights reserved.</span>
-    <span>Creativity with distinction.</span>
-    <div class="footer-links">
-      <a href="contact.html">Contact</a>
-      <a href="admin.html" class="admin-link">Admin Login</a>
-    </div>
+    <a href="admin.html">Admin Login</a>
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* SUPABASE CONNECTION */
-const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-/* LOAD HOME PAGE SETTINGS */
-async function loadHomeSettings(){
-  try{
-    const {data,error} = await db
-      .from("site_settings")
-      .select("hero_title,hero_subtitle,hero_image_url,banner_title,banner_description,banner_image_url")
-      .eq("id","home")
-      .maybeSingle();
-
-    if(error){
-      console.error("Home settings error:",error.message);
-      return;
-    }
-
-    if(!data)return;
-
-    /* HERO TITLE */
-    if(data.hero_title && data.hero_title.trim()){
-      const title=document.getElementById("heroTitle");
-      const words=data.hero_title.trim().split(/\s+/);
-      const last=document.createElement("span");
-      last.textContent=words.pop();
-      title.replaceChildren(words.length ? words.join(" ")+"\n" : "", last);
-    }
-
-    /* HERO SUBTITLE */
-    if(data.hero_subtitle && data.hero_subtitle.trim()){
-      document.getElementById("heroSubtitle").textContent =
-        data.hero_subtitle;
-    }
-
-    /* HERO IMAGE */
-    if(data.hero_image_url){
-      const heroImage=document.getElementById("heroImage");
-      heroImage.src=data.hero_image_url;
-      heroImage.onerror=()=>{
-        console.error("Could not load Home Hero image.");
-      };
-    }
-
-    /* BANNER TITLE */
-    if(data.banner_title && data.banner_title.trim()){
-      document.getElementById("bannerTitle").textContent =
-        data.banner_title;
-    }
-
-    /* BANNER DESCRIPTION */
-    if(data.banner_description && data.banner_description.trim()){
-      document.getElementById("bannerDescription").textContent =
-        data.banner_description;
-    }
-
-    /* BANNER IMAGE */
-    if(data.banner_image_url){
-      const banner=document.getElementById("homeBanner");
-      const bannerImage=document.getElementById("bannerImage");
-
-      bannerImage.src=data.banner_image_url;
-      banner.classList.add("has-image");
-
-      bannerImage.onerror=()=>{
-        banner.classList.remove("has-image");
-        console.error("Could not load Home Banner image.");
-      };
-    }
-
-  }catch(error){
-    console.error("Could not load Home Page:",error);
-  }
-}
-
-/* MOBILE MENU */
-function toggleMenu(){
-  const menu=document.getElementById("navlinks");
-  const button=document.getElementById("menuBtn");
-
-  menu.classList.toggle("open");
-
-  button.setAttribute(
-    "aria-expanded",
-    menu.classList.contains("open") ? "true" : "false"
-  );
-}
-
-document.querySelectorAll("#navlinks a").forEach(link=>{
-  link.addEventListener("click",()=>{
-    document.getElementById("navlinks").classList.remove("open");
-    document.getElementById("menuBtn").setAttribute("aria-expanded","false");
-  });
+const menu = document.getElementById("navlinks");
+const menuBtn = document.getElementById("menuBtn");
+menuBtn.addEventListener("click", () => {
+  menuBtn.setAttribute("aria-expanded", menu.classList.toggle("open"));
 });
 
-/* START */
-loadHomeSettings();
-</script>
+async function loadHomeSettings(){
+  if (!window.supabase) return;
+  const db = window.supabase.createClient(
+    "https://vjzyvmphofmjpktaaeuv.supabase.co",
+    "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL"
+  );
+  const { data, error } = await db.from("site_settings")
+    .select("hero_title,hero_subtitle,hero_image_url,banner_title,banner_description,banner_image_url")
+    .eq("id", "home").maybeSingle();
+  if (error) { console.error("Home settings error:", error.message); return; }
+  if (!data) return;
 
+  const text = (id, value) => {
+    if (value && value.trim()) document.getElementById(id).textContent = value.trim();
+  };
+  text("heroTitle", data.hero_title);
+  text("heroSubtitle", data.hero_subtitle);
+  text("bannerTitle", data.banner_title);
+  text("bannerDescription", data.banner_description);
+
+  if (data.hero_image_url) document.getElementById("heroImage").src = data.hero_image_url;
+  if (data.banner_image_url) {
+    const img = document.getElementById("bannerImage");
+    img.onload = () => document.getElementById("homeBanner").classList.add("has-image");
+    img.src = data.banner_image_url;
+  }
+}
+loadHomeSettings().catch(console.error);
+</script>
 </body>
 </html>
