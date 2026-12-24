@@ -1,105 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gallery | SANO ART STUDIO</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    * { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { font-family:'Montserrat',sans-serif; background:#0f172a; color:#fff; }
-
-    header { width:100%; padding:22px 7%; display:flex; align-items:center; justify-content:space-between; background:#0b1222; border-bottom:1px solid #334155; position:sticky; top:0; z-index:100; }
-    .logo { font-size:21px; font-weight:800; letter-spacing:2px; }
-    .logo span { color:#38bdf8; }
-    nav { display:flex; gap:25px; }
-    nav a { color:#ddd; text-decoration:none; font-size:12px; font-weight:600; transition:.3s; }
-    nav a:hover, nav a.active { color:#38bdf8; }
-    .menu-btn { display:none; background:none; border:none; color:white; font-size:28px; cursor:pointer; }
-
-    .hero { min-height:340px; padding:90px 20px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.85)), url('https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=1600') center/cover; }
-    .hero small { color:#38bdf8; letter-spacing:5px; font-weight:700; margin-bottom:15px; }
-    .hero h1 { font-size:clamp(38px,6vw,65px); letter-spacing:3px; margin-bottom:15px; }
-    .hero p { color:#ccc; max-width:600px; line-height:1.8; font-size:14px; }
-
-    .section { padding:65px 7%; }
-    .section-heading { text-align:center; margin-bottom:35px; }
-    .section-heading small { color:#38bdf8; letter-spacing:4px; font-weight:700; }
-    .section-heading h2 { font-size:32px; margin:12px 0; }
-    .section-heading p { color:#999; font-size:13px; line-height:1.7; }
-
-    .filters { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-bottom:35px; }
-    .filter-btn { padding:10px 20px; background:#1e293b; color:#ddd; border:1px solid #334155; border-radius:30px; cursor:pointer; font-size:12px; transition:.3s; }
-    .filter-btn:hover, .filter-btn.active { background:#38bdf8; border-color:#38bdf8; color:#0f172a; }
-
-    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-    .gallery-item { position:relative; height:310px; overflow:hidden; background:#1e293b; border-radius:8px; border:1px solid #334155; }
-    .gallery-item.hide { display:none; }
-    .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
-    .gallery-item:hover img { transform:scale(1.08); }
-    .gallery-caption { position:absolute; bottom:0; left:0; width:100%; padding:35px 18px 18px; background:linear-gradient(transparent,rgba(0,0,0,.9)); }
-    .gallery-caption h3 { font-size:16px; margin-bottom:6px; }
-    .gallery-caption p { color:#ddd; font-size:11px; }
-
-    .cta { margin:20px 7% 70px; padding:55px 20px; text-align:center; background:#1e293b; border:1px solid #334155; border-radius:10px; }
-    .cta h2 { font-size:28px; margin-bottom:15px; }
-    .cta p { color:#aaa; font-size:13px; line-height:1.8; margin-bottom:25px; }
-    .cta a { display:inline-block; padding:13px 27px; background:#38bdf8; color:#0f172a; text-decoration:none; border-radius:4px; font-size:12px; font-weight:700; }
-
-    footer { text-align:center; padding:25px; background:#0b1222; border-top:1px solid #334155; color:#888; font-size:11px; }
-
-    @media(max-width:900px) {
-      .gallery-grid { grid-template-columns:repeat(2,1fr); }
-    }
-    @media(max-width:650px) {
-      header { padding:18px 5%; }
-      .menu-btn { display:block; }
-      nav { display:none; position:absolute; top:70px; left:0; width:100%; background:#0b1222; flex-direction:column; padding:25px; gap:20px; border-bottom:1px solid #334155; }
-      nav.show { display:flex; }
-      .gallery-grid { grid-template-columns:1fr; }
-      .gallery-item { height:300px; }
-      .section { padding:50px 5%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="SANO ART STUDIO - Photography, fashion, graphic design and artistic decoration.">
+<title>Gallery | SANO ART STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#111;color:#f5f3ef;font:15px/1.7 Montserrat,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+.wrap{width:min(1180px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#111}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:76px}
+.logo{letter-spacing:4px;font-weight:600;font-size:15px}
+.navlinks{display:flex;gap:26px;font-size:13px;color:#bbb}
+.navlinks a:hover{color:#fff}
+.menuBtn{display:none;background:none;border:1px solid #555;color:inherit;padding:8px 14px;font:inherit;cursor:pointer}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;background:#2a2825}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.8))}
+.hero .wrap{position:relative;z-index:1;padding:60px 0}
+h1{font-size:clamp(40px,7vw,86px);max-width:800px;white-space:pre-line}
+.lead{max-width:520px;color:#ddd;margin:16px 0 28px}
+.btn{display:inline-block;padding:13px 28px;border:1px solid #f5f3ef;font-size:13px;font-weight:500;transition:.25s}
+.btn:hover{background:#f5f3ef;color:#111}
+.btn.solid{background:#f5f3ef;color:#111}
+.btn.solid:hover{background:#d8d3ca}
+section.block{padding:90px 0}
+.label{font-size:11px;letter-spacing:4px;color:#999;margin-bottom:10px}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:36px}
+.work{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.work a{position:relative;height:430px;overflow:hidden;background:#222}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work a:hover img{transform:scale(1.05)}
+.work span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.services{background:#f5f3ef;color:#111}
+.services a{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid #d5d1c9;font-size:18px}
+.services a:hover{padding-left:12px}
+a{transition:.25s}
+.banner{position:relative;text-align:center;padding:100px 0;overflow:hidden;isolation:isolate}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:none}
+.banner.has-image img{display:block}
+.banner.has-image:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.65);z-index:-1}
+.banner h2{margin-bottom:10px}
+.banner p{color:#ccc;margin-bottom:28px}
+footer{border-top:1px solid #2c2c2c;padding:28px 0;font-size:12px;color:#888}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:800px){
+  .menuBtn{display:block}
+  .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#111;flex-direction:column;padding:20px 5%;gap:16px}
+  .navlinks.open{display:flex}
+  .work{grid-template-columns:1fr}
+  .work a{height:300px}
+  section.block{padding:60px 0}
+}
+.intro{padding:80px 0 40px;text-align:center}
+.intro h1{margin:0 auto}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.filter-btn{background:none;border:1px solid #444;color:#bbb;padding:9px 20px;font:13px Montserrat,sans-serif;cursor:pointer}
+.filter-btn:hover,.filter-btn.active{background:#f5f3ef;border-color:#f5f3ef;color:#111}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:90px}
+.gallery-item{position:relative;height:380px;overflow:hidden;background:#222}
+.gallery-item.hide{display:none}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-caption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.gallery-caption h3{font-size:15px;font-weight:500}
+.gallery-caption p{font-size:12px;color:#ccc}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gallery-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
 <header>
-  <div class="logo">SANO <span>ART STUDIO</span></div>
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
-  <nav id="navMenu">
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="gallery.html" class="active">Gallery</a>
-    <a href="portfolio.html">Portfolio</a>
-    <a href="shop.html">Shop</a>
-    <a href="announcements.html">Announcements</a>
-    <a href="contact.html">Contact</a>
+  <nav class="wrap">
+    <a href="index.html" class="logo">SANO ART STUDIO</a>
+    <div class="navlinks" id="navlinks">
+      <a href="gallery.html" aria-current="page" style="color:#fff">Gallery</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
   </nav>
 </header>
 
-<section class="hero">
-  <small>OUR CREATIVE WORLD</small>
-  <h1>OUR GALLERY</h1>
-  <p>Explore a collection of creativity, artistic expression, photography, design and beautiful visual experiences.</p>
-</section>
-
-<section class="section">
-  <div class="section-heading">
-    <small>VISUAL INSPIRATION</small>
-    <h2>Discover Our Work</h2>
-    <p>Explore different creative categories from SANO ART STUDIO.</p>
+<main class="wrap">
+  <div class="intro">
+    <div class="label">OUR WORK</div>
+    <h1>Gallery</h1>
+    <p class="lead" style="margin:14px auto 0">Photography, fashion, graphic design and art.</p>
   </div>
-
   <div class="filters">
-    <button class="filter-btn active" onclick="filterGallery('all', this)">All Works</button>
-    <button class="filter-btn" onclick="filterGallery('photography', this)">Photography</button>
-    <button class="filter-btn" onclick="filterGallery('fashion', this)">Fashion</button>
-    <button class="filter-btn" onclick="filterGallery('graphic', this)">Graphic Design</button>
-    <button class="filter-btn" onclick="filterGallery('art', this)">Art & Decoration</button>
+<button class="filter-btn active" type="button" data-filter="all">All</button>
+<button class="filter-btn" type="button" data-filter="photography">Photography</button>
+<button class="filter-btn" type="button" data-filter="fashion">Fashion</button>
+<button class="filter-btn" type="button" data-filter="graphic">Graphic Design</button>
+<button class="filter-btn" type="button" data-filter="art">Art</button>
   </div>
-
   <div class="gallery-grid">
     <div class="gallery-item" data-category="photography">
       <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1000" alt="Professional photography">
@@ -126,32 +131,24 @@
       <div class="gallery-caption"><h3>Modern Artwork</h3><p>Art & Interior Inspiration</p></div>
     </div>
   </div>
-</section>
-
-<section class="cta">
-  <h2>Have a Creative Project?</h2>
-  <p>Let us turn your ideas into something beautiful. Contact our studio and tell us what you have in mind.</p>
-  <a href="contact.html">Start Your Project</a>
-</section>
+</main>
 
 <footer>
-  <p>© 2026 SANO ART STUDIO. All Rights Reserved.</p>
+  <div class="wrap">
+    <span>© 2026 SANO ART STUDIO. All rights reserved.</span>
+    <a href="admin.html">Admin Login</a>
+  </div>
 </footer>
 
 <script>
-  function toggleMenu() {
-    document.getElementById("navMenu").classList.toggle("show");
-  }
-
-  function filterGallery(category, button) {
-    document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
-    button.classList.add("active");
-    document.querySelectorAll(".gallery-item").forEach(item => {
-      item.classList.toggle("hide", category !== "all" && item.dataset.category !== category);
-    });
-  }
+const menu=document.getElementById("navlinks"), menuBtn=document.getElementById("menuBtn");
+menuBtn.addEventListener("click",()=>menuBtn.setAttribute("aria-expanded",menu.classList.toggle("open")));
+document.querySelectorAll(".filter-btn").forEach(button=>button.addEventListener("click",()=>{
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b===button));
+  const c=button.dataset.filter;
+  document.querySelectorAll(".gallery-item").forEach(i=>i.classList.toggle("hide",c!=="all"&&i.dataset.category!==c));
+}));
 </script>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="studio.js"></script>
 </body>
