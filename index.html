@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101014">
+<meta name="theme-color" content="#0f172a">
 <meta name="description" content="SANO ART STUDIO - Photography, fashion, graphic design and artistic decoration.">
 <title>SANO ART STUDIO | Creativity with Distinction</title>
 
@@ -12,12 +12,12 @@
 
 <style>
 :root{
-  --bg:#101014;
-  --surface:#19191f;
-  --line:#383840;
+  --bg:#0f172a;
+  --surface:#1e293b;
+  --line:#334155;
   --white:#f2f2f4;
   --muted:#aaaab4;
-  --pink:#d72d83;
+  --pink:#38bdf8;
   --silver:#c9c9d0;
 }
 *{box-sizing:border-box}
@@ -36,7 +36,7 @@ header{
   position:sticky;
   top:0;
   z-index:100;
-  background:#101014f5;
+  background:#0f172af5;
   border-bottom:1px solid var(--line);
 }
 nav{
@@ -84,7 +84,7 @@ nav{
 }
 .btn.primary:hover{
   background:var(--pink);
-  color:white;
+  color:#0f172a;
   border-color:var(--pink);
 }
 .menuBtn{display:none}
@@ -128,8 +128,8 @@ h1 span{color:var(--silver)}
   border-radius:12px;
   overflow:hidden;
   position:relative;
-  border:1px solid #55515c;
-  background:#19191f;
+  border:1px solid #475569;
+  background:#1e293b;
 }
 .heroart img{
   width:100%;
@@ -141,7 +141,7 @@ h1 span{color:var(--silver)}
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg,#10101488,transparent);
+  background:linear-gradient(90deg,#0f172a88,transparent);
   pointer-events:none;
 }
 .heroart strong{
@@ -204,7 +204,7 @@ h1 span{color:var(--silver)}
   border-radius:10px;
   padding:35px;
   margin:0 0 70px;
-  background:linear-gradient(120deg,#19191f,#21151f);
+  background:linear-gradient(120deg,#1e293b,#0c3452);
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -228,7 +228,7 @@ h1 span{color:var(--silver)}
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg,#101014ed,#101014b8);
+  background:linear-gradient(90deg,#0f172aed,#0f172ab8);
   z-index:-1;
 }
 .contact-strip h2{margin:0 0 7px}
@@ -261,13 +261,13 @@ footer{
 .footer-links a:hover{color:var(--pink)}
 .admin-link{
   color:var(--pink);
-  border:1px solid #66304d;
+  border:1px solid #1d5f85;
   padding:7px 13px;
   border-radius:4px;
 }
 .admin-link:hover{
   background:var(--pink);
-  color:white;
+  color:#0f172a;
 }
 
 /* RESPONSIVE */
@@ -279,7 +279,7 @@ footer{
     left:0;
     right:0;
     padding:20px 5%;
-    background:#19191f;
+    background:#1e293b;
     flex-direction:column;
     align-items:flex-start;
     border-bottom:1px solid var(--line);
@@ -477,8 +477,11 @@ async function loadHomeSettings(){
 
     /* HERO TITLE */
     if(data.hero_title && data.hero_title.trim()){
-      document.getElementById("heroTitle").textContent =
-        data.hero_title;
+      const title=document.getElementById("heroTitle");
+      const words=data.hero_title.trim().split(/\s+/);
+      const last=document.createElement("span");
+      last.textContent=words.pop();
+      title.replaceChildren(words.length ? words.join(" ")+"\n" : "", last);
     }
 
     /* HERO SUBTITLE */
