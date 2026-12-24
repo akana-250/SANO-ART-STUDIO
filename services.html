@@ -1,256 +1,115 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090d">
-  <title>Our Services | SANO ART STUDIO</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <style>
-    * { box-sizing: border-box; }
-
-    :root {
-      --bg: #09090d;
-      --panel: #15151d;
-      --text: #f5f2f6;
-      --muted: #aaa5b1;
-      --accent: #d12a92;
-      --border: #30303a;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, sans-serif;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 7%;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .logo {
-      color: var(--accent);
-      font-weight: 900;
-      letter-spacing: 3px;
-      font-size: 21px;
-    }
-
-    nav { display: flex; gap: 18px; flex-wrap: wrap; }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    nav a:hover, nav a.active { color: var(--accent); }
-
-    .hero {
-      text-align: center;
-      padding: 85px 20px 55px;
-      background: radial-gradient(ellipse at top, #431638 0%, #09090d 65%);
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      letter-spacing: 4px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .hero h1 {
-      font-size: clamp(36px, 6vw, 65px);
-      margin: 15px 0;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 600px;
-      line-height: 1.7;
-      margin: auto;
-    }
-
-    .container {
-      width: min(1100px, 86%);
-      margin: 55px auto 90px;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 35px;
-    }
-
-    .section-heading h2 { font-size: 30px; }
-
-    .section-heading p { color: var(--muted); }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .service-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      transition: .25s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent);
-    }
-
-    .service-number {
-      color: var(--accent);
-      font-size: 13px;
-      letter-spacing: 2px;
-      font-weight: bold;
-    }
-
-    .service-card h3 {
-      font-size: 23px;
-      margin: 15px 0 10px;
-    }
-
-    .service-card p {
-      color: var(--muted);
-      line-height: 1.7;
-      min-height: 45px;
-    }
-
-    .service-link {
-      display: inline-block;
-      margin-top: 15px;
-      color: white;
-      background: var(--accent);
-      text-decoration: none;
-      padding: 11px 17px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .service-link:hover { background: #a91d73; }
-
-    .state {
-      text-align: center;
-      color: var(--muted);
-      padding: 35px 15px;
-      line-height: 1.7;
-    }
-
-    .error { color: #ff9eac; }
-
-    .retry {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 10px 18px;
-      background: var(--accent);
-      color: white;
-      border: 0;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-
-    .cta {
-      text-align: center;
-      background: #17121b;
-      border: 1px solid var(--border);
-      padding: 45px 20px;
-      border-radius: 15px;
-      margin-top: 55px;
-    }
-
-    .cta p { color: var(--muted); line-height: 1.7; }
-
-    .cta a {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 13px 23px;
-      background: var(--accent);
-      color: white;
-      text-decoration: none;
-      border-radius: 7px;
-      font-weight: bold;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 25px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    @media(max-width: 650px) {
-      header { padding: 18px 5%; }
-      nav { gap: 12px; }
-      .container { width: 90%; }
-      .services-grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 60px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="SANO ART STUDIO - Photography, fashion, graphic design and artistic decoration.">
+<title>Services | SANO ART STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#111;color:#f5f3ef;font:15px/1.7 Montserrat,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+.wrap{width:min(1180px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#111}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:76px}
+.logo{letter-spacing:4px;font-weight:600;font-size:15px}
+.navlinks{display:flex;gap:26px;font-size:13px;color:#bbb}
+.navlinks a:hover{color:#fff}
+.menuBtn{display:none;background:none;border:1px solid #555;color:inherit;padding:8px 14px;font:inherit;cursor:pointer}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;background:#2a2825}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.8))}
+.hero .wrap{position:relative;z-index:1;padding:60px 0}
+h1{font-size:clamp(40px,7vw,86px);max-width:800px;white-space:pre-line}
+.lead{max-width:520px;color:#ddd;margin:16px 0 28px}
+.btn{display:inline-block;padding:13px 28px;border:1px solid #f5f3ef;font-size:13px;font-weight:500;transition:.25s}
+.btn:hover{background:#f5f3ef;color:#111}
+.btn.solid{background:#f5f3ef;color:#111}
+.btn.solid:hover{background:#d8d3ca}
+section.block{padding:90px 0}
+.label{font-size:11px;letter-spacing:4px;color:#999;margin-bottom:10px}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:36px}
+.work{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.work a{position:relative;height:430px;overflow:hidden;background:#222}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work a:hover img{transform:scale(1.05)}
+.work span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.services{background:#f5f3ef;color:#111}
+.services a{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid #d5d1c9;font-size:18px}
+.services a:hover{padding-left:12px}
+a{transition:.25s}
+.banner{position:relative;text-align:center;padding:100px 0;overflow:hidden;isolation:isolate}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:none}
+.banner.has-image img{display:block}
+.banner.has-image:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.65);z-index:-1}
+.banner h2{margin-bottom:10px}
+.banner p{color:#ccc;margin-bottom:28px}
+footer{border-top:1px solid #2c2c2c;padding:28px 0;font-size:12px;color:#888}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:800px){
+  .menuBtn{display:block}
+  .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#111;flex-direction:column;padding:20px 5%;gap:16px}
+  .navlinks.open{display:flex}
+  .work{grid-template-columns:1fr}
+  .work a{height:300px}
+  section.block{padding:60px 0}
+}
+.intro{padding:80px 0 50px;text-align:center}
+.services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px;padding-bottom:90px}
+.service-card img{width:100%;height:320px;object-fit:cover;display:block;margin-bottom:16px}
+.service-card{border-top:1px solid #333;padding-top:20px}
+.service-number{font-size:11px;letter-spacing:3px;color:#999}
+.service-card h3{font:600 30px 'Cormorant Garamond',Georgia,serif;margin:6px 0}
+.service-card p{color:#aaa;font-size:14px;margin-bottom:16px}
+.service-link{display:inline-block;border:1px solid #f5f3ef;padding:10px 20px;font-size:12px}
+.service-link:hover{background:#f5f3ef;color:#111}
+.state{grid-column:1/-1;text-align:center;color:#aaa;padding:30px}
+.retry{grid-column:1/-1;justify-self:center;padding:10px 20px;cursor:pointer}
+@media(max-width:700px){.services-grid{grid-template-columns:1fr}.service-card img{height:240px}}
+</style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">SANO ART STUDIO</div>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="services.html" class="active">Services</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="portfolio.html">Portfolio</a>
-    <a href="shop.html">Shop</a>
-    <a href="announcements.html">News</a>
-    <a href="contact.html">Contact</a>
+  <nav class="wrap">
+    <a href="index.html" class="logo">SANO ART STUDIO</a>
+    <div class="navlinks" id="navlinks">
+      <a href="gallery.html">Gallery</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="services.html" aria-current="page" style="color:#fff">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
   </nav>
 </header>
 
-<section class="hero">
-  <div class="eyebrow">WHAT WE CREATE</div>
-  <h1>Our Services</h1>
-  <p>
-    Explore the creative services offered by SANO ART STUDIO.
-    We bring ideas to life through creativity, design and craftsmanship.
-  </p>
-</section>
-
-<main class="container">
-
-  <div class="section-heading">
-    <h2>Creative Services</h2>
-    <p>Discover what we can create for you.</p>
+<main class="wrap">
+  <div class="intro">
+    <div class="label">WHAT WE CREATE</div>
+    <h1>Services</h1>
+    <p class="lead" style="margin:14px auto 0">Creativity, design and craftsmanship.</p>
   </div>
-
-  <div id="servicesGrid" class="services-grid">
-    <div class="state">Loading our services...</div>
-  </div>
-
-  <section class="cta">
-    <h2>Have a Project in Mind?</h2>
-    <p>Tell us what you need. We would love to help bring your idea to life.</p>
-    <a href="contact.html">Request a Service</a>
-  </section>
-
+  <div id="servicesGrid" class="services-grid"><div class="state">Loading our services...</div></div>
 </main>
 
 <footer>
-  © <span id="year"></span> SANO ART STUDIO. All rights reserved.
+  <div class="wrap">
+    <span>© 2026 SANO ART STUDIO. All rights reserved.</span>
+    <a href="admin.html">Admin Login</a>
+  </div>
 </footer>
 
+<script>
+const menu=document.getElementById("navlinks"), menuBtn=document.getElementById("menuBtn");
+menuBtn.addEventListener("click",()=>menuBtn.setAttribute("aria-expanded",menu.classList.toggle("open")));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = "https://vjzyvmphofmjpktaaeuv.supabase.co";
   const SUPABASE_KEY = "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL";
@@ -261,9 +120,6 @@
   );
 
   const grid = document.getElementById("servicesGrid");
-
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
 
   function createServiceCard(service, index) {
     const card = document.createElement("article");
@@ -286,6 +142,15 @@
     link.textContent = "Request This Service";
 
     card.append(number, title, description, link);
+    if (service.image_url) {
+      const image = document.createElement("img");
+      image.src = service.image_url;
+      image.alt = service.name;
+      image.loading = "lazy";
+      image.addEventListener("error", () => image.remove());
+      card.prepend(image);
+    }
+
     return card;
   }
 
@@ -300,7 +165,7 @@
     try {
       const { data, error } = await db
         .from("services")
-        .select("id, name, description")
+        .select("id, name, description, image_url")
         .order("id", { ascending: true });
 
       if (error) throw error;
@@ -355,6 +220,5 @@
 
   loadServices();
 </script>
-
 </body>
 </html>
