@@ -1,294 +1,98 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Announcements | SANO ART STUDIO</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: #080808;
-      color: #fff;
-    }
-
-    header {
-      padding: 22px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #101010;
-      border-bottom: 1px solid #292929;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-
-    .logo span { color: #d62c91; }
-
-    nav {
-      display: flex;
-      gap: 20px;
-    }
-
-    nav a {
-      color: #ddd;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    nav a:hover,
-    nav a.active { color: #e13a9d; }
-
-    .menu-btn {
-      display: none;
-      background: none;
-      border: none;
-      color: white;
-      font-size: 28px;
-      cursor: pointer;
-    }
-
-    .hero {
-      min-height: 340px;
-      padding: 80px 20px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background:
-        linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.88)),
-        url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600') center/cover;
-    }
-
-    .hero small {
-      color: #e13a9d;
-      letter-spacing: 5px;
-      font-weight: 700;
-      margin-bottom: 15px;
-    }
-
-    .hero h1 {
-      font-size: clamp(35px, 6vw, 62px);
-      letter-spacing: 3px;
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      max-width: 620px;
-      color: #ccc;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .section { padding: 65px 7%; }
-
-    .heading {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .heading small {
-      color: #e13a9d;
-      letter-spacing: 4px;
-      font-weight: 700;
-    }
-
-    .heading h2 {
-      font-size: 32px;
-      margin: 12px 0;
-    }
-
-    .heading p {
-      color: #999;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .announcement-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .announcement {
-      background: #141414;
-      border: 1px solid #292929;
-      border-radius: 8px;
-      overflow: hidden;
-      transition: .3s;
-    }
-
-    .announcement:hover {
-      transform: translateY(-5px);
-      border-color: #d62c91;
-    }
-
-    .announcement img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .announcement-info { padding: 22px; }
-
-    .tag {
-      display: inline-block;
-      color: #e13a9d;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-    }
-
-    .announcement h3 {
-      font-size: 17px;
-      margin-bottom: 12px;
-      line-height: 1.5;
-    }
-
-    .announcement p {
-      color: #aaa;
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    .date {
-      display: block;
-      margin-top: 18px;
-      color: #777;
-      font-size: 10px;
-    }
-
-    .subscribe {
-      margin: 10px 7% 70px;
-      padding: 55px 25px;
-      text-align: center;
-      background: #151515;
-      border: 1px solid #333;
-      border-radius: 8px;
-    }
-
-    .subscribe h2 {
-      font-size: 27px;
-      margin-bottom: 15px;
-    }
-
-    .subscribe p {
-      color: #aaa;
-      font-size: 13px;
-      line-height: 1.8;
-      margin-bottom: 25px;
-    }
-
-    .subscribe a {
-      display: inline-block;
-      padding: 13px 27px;
-      background: #d62c91;
-      color: white;
-      text-decoration: none;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #101010;
-      border-top: 1px solid #292929;
-      color: #888;
-      font-size: 11px;
-    }
-
-    @media(max-width: 900px) {
-      .announcement-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media(max-width: 650px) {
-      header { padding: 18px 5%; }
-
-      .menu-btn { display: block; }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background: #101010;
-        flex-direction: column;
-        padding: 25px;
-        gap: 20px;
-        border-bottom: 1px solid #333;
-      }
-
-      nav.show { display: flex; }
-
-      .announcement-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section { padding: 50px 5%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="SANO ART STUDIO - Photography, fashion, graphic design and artistic decoration.">
+<title>Announcements | SANO ART STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#111;color:#f5f3ef;font:15px/1.7 Montserrat,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+.wrap{width:min(1180px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#111}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:76px}
+.logo{letter-spacing:4px;font-weight:600;font-size:15px}
+.navlinks{display:flex;gap:26px;font-size:13px;color:#bbb}
+.navlinks a:hover{color:#fff}
+.menuBtn{display:none;background:none;border:1px solid #555;color:inherit;padding:8px 14px;font:inherit;cursor:pointer}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;background:#2a2825}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.8))}
+.hero .wrap{position:relative;z-index:1;padding:60px 0}
+h1{font-size:clamp(40px,7vw,86px);max-width:800px;white-space:pre-line}
+.lead{max-width:520px;color:#ddd;margin:16px 0 28px}
+.btn{display:inline-block;padding:13px 28px;border:1px solid #f5f3ef;font-size:13px;font-weight:500;transition:.25s}
+.btn:hover{background:#f5f3ef;color:#111}
+.btn.solid{background:#f5f3ef;color:#111}
+.btn.solid:hover{background:#d8d3ca}
+section.block{padding:90px 0}
+.label{font-size:11px;letter-spacing:4px;color:#999;margin-bottom:10px}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:36px}
+.work{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.work a{position:relative;height:430px;overflow:hidden;background:#222}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work a:hover img{transform:scale(1.05)}
+.work span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.services{background:#f5f3ef;color:#111}
+.services a{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid #d5d1c9;font-size:18px}
+.services a:hover{padding-left:12px}
+a{transition:.25s}
+.banner{position:relative;text-align:center;padding:100px 0;overflow:hidden;isolation:isolate}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:none}
+.banner.has-image img{display:block}
+.banner.has-image:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.65);z-index:-1}
+.banner h2{margin-bottom:10px}
+.banner p{color:#ccc;margin-bottom:28px}
+footer{border-top:1px solid #2c2c2c;padding:28px 0;font-size:12px;color:#888}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:800px){
+  .menuBtn{display:block}
+  .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#111;flex-direction:column;padding:20px 5%;gap:16px}
+  .navlinks.open{display:flex}
+  .work{grid-template-columns:1fr}
+  .work a{height:300px}
+  section.block{padding:60px 0}
+}
+.intro{padding:80px 0 50px;text-align:center}
+.announcement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 20px;padding-bottom:90px}
+.announcement img{width:100%;height:240px;object-fit:cover;display:block}
+.announcement-info{padding-top:16px}
+.announcement h3{font:600 24px/1.3 'Cormorant Garamond',Georgia,serif;margin-bottom:8px}
+.announcement p{font-size:13px;color:#bbb}
+.tag{display:block;font-size:10px;letter-spacing:3px;color:#999;margin-bottom:8px}
+.date{display:block;margin-top:12px;font-size:11px;color:#888}
+@media(max-width:900px){.announcement-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.announcement-grid{grid-template-columns:1fr}}
+</style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">SANO <span>ART STUDIO</span></div>
-
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
-
-  <nav id="navMenu">
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="portfolio.html">Portfolio</a>
-    <a href="shop.html">Shop</a>
-    <a href="announcements.html" class="active">Announcements</a>
-    <a href="contact.html">Contact</a>
+  <nav class="wrap">
+    <a href="index.html" class="logo">SANO ART STUDIO</a>
+    <div class="navlinks" id="navlinks">
+      <a href="gallery.html">Gallery</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="announcements.html" aria-current="page" style="color:#fff">Announcements</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
   </nav>
 </header>
 
-<section class="hero">
-  <small>STAY CONNECTED</small>
-  <h1>ANNOUNCEMENTS</h1>
-  <p>
-    Stay informed about our latest news, special offers,
-    creative events and important updates from SANO ART STUDIO.
-  </p>
-</section>
-
-<section class="section">
-
-  <div class="heading">
-    <small>WHAT'S NEW</small>
-    <h2>Latest Updates</h2>
-    <p>Discover what's happening at SANO ART STUDIO.</p>
+<main class="wrap">
+  <div class="intro">
+    <div class="label">WHAT'S NEW</div>
+    <h1>Announcements</h1>
+    <p class="lead" style="margin:14px auto 0">News, offers and updates from the studio.</p>
   </div>
-
   <div class="announcement-grid">
 
     <article class="announcement">
@@ -370,27 +174,20 @@
     </article>
 
   </div>
-
-</section>
-
-<section class="subscribe">
-  <h2>Have Questions About Our Updates?</h2>
-  <p>
-    Contact SANO ART STUDIO for more information about
-    our services, products and upcoming activities.
-  </p>
-  <a href="contact.html">Contact Our Studio</a>
-</section>
+</main>
 
 <footer>
-  <p>© 2026 SANO ART STUDIO. All Rights Reserved.</p>
+  <div class="wrap">
+    <span>© 2026 SANO ART STUDIO. All rights reserved.</span>
+    <a href="admin.html">Admin Login</a>
+  </div>
 </footer>
 
 <script>
-  function toggleMenu() {
-    document.getElementById("navMenu").classList.toggle("show");
-  }
+const menu=document.getElementById("navlinks"), menuBtn=document.getElementById("menuBtn");
+menuBtn.addEventListener("click",()=>menuBtn.setAttribute("aria-expanded",menu.classList.toggle("open")));
 </script>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="studio.js"></script>
 </body>
 </html>
