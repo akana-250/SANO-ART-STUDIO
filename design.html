@@ -108,11 +108,13 @@ function move(list, i, step) {
   [list[i], list[j]] = [list[j], list[i]]; changed(); draw();
 }
 
+const isGallery = s => s.type === "photos" || s.type === "art";
+
 function itemBox(section, it, i) {
   const d = el("div", "item");
-  field(d, section.type === "photos" ? "Izina (si ngombwa)" : "Izina", it, "name");
+  field(d, isGallery(section) ? "Izina (si ngombwa)" : "Izina", it, "name");
   if (section.type === "videos") field(d, "Link ya YouTube", it, "link", "url");
-  else if (section.type === "photos") field(d, "Icyiciro: Ubukwe, Studio, Hanze...", it, "category").setAttribute("list", "categories");
+  else if (isGallery(section)) field(d, "Icyiciro (mu cyongereza): Wedding, Studio, Outdoor...", it, "category").setAttribute("list", "categories");
   else field(d, "Ibisobanuro", it, "text", "area");
   if (section.type === "shop") field(d, "Igiciro (RWF)", it, "price", "number");
   if (section.type !== "videos") imageField(d, "Ifoto", it, "image");
@@ -143,11 +145,11 @@ function sectionBox(s, n) {
   if (s.type !== "hero") {
     d.append(el("h2", "", "Ibirimo (" + s.items.length + ")"));
     s.items.forEach((it, i) => d.append(itemBox(s, it, i)));
-    if (s.type === "photos") {
+    if (isGallery(s)) {
       const many = el("input"), l = el("label", "", "➕ Ongeramo amafoto menshi icyarimwe");
       many.type = "file"; many.accept = "image/*"; many.multiple = true;
       many.onchange = async () => {
-        const category = prompt("Aya mafoto ni ayo mu kihe cyiciro? (Ubukwe, Studio, Hanze...)", "Ubukwe");
+        const category = prompt("Aya mafoto ni ayo mu kihe cyiciro? (Wedding, Studio, Outdoor...)", "Wedding");
         if (category === null) return;
         const files = [...many.files]; let done = 0;
         for (const file of files) {
@@ -191,7 +193,7 @@ function draw() {
   button(add, "Zana amafoto n'ibicuruzwa byari muri admin isanzwe", "grey", importOld);
   root.append(add);
   const list = el("datalist"); list.id = "categories";
-  [...new Set(["Ubukwe", "Studio", "Hanze", "Ibirori", "Abana", ...site.sections.flatMap(s => s.items.map(i => i.category)).filter(Boolean)])]
+  [...new Set(["Wedding", "Studio", "Outdoor", "Events", "Kids", ...site.sections.flatMap(s => s.items.map(i => i.category)).filter(Boolean)])]
     .forEach(v => { const o = el("option"); o.value = v; list.append(o); });
   root.append(list);
   scrollTo(0, y);
@@ -199,12 +201,15 @@ function draw() {
 
 async function importOld() {
   let added = 0;
-  for (const [table, type] of [["gallery", "photos"], ["products", "shop"]]) {
-    const target = site.sections.find(s => s.type === type);
+  const has = url => site.sections.some(s => s.items.some(i => i.image === url));
+  for (const [table, type] of [["gallery", "photos"], ["portfolio", "photos"], ["products", "shop"]]) {
     const { data, error } = await db.from(table).select("*");
-    if (error || !target) continue;
-    data.filter(r => r.image_url && !target.items.some(i => i.image === r.image_url)).forEach(r => {
-      target.items.push({ name: r.title || r.name || "", text: r.description || "", category: r.category || "", price: r.price_rwf || "", image: r.image_url });
+    if (error) continue;
+    data.filter(r => r.image_url).forEach(r => {
+      const cat = category(r.category);
+      const target = site.sections.find(s => s.type === (type === "photos" && cat === "Art" ? "art" : type));
+      if (!target || has(r.image_url)) return;
+      target.items.push({ name: r.title || r.name || "", text: r.description || "", category: cat, price: r.price_rwf || "", image: r.image_url });
       added++;
     });
   }
