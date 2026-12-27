@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Guhindura urubuga · SANO ART STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f3f1;color:#161616;font:14px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 110px}
+[hidden]{display:none!important}
+h1{font:bold 22px Georgia,serif}h2{font-size:16px;margin:0 0 6px}
+.box,details.sec{background:#fff;border:1px solid #e2e0da;border-radius:12px;padding:16px;margin-top:14px}
+summary{cursor:pointer;font-weight:bold;font-size:15px}
+label{display:block;font-size:12px;font-weight:bold;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:10px;border:1px solid #cfccc4;border-radius:8px;font:inherit;background:#fff}
+input[type=color]{height:42px;padding:3px}input[type=checkbox]{width:auto}
+button,.button{border:0;border-radius:8px;background:#c9a227;color:#161616;font:bold 13px Arial,sans-serif;padding:10px 14px;cursor:pointer;margin:10px 6px 0 0;text-decoration:none;display:inline-block}
+button.grey,.button{background:#e8e6e0}button.red{background:#b3261e;color:#fff}button:disabled{opacity:.5}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.item{border:1px dashed #cfccc4;border-radius:10px;padding:12px;margin-top:10px}
+.thumb{max-width:150px;max-height:110px;border-radius:8px;display:block;margin:6px 0}
+.check{display:flex;gap:8px;align-items:center;font-weight:normal}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px;text-align:center}
+.bar button,.bar .button{margin:0 4px}
+#status{min-height:20px;font-weight:bold;color:#7a5c00}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Guhindura urubuga</h1>
+  <p id="status"></p>
+  <form id="login" class="box">
+    <label for="email">Email ya admin</label><input id="email" type="email" required>
+    <label for="password">Ijambo ry'ibanga</label><input id="password" type="password" required>
+    <button type="submit">Injira</button>
+  </form>
+  <div id="editor" hidden></div>
+</div>
+<div class="bar" id="bar" hidden>
+  <button type="button" id="save">💾 Bika impinduka</button>
+  <a class="button" href="new.html" target="_blank">Reba urubuga ↗</a>
+  <a class="button" href="admin.html">Admin isanzwe</a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="content.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const say = m => { $("status").textContent = m; };
+let site, user, dirty = false, open = new Set();
+const changed = () => { dirty = true; };
+addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+
+async function upload(file, keepPng) {
+  if (!file.type.startsWith("image/")) throw new Error("Hitamo ifoto.");
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+  const canvas = el("canvas");
+  canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const type = keepPng ? "image/png" : "image/jpeg";
+  const blob = await new Promise(done => canvas.toBlob(done, type, 0.82));
+  const path = `${user.id}/design-${Date.now()}-${Math.random().toString(36).slice(2)}.${keepPng ? "png" : "jpg"}`;
+  const { error } = await db.storage.from(BUCKET).upload(path, blob, { contentType: type });
+  if (error) throw new Error(error.message);
+  return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+function field(parent, label, obj, key, type) {
+  const input = el(type === "area" ? "textarea" : "input");
+  if (type && type !== "area") input.type = type;
+  input.value = obj[key] || "";
+  input.oninput = () => { obj[key] = input.value; changed(); };
+  const l = el("label", "", label); l.append(input); parent.append(l);
+  return input;
+}
+function button(parent, text, cls, run) {
+  const b = el("button", cls, text); b.type = "button"; b.onclick = run; parent.append(b); return b;
+}
+function imageField(parent, label, obj, key, keepPng) {
+  const l = el("label", "", label), input = el("input");
+  input.type = "file"; input.accept = "image/*";
+  input.onchange = async () => {
+    if (!input.files[0]) return;
+    say("Ifoto irimo koherezwa...");
+    try { obj[key] = await upload(input.files[0], keepPng); changed(); draw(); say("Ifoto yageze. Kanda 💾 Bika."); }
+    catch (e) { say("Byanze: " + e.message); }
+  };
+  l.append(input); parent.append(l);
+  if (obj[key]) {
+    const i = el("img", "thumb"); i.src = obj[key]; i.alt = ""; parent.append(i);
+    button(parent, "Kuraho ifoto", "grey", () => { obj[key] = ""; changed(); draw(); });
+  }
+}
+function ownColor(parent, label, obj, key, fallback) {
+  const row = el("label", "check"), box = el("input"), color = el("input");
+  box.type = "checkbox"; box.checked = !!obj[key];
+  color.type = "color"; color.value = obj[key] || fallback; color.hidden = !obj[key];
+  box.onchange = () => { obj[key] = box.checked ? color.value : ""; color.hidden = !box.checked; changed(); };
+  color.oninput = () => { obj[key] = color.value; changed(); };
+  row.append(box, label); parent.append(row, color);
+}
+function move(list, i, step) {
+  const j = i + step;
+  if (j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]]; changed(); draw();
+}
+
+function itemBox(section, it, i) {
+  const d = el("div", "item");
+  field(d, section.type === "photos" ? "Izina (si ngombwa)" : "Izina", it, "name");
+  if (section.type === "photos") field(d, "Icyiciro: Ubukwe, Studio, Hanze...", it, "category").setAttribute("list", "categories");
+  else field(d, "Ibisobanuro", it, "text", "area");
+  if (section.type === "shop") field(d, "Igiciro (RWF)", it, "price", "number");
+  imageField(d, "Ifoto", it, "image");
+  button(d, "↑", "grey", () => move(section.items, i, -1));
+  button(d, "↓", "grey", () => move(section.items, i, 1));
+  button(d, "Siba", "red", () => { if (confirm("Gusiba?")) { section.items.splice(i, 1); changed(); draw(); } });
+  return d;
+}
+
+function sectionBox(s, n) {
+  const d = el("details", "sec");
+  d.open = open.has(s);
+  d.ontoggle = () => d.open ? open.add(s) : open.delete(s);
+  d.append(el("summary", "", (s.hidden ? "🙈 " : "") + (s.title || TYPES[s.type]) + " · " + TYPES[s.type]));
+  field(d, "Umutwe", s, "title");
+  field(d, "Ibisobanuro", s, "text", "area");
+  field(d, "Izina muri menu (ubusa = ntijya muri menu)", s, "menu");
+  imageField(d, "Ifoto y'iki gice", s, "image");
+  ownColor(d, "Ibara ry'inyuma ryihariye", s, "bg", "#faf7f0");
+  ownColor(d, "Ibara ry'inyandiko ryihariye", s, "color", "#161616");
+  const hide = el("label", "check"), box = el("input");
+  box.type = "checkbox"; box.checked = !!s.hidden;
+  box.onchange = () => { s.hidden = box.checked; changed(); draw(); };
+  hide.append(box, "Hisha iki gice"); d.append(hide);
+  button(d, "↑ Zamura", "grey", () => move(site.sections, n, -1));
+  button(d, "↓ Manura", "grey", () => move(site.sections, n, 1));
+  button(d, "Siba igice", "red", () => { if (confirm("Gusiba iki gice cyose?")) { site.sections.splice(n, 1); changed(); draw(); } });
+  if (s.type !== "hero") {
+    d.append(el("h2", "", "Ibirimo (" + s.items.length + ")"));
+    s.items.forEach((it, i) => d.append(itemBox(s, it, i)));
+    if (s.type === "photos") {
+      const many = el("input"), l = el("label", "", "➕ Ongeramo amafoto menshi icyarimwe");
+      many.type = "file"; many.accept = "image/*"; many.multiple = true;
+      many.onchange = async () => {
+        const category = prompt("Aya mafoto ni ayo mu kihe cyiciro? (Ubukwe, Studio, Hanze...)", "Ubukwe");
+        if (category === null) return;
+        const files = [...many.files]; let done = 0;
+        for (const file of files) {
+          say(`Amafoto: ${done + 1}/${files.length}...`);
+          try { s.items.push({ name: "", text: "", price: "", category: category.trim(), image: await upload(file) }); done++; changed(); }
+          catch (e) { say("Byanze: " + e.message); break; }
+        }
+        draw(); say(`Amafoto ${done}/${files.length} yageze. Kanda 💾 Bika.`);
+      };
+      l.append(many); d.append(l);
+    }
+    button(d, "+ Ongeramo", "", () => { s.items.push({ name: "", text: "", category: "", image: "", price: "" }); changed(); draw(); });
+  }
+  return d;
+}
+
+function draw() {
+  const root = $("editor"), y = scrollY;
+  root.replaceChildren();
+  const general = el("div", "box");
+  general.append(el("h2", "", "Urubuga rwose"));
+  const cols = el("div", "cols");
+  [["Inyuma", "bg"], ["Inyandiko", "text"], ["Buto", "button"], ["Inyandiko ya buto", "buttonText"]].forEach(([l, k]) => field(cols, l, site.theme, k, "color"));
+  general.append(cols);
+  field(general, "Izina rya studio", site, "name");
+  imageField(general, "Logo", site, "logo", true);
+  field(general, "Telefone", site, "phones");
+  field(general, "Email", site, "email", "email");
+  field(general, "Nimero ya WhatsApp (urugero 250780985577)", site, "whatsapp");
+  root.append(general);
+  site.sections.forEach((s, n) => root.append(sectionBox(s, n)));
+
+  const add = el("div", "box"), type = el("select");
+  add.append(el("h2", "", "Ongeramo igice gishya"));
+  Object.entries(TYPES).filter(([k]) => k !== "hero").forEach(([k, v]) => { const o = el("option", "", v); o.value = k; type.append(o); });
+  add.append(type);
+  button(add, "+ Ongeramo igice", "", () => {
+    const s = { type: type.value, menu: "", title: "Igice gishya", text: "", image: "", bg: "", color: "", hidden: false, items: [] };
+    site.sections.push(s); open.add(s); changed(); draw();
+  });
+  button(add, "Zana amafoto n'ibicuruzwa byari muri admin isanzwe", "grey", importOld);
+  root.append(add);
+  const list = el("datalist"); list.id = "categories";
+  [...new Set(["Ubukwe", "Studio", "Hanze", "Ibirori", "Abana", ...site.sections.flatMap(s => s.items.map(i => i.category)).filter(Boolean)])]
+    .forEach(v => { const o = el("option"); o.value = v; list.append(o); });
+  root.append(list);
+  scrollTo(0, y);
+}
+
+async function importOld() {
+  let added = 0;
+  for (const [table, type] of [["gallery", "photos"], ["products", "shop"]]) {
+    const target = site.sections.find(s => s.type === type);
+    const { data, error } = await db.from(table).select("*");
+    if (error || !target) continue;
+    data.filter(r => r.image_url && !target.items.some(i => i.image === r.image_url)).forEach(r => {
+      target.items.push({ name: r.title || r.name || "", text: r.description || "", category: r.category || "", price: r.price_rwf || "", image: r.image_url });
+      added++;
+    });
+  }
+  if (added) changed();
+  draw(); say(added ? `Hazanywe ${added}. Kanda 💾 Bika.` : "Nta bishya byabonetse.");
+}
+
+async function enter(current) {
+  const { data, error } = await db.from("profiles").select("role").eq("id", current.id).maybeSingle();
+  if (error || !data || data.role !== "admin") throw new Error("Iyi konti si admin.");
+  user = current;
+  const content = await loadContent();
+  if (content.error) throw new Error("Banza ukore SQL: " + content.error.message);
+  site = content.data;
+  $("login").hidden = true; $("editor").hidden = false; $("bar").hidden = false;
+  say(""); draw();
+}
+
+$("save").onclick = async () => {
+  $("save").disabled = true; say("Birabikwa...");
+  const { error } = await db.from("studio_content").upsert({ id: 1, data: site });
+  $("save").disabled = false;
+  if (!error) dirty = false;
+  say(error ? "Kubika byanze: " + error.message : "✅ Byabitswe.");
+  scrollTo(0, 0);
+};
+$("login").onsubmit = async e => {
+  e.preventDefault(); say("Turimo kwinjira...");
+  try {
+    const { data, error } = await db.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
+    if (error) throw error;
+    await enter(data.user);
+  } catch (error) { say(error.message); }
+};
+(async () => {
+  if (!db) return say("Nta internet.");
+  const { data } = await db.auth.getSession();
+  if (data.session) enter(data.session.user).catch(e => say(e.message));
+})();
+</script>
+</body>
+</html>
