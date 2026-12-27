@@ -15,6 +15,8 @@ h1{font:bold 30px/1.25 Georgia,serif;margin:18px 0 6px}
 h1:after{content:"";display:block;width:56px;height:3px;background:#c9a227;margin:12px auto 0}
 .message{font:18px/1.7 Georgia,serif;white-space:pre-line;margin:20px 0}
 img{width:100%;border-radius:14px;display:block;margin-top:16px}
+section{margin-top:34px}section+section{border-top:1px solid #c9a227;padding-top:30px}
+h2{font:bold 22px Georgia,serif}
 a.save{display:inline-block;margin-top:8px;font-size:13px;color:#8a6d12}
 input{font-size:22px;text-align:center;padding:10px;width:190px;border:1px solid #bbb;border-radius:10px;margin:16px auto;display:block}
 button{background:#c9a227;border:0;border-radius:30px;padding:12px 30px;font-weight:bold;font-size:15px;cursor:pointer}
@@ -39,11 +41,17 @@ async function open(pin) {
   if (data.status === "locked") return say("Iyi mpano yafunzwe. Vugisha SANO ART STUDIO: 0780985577");
   if (data.status === "pin" || data.status === "wrong") return askPin(data.status === "wrong");
   box.replaceChildren(make("h1", data.name));
-  if (data.message) box.append(make("p", data.message, "message"));
-  data.photos.forEach(p => {
-    const img = make("img"); img.src = p.url; img.alt = data.name;
-    const a = make("a", "⬇ Bika iyi foto", "save"); a.href = p.url + "?download";
-    box.append(img, a);
+  const gifts = data.gifts && data.gifts.length ? data.gifts : [{ title: "", message: data.message, photos: data.photos }];
+  gifts.forEach(g => {
+    const part = make("section");
+    if (g.title) part.append(make("h2", g.title));
+    if (g.message) part.append(make("p", g.message, "message"));
+    g.photos.forEach(p => {
+      const img = make("img"); img.src = p.url; img.alt = g.title || data.name;
+      const a = make("a", "⬇ Bika iyi foto", "save"); a.href = p.url + "?download";
+      part.append(img, a);
+    });
+    box.append(part);
   });
 }
 function askPin(wrong) {
