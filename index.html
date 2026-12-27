@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="rw">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SANO ART STUDIO</title>
-<meta name="description" content="SANO ART STUDIO: amafoto, video, ibirori, imyenda yanditseho n'amakadire.">
+<meta name="description" content="SANO ART STUDIO: photography, video, events, fashion, graphic design, art, printed clothes and frames.">
 <link rel="canonical" href="https://studio.isanokigalinews.co.rw/">
 <link rel="icon" href="logo-sano-art.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SANO ART STUDIO">
-<meta property="og:description" content="Amafoto, video, ibirori, imyenda yanditseho n'amakadire.">
+<meta property="og:description" content="Photography, video, events, art, printed clothes and frames.">
 <meta property="og:url" content="https://studio.isanokigalinews.co.rw/">
 <meta property="og:image" content="https://studio.isanokigalinews.co.rw/logo-sano-art.png">
 <style>
@@ -24,9 +24,10 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:70px;flex-wrap:
 .brand{font:bold 20px Georgia,serif;letter-spacing:1px}.brand img{height:56px;display:block}
 nav{display:flex;gap:20px;margin-left:auto;overflow-x:auto;white-space:nowrap;max-width:100%}
 nav a{padding:10px 0;font-size:13px;font-weight:bold;text-transform:uppercase;border-bottom:2px solid transparent}
-nav a:hover{border-color:var(--btn)}
+nav a:hover,nav a.on{border-color:var(--btn)}
 .btn{display:inline-block;background:var(--btn);color:var(--btnText);border:0;border-radius:30px;padding:12px 26px;font:bold 14px Arial,sans-serif;cursor:pointer}
-section{padding:54px 0;scroll-margin-top:110px}
+section{padding:54px 0}
+section h1{text-align:center}
 h1{font:bold clamp(30px,6vw,52px)/1.15 Georgia,serif}
 h2{font:bold 28px/1.2 Georgia,serif;text-align:center}
 h2:after{content:"";display:block;width:56px;height:3px;background:var(--btn);margin:10px auto 0}
@@ -48,6 +49,12 @@ h2:after{content:"";display:block;width:56px;height:3px;background:var(--btn);ma
 .photos a{display:block;break-inside:avoid;margin-bottom:14px}.photos img{width:100%;border-radius:10px;display:block}
 .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;margin-top:24px;text-align:center}
 .videos iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}figcaption{font-weight:bold;margin-top:6px}
+.banner{width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin-top:24px}
+.more{text-align:center;margin-top:24px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,45%),1fr));gap:12px;margin-top:28px}
+.tiles a{position:relative;border-radius:14px;overflow:hidden}.tiles img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.tiles span{position:absolute;left:0;right:0;bottom:0;padding:28px 8px 10px;background:linear-gradient(transparent,#000c);color:#fff;font:bold 16px Georgia,serif;text-align:center}
+.card .btn{min-width:110px}
 footer{border-top:3px solid var(--btn);padding:36px 20px;text-align:center}
 footer p{margin-top:8px}footer a{text-decoration:underline}
 .float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 4px 14px #0004}
@@ -72,92 +79,154 @@ function card(site, section, it) {
   body.append(el("h3", "", it.name));
   if (it.text) body.append(el("p", "", it.text));
   if (it.price) body.append(el("span", "price", Number(it.price).toLocaleString("en-US") + " RWF"));
-  if (section.type === "services") body.append(link("Saba", "booking.html?service=" + encodeURIComponent(it.name), "btn"));
+  if (section.type === "services") body.append(link("Book", "booking.html?service=" + encodeURIComponent(it.name), "btn"));
   if (section.type === "shop") {
-    const a = link("Tumiza", wa(site, "Muraho, ndashaka gutumiza: " + it.name), "btn");
+    const a = link("Order", wa(site, "Hello, I would like to order: " + it.name), "btn");
     a.target = "_blank"; a.rel = "noopener"; body.append(a);
   }
   c.append(body);
   return c;
 }
+function grid(site, s, items) { const g = el("div", "grid"); g.append(...items.map(i => card(site, s, i))); return g; }
 
 function videos(box, items) {
-  const grid = el("div", "videos");
+  const list = el("div", "videos");
   items.forEach(it => {
     const id = youtubeId(it.link), c = el("figure");
     if (id) {
       const f = el("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + id; f.title = it.name || "Video";
       f.loading = "lazy"; f.allowFullscreen = true; f.allow = "encrypted-media; picture-in-picture"; c.append(f);
-    } else if (isUrl(it.link)) { const a = link("▶ Reba video", it.link, "btn"); a.target = "_blank"; a.rel = "noopener"; c.append(a); }
+    } else if (isUrl(it.link)) { const a = link("▶ Watch video", it.link, "btn"); a.target = "_blank"; a.rel = "noopener"; c.append(a); }
     else return;
     if (it.name) c.append(el("figcaption", "", it.name));
-    grid.append(c);
+    list.append(c);
   });
-  if (!grid.children.length) box.append(el("p", "lead", "Video zizagaragara hano vuba."));
-  box.append(grid);
+  if (!list.children.length) box.append(el("p", "lead", "Videos coming soon."));
+  box.append(list);
 }
 
-function photos(box, items) {
-  const chips = el("div", "chips"), grid = el("div", "photos");
+const thumb = i => { const a = link("", i.image); a.target = "_blank"; a.rel = "noopener"; a.append(picture(i.image, i.name || i.category)); return a; };
+function photos(box, items, wanted) {
+  const chips = el("div", "chips"), list = el("div", "photos");
   const names = [...new Set(items.map(i => i.category).filter(Boolean))];
-  const show = category => {
-    grid.replaceChildren(...items.filter(i => isUrl(i.image) && (!category || i.category === category)).map(i => {
-      const a = link("", i.image); a.target = "_blank"; a.rel = "noopener"; a.append(picture(i.image, i.name || i.category)); return a;
-    }));
-    [...chips.children].forEach(b => b.classList.toggle("on", b.dataset.c === category));
+  const show = c => {
+    list.replaceChildren(...items.filter(i => isUrl(i.image) && (!c || i.category === c)).map(thumb));
+    [...chips.children].forEach(b => b.classList.toggle("on", b.dataset.c === c));
   };
-  ["", ...names].forEach(n => { const b = el("button", "", n || "Byose"); b.type = "button"; b.dataset.c = n; b.onclick = () => show(n); chips.append(b); });
+  ["", ...names].forEach(n => { const b = el("button", "", n || "All"); b.type = "button"; b.dataset.c = n; b.onclick = () => show(n); chips.append(b); });
   if (names.length) box.append(chips);
-  if (!items.some(i => isUrl(i.image))) box.append(el("p", "lead", "Amafoto azagaragara hano vuba."));
-  box.append(grid);
-  show("");
+  if (!items.some(i => isUrl(i.image))) box.append(el("p", "lead", "Photos coming soon."));
+  box.append(list);
+  show(names.includes(wanted) ? wanted : "");
 }
 
-function render(site) {
+function block(s, heading) {
+  const sec = el("section"), box = el("div", "wrap");
+  if (isColor(s.bg)) sec.style.background = s.bg;
+  if (isColor(s.color)) sec.style.color = s.color;
+  box.append(el(heading || "h2", "", s.title));
+  if (s.text) box.append(el("p", "lead", s.text));
+  sec.append(box);
+  return [sec, box];
+}
+const banner = (box, s) => { if (!isUrl(s.image)) return; const i = picture(s.image, s.title); i.className = "banner"; box.append(i); };
+const more = (box, text, id) => { const p = el("p", "more"); p.append(link(text, "#" + id, "btn")); box.append(p); };
+
+// A short preview of a section, shown on the home page.
+function preview(site, s, id) {
+  if (s.type === "videos" && !s.items.some(i => isUrl(i.link))) return null;
+  const [sec, box] = block(s);
+  if (s.type === "services" || s.type === "cards") box.append(grid(site, s, s.items));
+  else if (s.type === "shop") { box.append(grid(site, s, s.items.slice(0, 4))); more(box, "Visit the shop", id); }
+  else if (s.type === "videos") { videos(box, s.items.slice(0, 2)); more(box, "All videos", id); }
+  else {
+    const pictures = s.items.filter(i => isUrl(i.image));
+    const names = [...new Set(pictures.map(i => i.category).filter(Boolean))];
+    if (names.length) {
+      const tiles = el("div", "tiles");
+      tiles.append(...names.map(n => {
+        const a = link("", "#" + id + "/" + encodeURIComponent(n));
+        a.append(picture(pictures.find(i => i.category === n).image, n), el("span", "", n));
+        return a;
+      }));
+      box.append(tiles);
+    } else if (pictures.length) { const list = el("div", "photos"); list.append(...pictures.slice(0, 8).map(thumb)); box.append(list); }
+    else box.append(el("p", "lead", "Photos coming soon."));
+    more(box, s.type === "art" ? "View all art" : "Open gallery", id);
+  }
+  return sec;
+}
+
+function contact(site) {
+  const [sec, box] = block({ title: "Contact us", text: "Call, WhatsApp or email us, or send a booking request.", bg: "", color: "" });
+  const list = el("div", "grid");
+  site.phones.split(",").map(p => p.trim()).filter(Boolean).forEach(p => {
+    const c = el("article", "card"), body = el("div"), digits = p.replace(/\D/g, "").replace(/^0/, "250");
+    const chat = link("WhatsApp", "https://wa.me/" + digits, "btn"); chat.target = "_blank"; chat.rel = "noopener";
+    body.append(el("h3", "", p), link("Call", "tel:" + p.replace(/\s/g, ""), "btn"), chat); c.append(body); list.append(c);
+  });
+  const mail = el("p", "more"), book = el("p", "more");
+  mail.append(link(site.email, "mailto:" + site.email)); book.append(link("Send a booking request", "booking.html", "btn"));
+  box.append(list, mail, book);
+  return sec;
+}
+
+let site;
+function render() {
   const t = site.theme, root = document.documentElement.style;
   [["--bg", t.bg], ["--text", t.text], ["--btn", t.button], ["--btnText", t.buttonText]].forEach(([k, v]) => { if (isColor(v)) root.setProperty(k, v); });
-  document.title = site.name;
   const brand = document.getElementById("brand");
   brand.textContent = isUrl(site.logo) ? "" : site.name;
   if (isUrl(site.logo)) brand.append(picture(site.logo, site.name));
 
-  const main = document.getElementById("main"), menu = document.getElementById("menu");
-  main.replaceChildren(); menu.replaceChildren();
-  site.sections.forEach((s, n) => {
-    if (s.hidden) return;
-    const hero = s.type === "hero", sec = el("section", hero ? "hero" : ""), box = el("div", "wrap");
-    sec.id = "s" + n;
-    if (isColor(s.bg)) sec.style.background = s.bg;
-    if (isColor(s.color)) sec.style.color = s.color;
-    if (isUrl(s.image) && hero) {
-      sec.classList.add("photo");
-      sec.style.backgroundImage = 'linear-gradient(#0007,#0007),url("' + encodeURI(s.image) + '")';
-    }
-    box.append(el(hero ? "h1" : "h2", "", s.title));
-    if (s.text) box.append(el("p", "lead", s.text));
-    if (hero) box.append(link("Saba serivisi", "booking.html", "btn"));
-    else if (isUrl(s.image)) { const i = picture(s.image, s.title); i.style.cssText = "width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin-top:24px"; box.append(i); }
-    if (s.type === "photos") photos(box, s.items);
-    else if (s.type === "videos") videos(box, s.items);
-    else if (s.items.length) { const g = el("div", "grid"); g.append(...s.items.map(i => card(site, s, i))); box.append(g); }
-    sec.append(box); main.append(sec);
-    if (s.menu) menu.append(link(s.menu, "#" + sec.id));
-  });
-  menu.append(link("Twandikire", "#contact"));
+  // Every visible section with a menu name is its own page.
+  const pages = site.sections.map((s, n) => ({ s, id: (s.menu || "").toLowerCase().replace(/[^a-z0-9]+/g, "-") || "s" + n }))
+    .filter(p => !p.s.hidden && p.s.type !== "hero");
+  const listed = pages.filter(p => p.s.menu && !(p.s.type === "videos" && !p.s.items.some(i => isUrl(i.link))));
+  const [wanted, filter] = location.hash.slice(1).split("/");
+  const page = wanted === "contact" ? { id: "contact" } : pages.find(p => p.id === wanted);
+  const hero = site.sections.find(s => s.type === "hero");
 
-  const foot = document.getElementById("contact");
-  const mail = link(site.email, "mailto:" + site.email), album = el("p");
-  album.append(link("Reba album yawe", "album.html"), " · ", link("Admin", "design.html"));
-  const m = el("p"); m.append(mail);
-  foot.replaceChildren(el("h2", "", site.name), el("p", "", site.phones), m, album);
+  const menu = document.getElementById("menu");
+  menu.replaceChildren(...[["home", (hero && hero.menu) || "Home"], ...listed.map(p => [p.id, p.s.menu]), ["contact", "Contact"]].map(([id, text]) => {
+    const a = link(text, "#" + id); if (id === (page ? page.id : "home")) a.className = "on"; return a;
+  }));
+  document.title = page && page.s ? page.s.title + " · " + site.name : site.name;
+
+  const main = document.getElementById("main");
+  main.replaceChildren();
+  if (page && page.id === "contact") main.append(contact(site));
+  else if (page) {
+    const s = page.s, [sec, box] = block(s, "h1");
+    banner(box, s);
+    if (s.type === "photos" || s.type === "art") photos(box, s.items, decodeURIComponent(filter || ""));
+    else if (s.type === "videos") videos(box, s.items);
+    else box.append(grid(site, s, s.items));
+    main.append(sec);
+  } else {
+    if (hero && !hero.hidden) {
+      const [sec, box] = block(hero, "h1"); sec.classList.add("hero");
+      if (isUrl(hero.image)) { sec.classList.add("photo"); sec.style.backgroundImage = 'linear-gradient(#0007,#0007),url("' + encodeURI(hero.image) + '")'; }
+      box.append(link("Book a session", "booking.html", "btn")); main.append(sec);
+    }
+    pages.forEach(p => { const sec = preview(site, p.s, p.id); if (sec) main.append(sec); });
+  }
+
+  const foot = document.getElementById("contact"), links = el("p"), mail = el("p"), extra = el("p");
+  [["Home", "#home"], ...listed.map(p => [p.s.menu, "#" + p.id]), ["Contact", "#contact"]].forEach(([text, href], i) => links.append(i ? " · " : "", link(text, href)));
+  mail.append(link(site.email, "mailto:" + site.email));
+  extra.append(link("Your photo album", "album.html"), " · ", link("Admin", "design.html"));
+  foot.replaceChildren(el("h2", "", site.name), links, el("p", "", site.phones), mail, extra, el("p", "", "© " + new Date().getFullYear() + " " + site.name));
   const w = document.getElementById("whats");
-  w.href = wa(site, "Muraho " + site.name); w.hidden = !site.whatsapp;
+  w.href = wa(site, "Hello " + site.name); w.hidden = !site.whatsapp;
 }
+addEventListener("hashchange", () => { if (site) { render(); scrollTo({ top: 0, behavior: "instant" }); } });
 
 (async () => {
   const { data, error } = await loadContent();
   if (error) console.warn(error.message);
-  render(data);
+  site = data;
+  render();
 })();
 </script>
 </body>
