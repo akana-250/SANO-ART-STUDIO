@@ -40,6 +40,8 @@ h2:after{content:"";display:block;width:56px;height:3px;background:var(--btn);ma
 .chips button.on{background:var(--btn);border-color:var(--btn);color:var(--btnText)}
 .photos{columns:4 220px;column-gap:14px;margin-top:24px}
 .photos a{display:block;break-inside:avoid;margin-bottom:14px}.photos img{width:100%;border-radius:10px;display:block}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;margin-top:24px;text-align:center}
+.videos iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}figcaption{font-weight:bold;margin-top:6px}
 footer{border-top:3px solid var(--btn);padding:36px 20px;text-align:center}
 footer p{margin-top:8px}footer a{text-decoration:underline}
 .float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 4px 14px #0004}
@@ -64,13 +66,29 @@ function card(site, section, it) {
   body.append(el("h3", "", it.name));
   if (it.text) body.append(el("p", "", it.text));
   if (it.price) body.append(el("span", "price", Number(it.price).toLocaleString("en-US") + " RWF"));
-  if (section.type === "services") body.append(link("Saba", "contact.html?service=" + encodeURIComponent(it.name), "btn"));
+  if (section.type === "services") body.append(link("Saba", "booking.html?service=" + encodeURIComponent(it.name), "btn"));
   if (section.type === "shop") {
     const a = link("Tumiza", wa(site, "Muraho, ndashaka gutumiza: " + it.name), "btn");
     a.target = "_blank"; a.rel = "noopener"; body.append(a);
   }
   c.append(body);
   return c;
+}
+
+function videos(box, items) {
+  const grid = el("div", "videos");
+  items.forEach(it => {
+    const id = youtubeId(it.link), c = el("figure");
+    if (id) {
+      const f = el("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + id; f.title = it.name || "Video";
+      f.loading = "lazy"; f.allowFullscreen = true; f.allow = "encrypted-media; picture-in-picture"; c.append(f);
+    } else if (isUrl(it.link)) { const a = link("▶ Reba video", it.link, "btn"); a.target = "_blank"; a.rel = "noopener"; c.append(a); }
+    else return;
+    if (it.name) c.append(el("figcaption", "", it.name));
+    grid.append(c);
+  });
+  if (!grid.children.length) box.append(el("p", "lead", "Video zizagaragara hano vuba."));
+  box.append(grid);
 }
 
 function photos(box, items) {
@@ -111,9 +129,10 @@ function render(site) {
     }
     box.append(el(hero ? "h1" : "h2", "", s.title));
     if (s.text) box.append(el("p", "lead", s.text));
-    if (hero) box.append(link("Saba serivisi", "contact.html", "btn"));
+    if (hero) box.append(link("Saba serivisi", "booking.html", "btn"));
     else if (isUrl(s.image)) { const i = picture(s.image, s.title); i.style.cssText = "width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin-top:24px"; box.append(i); }
     if (s.type === "photos") photos(box, s.items);
+    else if (s.type === "videos") videos(box, s.items);
     else if (s.items.length) { const g = el("div", "grid"); g.append(...s.items.map(i => card(site, s, i))); box.append(g); }
     sec.append(box); main.append(sec);
     if (s.menu) menu.append(link(s.menu, "#" + sec.id));
