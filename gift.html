@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Impano yawe · SANO ART STUDIO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#161616;font:16px/1.7 Arial,sans-serif;text-align:center;overflow-wrap:anywhere}
+main{max-width:640px;margin:0 auto;padding:36px 18px}
+.brand{font:bold 14px Georgia,serif;letter-spacing:3px;color:#8a6d12}
+h1{font:bold 30px/1.25 Georgia,serif;margin:18px 0 6px}
+h1:after{content:"";display:block;width:56px;height:3px;background:#c9a227;margin:12px auto 0}
+.message{font:18px/1.7 Georgia,serif;white-space:pre-line;margin:20px 0}
+img{width:100%;border-radius:14px;display:block;margin-top:16px}
+a.save{display:inline-block;margin-top:8px;font-size:13px;color:#8a6d12}
+input{font-size:22px;text-align:center;padding:10px;width:190px;border:1px solid #bbb;border-radius:10px;margin:16px auto;display:block}
+button{background:#c9a227;border:0;border-radius:30px;padding:12px 30px;font-weight:bold;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+<main><p class="brand">SANO ART STUDIO</p><div id="box"><p>Turimo gufungura impano yawe...</p></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const box = document.getElementById("box");
+const make = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+const say = text => box.replaceChildren(make("p", text));
+const code = location.hash.slice(1);
+
+async function open(pin) {
+  if (!code) return say("Banza u-scan QR code wahawe.");
+  if (!window.supabase) return say("Nta internet. Ongera ugerageze.");
+  const db = window.supabase.createClient("https://vjzyvmphofmjpktaaeuv.supabase.co", "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL");
+  const { data, error } = await db.rpc("get_gift", { p_code: code, p_pin: pin });
+  if (error) return say("Ntibyakunze gufunguka. Ongera ugerageze.");
+  if (data.status === "none") return say("Iyi mpano ntibonetse.");
+  if (data.status === "locked") return say("Iyi mpano yafunzwe. Vugisha SANO ART STUDIO: 0780985577");
+  if (data.status === "pin" || data.status === "wrong") return askPin(data.status === "wrong");
+  box.replaceChildren(make("h1", data.name));
+  if (data.message) box.append(make("p", data.message, "message"));
+  data.photos.forEach(p => {
+    const img = make("img"); img.src = p.url; img.alt = data.name;
+    const a = make("a", "⬇ Bika iyi foto", "save"); a.href = p.url + "?download";
+    box.append(img, a);
+  });
+}
+function askPin(wrong) {
+  const form = make("form"), input = make("input"), button = make("button", "Fungura");
+  input.inputMode = "numeric"; input.required = true; input.autocomplete = "off";
+  form.append(make("p", wrong ? "PIN si yo. Ongera ugerageze." : "Andika PIN y'impano yawe"), input, button);
+  form.onsubmit = e => { e.preventDefault(); button.disabled = true; open(input.value.trim()); };
+  box.replaceChildren(form);
+}
+onhashchange = () => location.reload();
+open("");
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR z'impano · SANO ART STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f3f1;color:#161616;font:14px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+main{max-width:640px;margin:0 auto;padding:16px 14px 50px}
+h1{font:bold 22px Georgia,serif}h2{font-size:16px;margin:0}
+.box{background:#fff;border:1px solid #e2e0da;border-radius:12px;padding:16px;margin-top:14px}
+label{display:block;font-size:12px;font-weight:bold;margin:12px 0 4px}
+input,textarea{width:100%;padding:10px;border:1px solid #cfccc4;border-radius:8px;font:inherit}
+button,.button{border:0;border-radius:8px;background:#c9a227;color:#161616;font:bold 13px Arial,sans-serif;padding:11px 15px;cursor:pointer;margin:10px 6px 0 0;text-decoration:none;display:inline-block}
+.grey{background:#e8e6e0}.red{background:#b3261e;color:#fff}button:disabled{opacity:.5}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.thumbs button{padding:0;margin:0;background:none;position:relative}
+.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:8px;display:block}
+.thumbs span{position:absolute;right:2px;top:2px;background:#b3261e;color:#fff;border-radius:50%;width:20px;height:20px}
+canvas.card{width:100%;max-width:320px;display:block;margin:10px auto;border:1px solid #ddd}
+#status{font-weight:bold;color:#7a5c00;position:sticky;top:0;background:#f3f3f1;padding:6px 0;min-height:32px}
+</style>
+</head>
+<body>
+<main>
+  <h1>QR code z'impano</h1>
+  <p id="status"></p>
+  <form id="login" class="box">
+    <label for="email">Email ya admin</label><input id="email" type="email" required>
+    <label for="password">Ijambo ry'ibanga</label><input id="password" type="password" required>
+    <button>Injira</button>
+  </form>
+  <div id="app" hidden>
+    <form id="form" class="box">
+      <h2 id="formTitle">Impano nshya</h2>
+      <label for="name">Izina ry'uhabwa impano (cg umutwe)</label><input id="name" required maxlength="80">
+      <label for="message">Ubutumwa</label><textarea id="message" rows="5"></textarea>
+      <label for="files">Amafoto</label><input id="files" type="file" accept="image/*" multiple>
+      <div class="thumbs" id="thumbs"></div>
+      <label for="pin">PIN (si ngombwa, imibare 4 kugeza 8)</label><input id="pin" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="off">
+      <button id="save">Bika ukore QR</button><button type="button" class="grey" id="cancel">Siba ibyanditse</button>
+    </form>
+    <div id="result" class="box" hidden></div>
+    <div id="list"></div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const say = m => { $("status").textContent = m; };
+const make = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+const db = window.supabase && window.supabase.createClient("https://vjzyvmphofmjpktaaeuv.supabase.co", "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL");
+const BUCKET = "studio-gifts";
+let editing = null, photos = [], removed = [], fresh = [];
+
+function button(parent, text, cls, run) { const b = make("button", text, cls); b.type = "button"; b.onclick = run; parent.append(b); return b; }
+
+async function upload(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+  const c = make("canvas"); c.width = Math.round(bitmap.width * scale); c.height = Math.round(bitmap.height * scale);
+  c.getContext("2d").drawImage(bitmap, 0, 0, c.width, c.height);
+  const blob = await new Promise(done => c.toBlob(done, "image/jpeg", 0.85));
+  const path = crypto.randomUUID() + ".jpg";
+  const { error } = await db.storage.from(BUCKET).upload(path, blob, { contentType: "image/jpeg" });
+  if (error) throw new Error(error.message);
+  return { path, url: db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl };
+}
+
+function thumbs() {
+  $("thumbs").replaceChildren(...photos.map(p => {
+    const b = make("button"), i = make("img"); b.type = "button"; b.title = "Kuraho"; i.src = p.url; i.alt = "";
+    b.append(i, make("span", "×"));
+    b.onclick = () => { removed.push(p.path); photos = photos.filter(x => x !== p); thumbs(); };
+    return b;
+  }));
+}
+$("files").onchange = async () => {
+  const files = [...$("files").files]; let n = 0;
+  $("save").disabled = true;
+  try {
+    for (const f of files) { say(`Ifoto ${n + 1}/${files.length} irimo koherezwa...`); const p = await upload(f); photos.push(p); fresh.push(p.path); n++; thumbs(); }
+    say(`Amafoto ${n} yageze. Kanda "Bika ukore QR".`);
+  } catch (e) { say("Ifoto yanze: " + e.message); }
+  $("save").disabled = false; $("files").value = "";
+};
+
+function reset() {
+  editing = null; photos = []; removed = []; fresh = [];
+  $("form").reset(); thumbs(); $("formTitle").textContent = "Impano nshya";
+}
+const dropFiles = async paths => { if (paths.length) await db.storage.from(BUCKET).remove(paths); };
+$("cancel").onclick = async () => { await dropFiles(fresh); reset(); say(""); };
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const row = { name: $("name").value.trim(), message: $("message").value.trim(), pin: $("pin").value.trim(), photos, tries: 0 };
+  if (!row.message && !photos.length) return say("Andika ubutumwa cyangwa ushyiremo ifoto.");
+  $("save").disabled = true; say("Birabikwa...");
+  const query = editing ? db.from("studio_gifts").update(row).eq("id", editing) : db.from("studio_gifts").insert(row);
+  const { data, error } = await query.select().single();
+  $("save").disabled = false;
+  if (error) return say("Byanze: " + error.message);
+  await dropFiles(removed);
+  reset(); say("✅ Byabitswe. QR yawe iri hasi."); showQR(data); load();
+};
+
+function fit(ctx, text, width) {
+  if (ctx.measureText(text).width <= width) return text;
+  while (text && ctx.measureText(text + "…").width > width) text = text.slice(0, -1);
+  return text + "…";
+}
+function card(gift) {
+  const url = new URL("gift.html", location.href).href + "#" + gift.code;
+  const qr = qrcode(0, "M"); qr.addData(url); qr.make();
+  const c = make("canvas", "", "card"); c.width = 800; c.height = 1000;
+  const x = c.getContext("2d"), count = qr.getModuleCount(), size = Math.floor(600 / count), side = size * count, left = (800 - side) / 2;
+  x.fillStyle = "#fff"; x.fillRect(0, 0, 800, 1000);
+  x.strokeStyle = "#c9a227"; x.lineWidth = 14; x.strokeRect(24, 24, 752, 952);
+  x.textAlign = "center"; x.fillStyle = "#161616";
+  x.font = "bold 46px Georgia, serif"; x.fillText("SANO ART STUDIO", 400, 120);
+  x.font = "34px Georgia, serif"; x.fillText(fit(x, gift.name, 660), 400, 185);
+  for (let r = 0; r < count; r++) for (let k = 0; k < count; k++) if (qr.isDark(r, k)) x.fillRect(left + k * size, 230 + r * size, size, size);
+  x.font = "bold 34px Arial, sans-serif"; x.fillText("Scan urebe impano yawe", 400, 900);
+  return { canvas: c, url };
+}
+function showQR(gift) {
+  const { canvas, url } = card(gift), box = $("result");
+  box.replaceChildren(make("h2", "QR ya: " + gift.name), canvas);
+  button(box, "⬇ Bika ifoto ya QR", "", () => { const a = make("a"); a.href = canvas.toDataURL("image/png"); a.download = "qr-impano.png"; a.click(); });
+  const a = make("a", "Gerageza ↗", "button grey"); a.href = url; a.target = "_blank"; box.append(a);
+  box.hidden = false; box.scrollIntoView();
+}
+function edit(g) {
+  reset(); editing = g.id; photos = [...g.photos];
+  $("name").value = g.name; $("message").value = g.message; $("pin").value = g.pin;
+  $("formTitle").textContent = "Uhindura: " + g.name; thumbs(); $("form").scrollIntoView();
+}
+async function load() {
+  const { data, error } = await db.from("studio_gifts").select("*").order("created_at", { ascending: false });
+  if (error) return say("Banza ukore SQL ya QR: " + error.message);
+  $("list").replaceChildren(...data.map(g => {
+    const d = make("div", "", "box");
+    d.append(make("h2", g.name), make("div", `${g.photos.length} amafoto · ${g.pin ? "PIN: " + g.pin : "nta PIN"} · ${new Date(g.created_at).toLocaleDateString("en-GB")}`));
+    button(d, "Reba QR", "", () => showQR(g));
+    button(d, "Hindura", "grey", () => edit(g));
+    button(d, "Siba", "red", async () => {
+      if (!confirm("Gusiba impano ya " + g.name + "? QR yayo ntizongera gukora.")) return;
+      const { error } = await db.from("studio_gifts").delete().eq("id", g.id);
+      if (error) return say("Byanze: " + error.message);
+      await dropFiles(g.photos.map(p => p.path)); $("result").hidden = true; load(); say("Yasibwe.");
+    });
+    return d;
+  }));
+}
+async function enter(user) {
+  const { data } = await db.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  if (!data || data.role !== "admin") return say("Iyi konti si admin.");
+  $("login").hidden = true; $("app").hidden = false; say(""); load();
+}
+$("login").onsubmit = async e => {
+  e.preventDefault(); say("Turimo kwinjira...");
+  const { data, error } = await db.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
+  if (error) return say(error.message);
+  enter(data.user);
+};
+if (!db || !window.qrcode) say("Nta internet. Ongera ufungure paji.");
+else db.auth.getSession().then(({ data }) => { if (data.session) enter(data.session.user); });
+</script>
+</body>
+</html>
