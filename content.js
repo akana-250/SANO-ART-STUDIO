@@ -15,12 +15,13 @@ const DEFAULTS = {
       item("Ubukwe", "Gusaba, gukwa, gusezerana"), item("Ibindi birori", "Isabukuru, batisimu, inama"),
       item("Video gusa", "Gufata no gutunganya"), item("Amafoto gusa", "Muri studio cyangwa hanze")] },
     { type: "photos", menu: "Amafoto", title: "Amafoto yacu", text: "", image: "", bg: "#faf7f0", color: "", hidden: false, items: [] },
+    { type: "videos", menu: "Video", title: "Video zacu", text: "", image: "", bg: "", color: "", hidden: false, items: [] },
     { type: "shop", menu: "Iduka", title: "Iduka", text: "Imyenda n'ingofero byanditseho, amakadire n'ibindi", image: "", bg: "", color: "", hidden: false, items: [
       item("Imyenda yanditseho"), item("Ingofero yanditseho"), item("Amakadire")] }
   ]
 };
 
-const TYPES = { hero: "Ahabanza", services: "Serivisi (amakarita)", photos: "Amafoto (afite ibyiciro)", shop: "Iduka (ibicuruzwa)", cards: "Amakarita asanzwe" };
+const TYPES = { hero: "Ahabanza", services: "Serivisi (amakarita)", photos: "Amafoto (afite ibyiciro)", shop: "Iduka (ibicuruzwa)", videos: "Video (links za YouTube)", cards: "Amakarita asanzwe" };
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -30,6 +31,7 @@ function el(tag, cls, text) {
 }
 const isColor = v => /^#[0-9a-f]{6}$/i.test(v || "");
 const isUrl = v => /^https?:\/\//i.test(v || "");
+const youtubeId = v => ((v || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/) || [])[1];
 
 async function loadContent() {
   const base = JSON.parse(JSON.stringify(DEFAULTS));
