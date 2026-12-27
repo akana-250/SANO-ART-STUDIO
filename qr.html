@@ -150,7 +150,7 @@ function card(gift) {
   x.font = "bold 46px Georgia, serif"; x.fillText("SANO ART STUDIO", 400, 120);
   x.font = "34px Georgia, serif"; x.fillText(fit(x, gift.name, 660), 400, 185);
   for (let r = 0; r < count; r++) for (let k = 0; k < count; k++) if (qr.isDark(r, k)) x.fillRect(left + k * size, 230 + r * size, size, size);
-  x.font = "bold 34px Arial, sans-serif"; x.fillText("Scan urebe impano yawe", 400, 900);
+  x.font = "bold 34px Arial, sans-serif"; x.fillText("Scan to open your gift", 400, 900);
   return { canvas: c, url };
 }
 function showQR(gift) {
