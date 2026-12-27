@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1177,7 +1176,7 @@ async function loadBookings(){
       <tr>
        <td>${esc(b.customers?.full_name||"—")}</td>
        <td>${esc(b.customers?.phone||"—")}<br>${esc(b.customers?.email||"")}</td>
-       <td>${esc(b.services?.name||"—")}</td>
+       <td>${esc(b.services?.name||/^Service: (.+)$/m.exec(b.description||"")?.[1]||"—")}</td>
        <td>${esc(b.description||"—")}</td>
        <td>
         ${b.reference_image_url
