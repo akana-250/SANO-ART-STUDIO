@@ -41,6 +41,7 @@ button.grey,.button{background:#e8e6e0}button.red{background:#b3261e;color:#fff}
 <div class="bar" id="bar" hidden>
   <button type="button" id="save">💾 Bika impinduka</button>
   <a class="button" href="new.html" target="_blank">Reba urubuga ↗</a>
+  <a class="button" href="qr.html">🎁 QR z'impano</a>
   <a class="button" href="admin.html">Admin isanzwe</a>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -110,10 +111,11 @@ function move(list, i, step) {
 function itemBox(section, it, i) {
   const d = el("div", "item");
   field(d, section.type === "photos" ? "Izina (si ngombwa)" : "Izina", it, "name");
-  if (section.type === "photos") field(d, "Icyiciro: Ubukwe, Studio, Hanze...", it, "category").setAttribute("list", "categories");
+  if (section.type === "videos") field(d, "Link ya YouTube", it, "link", "url");
+  else if (section.type === "photos") field(d, "Icyiciro: Ubukwe, Studio, Hanze...", it, "category").setAttribute("list", "categories");
   else field(d, "Ibisobanuro", it, "text", "area");
   if (section.type === "shop") field(d, "Igiciro (RWF)", it, "price", "number");
-  imageField(d, "Ifoto", it, "image");
+  if (section.type !== "videos") imageField(d, "Ifoto", it, "image");
   button(d, "↑", "grey", () => move(section.items, i, -1));
   button(d, "↓", "grey", () => move(section.items, i, 1));
   button(d, "Siba", "red", () => { if (confirm("Gusiba?")) { section.items.splice(i, 1); changed(); draw(); } });
