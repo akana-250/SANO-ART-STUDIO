@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="rw">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Impano yawe · SANO ART STUDIO</title>
+<title>Your gift · SANO ART STUDIO</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#fff;color:#161616;font:16px/1.7 Arial,sans-serif;text-align:center;overflow-wrap:anywhere}
@@ -23,7 +23,7 @@ button{background:#c9a227;border:0;border-radius:30px;padding:12px 30px;font-wei
 </style>
 </head>
 <body>
-<main><p class="brand">SANO ART STUDIO</p><div id="box"><p>Turimo gufungura impano yawe...</p></div></main>
+<main><p class="brand">SANO ART STUDIO</p><div id="box"><p>Opening your gift...</p></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const box = document.getElementById("box");
@@ -32,13 +32,13 @@ const say = text => box.replaceChildren(make("p", text));
 const code = location.hash.slice(1);
 
 async function open(pin) {
-  if (!code) return say("Banza u-scan QR code wahawe.");
-  if (!window.supabase) return say("Nta internet. Ongera ugerageze.");
+  if (!code) return say("Please scan the QR code you were given.");
+  if (!window.supabase) return say("No internet. Please try again.");
   const db = window.supabase.createClient("https://vjzyvmphofmjpktaaeuv.supabase.co", "sb_publishable_Ud2G-dzmbrjEruAE6hvRpg_ahfLcaTL");
   const { data, error } = await db.rpc("get_gift", { p_code: code, p_pin: pin });
-  if (error) return say("Ntibyakunze gufunguka. Ongera ugerageze.");
-  if (data.status === "none") return say("Iyi mpano ntibonetse.");
-  if (data.status === "locked") return say("Iyi mpano yafunzwe. Vugisha SANO ART STUDIO: 0780985577");
+  if (error) return say("Could not open. Please try again.");
+  if (data.status === "none") return say("This gift was not found.");
+  if (data.status === "locked") return say("This gift is locked. Contact SANO ART STUDIO: 0780985577");
   if (data.status === "pin" || data.status === "wrong") return askPin(data.status === "wrong");
   box.replaceChildren(make("h1", data.name));
   const gifts = data.gifts && data.gifts.length ? data.gifts : [{ title: "", message: data.message, photos: data.photos }];
@@ -48,16 +48,16 @@ async function open(pin) {
     if (g.message) part.append(make("p", g.message, "message"));
     g.photos.forEach(p => {
       const img = make("img"); img.src = p.url; img.alt = g.title || data.name;
-      const a = make("a", "⬇ Bika iyi foto", "save"); a.href = p.url + "?download";
+      const a = make("a", "⬇ Save this photo", "save"); a.href = p.url + "?download";
       part.append(img, a);
     });
     box.append(part);
   });
 }
 function askPin(wrong) {
-  const form = make("form"), input = make("input"), button = make("button", "Fungura");
+  const form = make("form"), input = make("input"), button = make("button", "Open");
   input.inputMode = "numeric"; input.required = true; input.autocomplete = "off";
-  form.append(make("p", wrong ? "PIN si yo. Ongera ugerageze." : "Andika PIN y'impano yawe"), input, button);
+  form.append(make("p", wrong ? "Wrong PIN. Try again." : "Enter your gift PIN"), input, button);
   form.onsubmit = e => { e.preventDefault(); button.disabled = true; open(input.value.trim()); };
   box.replaceChildren(form);
 }
