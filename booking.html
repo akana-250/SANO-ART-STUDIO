@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="rw">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saba serivisi · SANO ART STUDIO</title>
+<title>Book us · SANO ART STUDIO</title>
 <style>
 :root{--bg:#fff;--text:#161616;--btn:#c9a227;--btnText:#161616}
 *{box-sizing:border-box}
@@ -21,17 +21,17 @@ button:disabled{opacity:.5}
 </head>
 <body>
 <main>
-  <p><a href="index.html">← Subira ahabanza</a></p>
-  <h1>Saba serivisi</h1>
+  <p><a href="index.html">← Back to home</a></p>
+  <h1>Book us</h1>
   <form id="form">
-    <label for="name">Amazina yawe</label><input id="name" required autocomplete="name">
-    <label for="phone">Telefone</label><input id="phone" type="tel" required autocomplete="tel">
-    <label for="email">Email (si ngombwa)</label><input id="email" type="email" autocomplete="email">
-    <label for="service">Serivisi</label><select id="service" required></select>
-    <label for="date">Itariki y'ibirori (si ngombwa)</label><input id="date" type="date">
-    <label for="place">Aho bizabera (si ngombwa)</label><input id="place">
-    <label for="details">Ibisobanuro</label><textarea id="details" rows="4" required></textarea>
-    <button>Ohereza</button>
+    <label for="name">Your name</label><input id="name" required autocomplete="name">
+    <label for="phone">Phone</label><input id="phone" type="tel" required autocomplete="tel">
+    <label for="email">Email (optional)</label><input id="email" type="email" autocomplete="email">
+    <label for="service">Service</label><select id="service" required></select>
+    <label for="date">Event date (optional)</label><input id="date" type="date">
+    <label for="place">Location (optional)</label><input id="place">
+    <label for="details">Details</label><textarea id="details" rows="4" required></textarea>
+    <button>Send request</button>
   </form>
   <p id="notice" role="status"></p>
 </main>
@@ -44,8 +44,8 @@ function fill(site) {
   [["--bg", t.bg], ["--text", t.text], ["--btn", t.button], ["--btnText", t.buttonText]].forEach(([k, v]) => { if (isColor(v)) root.setProperty(k, v); });
   const wanted = new URLSearchParams(location.search).get("service");
   const names = site.sections.filter(s => s.type === "services" && !s.hidden).flatMap(s => s.items.map(i => i.name)).filter(Boolean);
-  const all = [...new Set([...names, ...(wanted ? [wanted] : []), "Ikindi"])];
-  $("service").replaceChildren(...["", ...all].map(n => { const o = el("option", "", n || "Hitamo serivisi"); o.value = n; return o; }));
+  const all = [...new Set([...names, ...(wanted ? [wanted] : []), "Other"])];
+  $("service").replaceChildren(...["", ...all].map(n => { const o = el("option", "", n || "Choose a service"); o.value = n; return o; }));
   $("service").value = wanted || "";
 }
 fill(DEFAULTS);
@@ -54,12 +54,12 @@ loadContent().then(({ data }) => { const chosen = $("service").value; fill(data)
 $("form").onsubmit = async e => {
   e.preventDefault();
   const button = e.target.querySelector("button"), val = id => $(id).value.trim();
-  if (!db) { $("notice").textContent = "Nta internet. Ongera ugerageze."; return; }
-  button.disabled = true; $("notice").textContent = "Birimo koherezwa...";
-  const description = [val("details"), val("date") && "Itariki: " + val("date"), val("place") && "Ahantu: " + val("place")].filter(Boolean).join("\n");
+  if (!db) { $("notice").textContent = "No internet. Please try again."; return; }
+  button.disabled = true; $("notice").textContent = "Sending...";
+  const description = [val("details"), val("date") && "Date: " + val("date"), val("place") && "Location: " + val("place")].filter(Boolean).join("\n");
   const { error } = await db.rpc("submit_booking", { p_full_name: val("name"), p_phone: val("phone"), p_email: val("email"), p_service: val("service"), p_description: description });
   button.disabled = false;
-  $("notice").textContent = error ? "Ntibyakunze. Ongera ugerageze cyangwa uduhamagare: 0780985577" : "✅ Twakiriye ubusabe bwawe. Turakuvugisha vuba.";
+  $("notice").textContent = error ? "Not sent. Please try again or call us: 0780985577" : "✅ We received your request. We will contact you soon.";
   if (!error) e.target.reset();
 };
 </script>
