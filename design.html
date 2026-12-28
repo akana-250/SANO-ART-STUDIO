@@ -246,6 +246,8 @@ $("login").onsubmit = async e => {
     await enter(data.user);
   } catch (error) { say(error.message); }
 };
+// Inside the main admin these two links are already in the menu.
+if (window.top !== window) document.querySelectorAll('a[href="admin.html"], a[href="qr.html"]').forEach(a => a.remove());
 (async () => {
   if (!db) return say("Nta internet.");
   const { data } = await db.auth.getSession();
