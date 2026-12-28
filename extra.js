@@ -97,9 +97,10 @@
 
   // design.html
   if (document.getElementById("editor")) {
-    const many = (parent, obj) => {
-      const l = el("label", "", "Amafoto (ushobora guhitamo menshi icyarimwe)"), input = el("input");
-      input.type = "file"; input.accept = "image/*"; input.multiple = true;
+    const many = (parent, obj, title) => {
+      parent.append(el("b", "step", title || "Andi mafoto"));
+      const l = el("label", "pick", "📷 Hitamo amafoto (menshi icyarimwe)"), input = el("input");
+      input.type = "file"; input.accept = "image/*"; input.multiple = true; input.hidden = true;
       input.onchange = async () => {
         const files = [...input.files]; let done = 0;
         try {
@@ -113,30 +114,61 @@
         draw();
       };
       l.append(input); parent.append(l);
+      const grid = el("div", "shots");
       (obj.photos || []).forEach((u, n) => {
-        const img = el("img", "thumb"); img.src = u; img.alt = ""; parent.append(img);
-        button(parent, "Kuraho iyi foto", "grey", () => { obj.photos.splice(n, 1); changed(); draw(); });
+        const shot = el("span"), img = el("img"); img.src = u; img.alt = ""; shot.append(img);
+        button(shot, "×", "red", () => { obj.photos.splice(n, 1); changed(); draw(); }).title = "Kuraho iyi foto";
+        grid.append(shot);
       });
+      parent.append(grid);
+    };
+    const money = v => v ? Number(v).toLocaleString("en-US") + " RWF" : "Igiciro?";
+    const opened = new WeakSet();
+    const levelBox = (it, lv, n) => {
+      const d = el("details", "lvl"), sum = el("summary"), view = el("div", "preview");
+      const paint = () => {
+        sum.textContent = (lv.name || "Classe " + (n + 1)) + " · " + money(lv.price);
+        view.replaceChildren(el("small", "", "Uko umukiriya azabibona:"), el("b", "", lv.name || "Package"), el("b", "", money(lv.price)), el("span", "", lv.text || ""));
+      };
+      d.open = opened.has(lv) || !lv.price;
+      d.ontoggle = () => d.open ? opened.add(lv) : opened.delete(lv);
+      d.append(sum);
+      d.append(el("b", "step", "1. Izina n'igiciro"));
+      field(d, "Izina", lv, "name").placeholder = "Classe 1";
+      field(d, "Igiciro muri RWF (imibare gusa)", lv, "price", "number").placeholder = "500000";
+      d.append(el("b", "step", "2. Umukiriya ahabwa iki? (kimwe ku murongo)"));
+      const text = field(d, "Andika, cyangwa ukande buto ziri munsi", lv, "text", "area");
+      text.rows = 5; text.placeholder = "200 photos\nAlbum A4\nAlbum A3";
+      [["Amafoto", "200 photos"], ["Album A4", "Album A4"], ["Album A3", "Album A3"], ["Video", "Full video"]].forEach(([label, line]) =>
+        button(d, "+ " + label, "grey", () => {
+          text.value = lv.text = [(lv.text || "").trim(), line].filter(Boolean).join("\n"); changed(); paint();
+        }));
+      many(d, lv, "3. Amafoto y'urugero rwa Classe");
+      d.append(view);
+      button(d, "Siba iyi Classe", "red", () => { if (confirm("Gusiba iyi Classe?")) { it.levels.splice(n, 1); changed(); draw(); } });
+      d.addEventListener("input", paint); paint();
+      return d;
     };
     const oldBox = itemBox;
     itemBox = (section, it, i) => {
       const d = oldBox(section, it, i);
       if (section.type === "services") {
         it.levels = levelsOf(it);
-        d.append(el("h2", "", "Ibyiciro by'ubushobozi n'ibiciro"));
-        it.levels.forEach((lv, n) => {
-          const b = el("div", "item");
-          field(b, "Izina ry'icyiciro (urugero: Basic, Standard, Premium)", lv, "name");
-          field(b, "Igiciro (RWF)", lv, "price", "number");
-          field(b, "Ibirimo muri iki giciro", lv, "text", "area");
-          many(b, lv);
-          button(b, "Siba iki cyiciro", "red", () => { if (confirm("Gusiba?")) { it.levels.splice(n, 1); changed(); draw(); } });
-          d.append(b);
+        const about = el("details", "lvl");
+        about.open = !it.name;
+        const basics = [...d.childNodes];
+        about.append(el("summary", "", "✏️ Izina, ifoto n'ibisobanuro bya serivisi"), ...basics);
+        field(about, "Icyiciro cy'amafoto yayo muri Gallery (urugero: Wedding)", it, "category");
+        many(about, it);
+        d.append(el("h2", "", "Ibiciro (Classes)"));
+        it.levels.forEach((lv, n) => d.append(levelBox(it, lv, n)));
+        button(d, "+ Ongeramo Classe", "", () => {
+          const lv = { name: "Classe " + (it.levels.length + 1), price: "", text: "", photos: [] };
+          it.levels.push(lv); opened.add(lv); changed(); draw();
         });
-        button(d, "+ Ongeramo icyiciro cy'igiciro", "", () => { it.levels.push({ name: "", price: "", text: "", photos: [] }); changed(); draw(); });
-        field(d, "Icyiciro cy'amafoto yayo muri Gallery (urugero: Wedding)", it, "category");
+        d.append(about);
       }
-      if (section.type === "services" || section.type === "shop") many(d, it);
+      if (section.type === "shop") many(d, it);
       return d;
     };
     // Admin yoroshye: igice kimwe ku kindi
@@ -150,7 +182,14 @@
     .row{border:1px solid #e2e0da;border-radius:10px;margin-top:8px;padding:10px}
     .row>summary{display:flex;gap:10px;align-items:center}
     .row img.mini{width:48px;height:48px;object-fit:cover;border-radius:8px}
-    .row .item{border:0;padding:0}`;
+    .row .item{border:0;padding:0}
+    .lvl{border:2px solid #c9a227;border-radius:10px;padding:12px;margin-top:10px;background:#fff}
+    .step{display:block;margin:18px 0 0}
+    .pick{background:#e8e6e0;border-radius:8px;padding:12px;text-align:center;cursor:pointer;font-size:13px}
+    .shots{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .shots span{position:relative}.shots img{width:80px;height:80px;object-fit:cover;border-radius:8px;display:block}
+    .shots button{position:absolute;top:-6px;right:-6px;margin:0;padding:0;width:26px;height:26px;border-radius:50%}
+    .preview{border:1px dashed #999;border-radius:10px;padding:12px;margin-top:16px;display:flex;flex-direction:column;align-items:center;white-space:pre-line;text-align:center}`;
     css.textContent += `
     .tabs{flex-direction:column}.tabs button{text-align:left;border-radius:8px}
     .back{margin-top:12px}
