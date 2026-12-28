@@ -8,11 +8,20 @@
   .banner{height:auto;max-height:520px;object-fit:contain}
   .minis{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
   .minis img{width:52px;height:52px;object-fit:cover;border-radius:8px}
-  .prices{max-width:640px;margin:28px auto 0;list-style:none;padding:0}
-  .prices li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:14px 0;border-bottom:1px solid #8884}
-  .prices b{flex:1;min-width:150px}
+  .photos{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,45%),1fr));gap:12px}
+  .photos a{margin:0}.photos img{aspect-ratio:4/5;height:100%;object-fit:cover}
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:28px}
+  .level{border:1px solid #8885;border-top:4px solid var(--btn);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:center}
+  .level p{white-space:pre-line}.level .btn:first-of-type{margin-top:auto}
+  .level .see{background:none;color:inherit;border:1px solid var(--btn)}
+  .card>img{cursor:pointer}
   @media(max-width:700px){header .brand{width:100%;justify-content:center}}`;
   document.head.append(style);
+
+  // Ibyiciro by'ubushobozi (n'ibiciro byanditswe mbere)
+  const levelsOf = it => it.levels || (it.packages || "").split("\n").filter(l => l.trim()).map(l => {
+    const [name, price] = l.split("|").map(x => x.trim()); return { name, price: price || "", text: "", photos: [] };
+  });
 
   // index.html
   if (document.getElementById("main")) {
@@ -23,10 +32,18 @@
         const a = c.querySelector("a.btn");
         a.textContent = "See prices"; a.href = "#service/" + encodeURIComponent(it.name);
       }
-      if (section.type === "shop" && (it.photos || []).length) {
-        const minis = el("div", "minis");
-        minis.append(...[it.image, ...it.photos].filter(isUrl).map(u => thumb({ image: u, name: it.name })));
-        c.querySelector("div").prepend(minis);
+      if (section.type === "shop") {
+        const all = [it.image, ...(it.photos || [])].filter(isUrl);
+        if (all.length) {
+          let main = c.querySelector(":scope>img"), current = 0;
+          if (!main) { main = picture(all[0], it.name); c.prepend(main); }
+          main.onclick = () => { shown = all.map(u => ({ src: u, alt: it.name })); view(current); };
+          if (all.length > 1) {
+            const minis = el("div", "minis");
+            all.forEach((u, n) => { const m = picture(u, it.name); m.onclick = () => { current = n; main.src = u; }; minis.append(m); });
+            c.querySelector("div").prepend(minis);
+          }
+        }
       }
       return c;
     };
@@ -40,14 +57,19 @@
       const [sec, box] = block({ title: it.name, text: it.text, bg: "", color: "" }, "h1");
       banner(box, { image: it.image, title: it.name });
       const url = "booking.html?service=" + encodeURIComponent(it.name);
-      const list = el("ul", "prices");
-      (it.packages || "").split("\n").filter(l => l.trim()).forEach(line => {
-        const [label, price] = line.split("|").map(x => x.trim());
-        const row = el("li");
-        const amount = /^[\d ,.]+$/.test(price || "") ? Number(price.replace(/\D/g, "")).toLocaleString("en-US") + " RWF" : price || "";
-        row.append(el("b", "", label), el("span", "price", amount),
-          link("Book", url + "&package=" + encodeURIComponent(label + (amount ? " - " + amount : "")), "btn"));
-        list.append(row);
+      const list = el("div", "levels");
+      levelsOf(it).forEach(lv => {
+        const box2 = el("article", "level"), label = lv.name || "Package";
+        const amount = /^[\d ,.]+$/.test(lv.price || "") ? Number(lv.price.replace(/\D/g, "")).toLocaleString("en-US") + " RWF" : lv.price || "";
+        box2.append(el("h3", "", label), el("p", "price", amount), el("p", "", lv.text || ""));
+        const photos = (lv.photos || []).filter(isUrl);
+        if (photos.length) {
+          const see = el("button", "btn see", "See examples"); see.type = "button";
+          see.onclick = () => { shown = photos.map(u => ({ src: u, alt: label })); view(0); };
+          box2.append(see);
+        }
+        box2.append(link("Book this", url + "&package=" + encodeURIComponent(label + (amount ? " - " + amount : "")), "btn"));
+        list.append(box2);
       });
       if (list.children.length) box.append(list);
       else box.append(el("p", "lead", "Contact us for prices."));
@@ -76,7 +98,7 @@
   // design.html
   if (document.getElementById("editor")) {
     const many = (parent, obj) => {
-      const l = el("label", "", "Andi mafoto (ushobora guhitamo menshi icyarimwe)"), input = el("input");
+      const l = el("label", "", "Amafoto (ushobora guhitamo menshi icyarimwe)"), input = el("input");
       input.type = "file"; input.accept = "image/*"; input.multiple = true;
       input.onchange = async () => {
         const files = [...input.files]; let done = 0;
@@ -100,7 +122,18 @@
     itemBox = (section, it, i) => {
       const d = oldBox(section, it, i);
       if (section.type === "services") {
-        field(d, "Ibiciro: umurongo umwe kuri buri paki, urugero: Photos + Video | 150000", it, "packages", "area").rows = 5;
+        it.levels = levelsOf(it);
+        d.append(el("h2", "", "Ibyiciro by'ubushobozi n'ibiciro"));
+        it.levels.forEach((lv, n) => {
+          const b = el("div", "item");
+          field(b, "Izina ry'icyiciro (urugero: Basic, Standard, Premium)", lv, "name");
+          field(b, "Igiciro (RWF)", lv, "price", "number");
+          field(b, "Ibirimo muri iki giciro", lv, "text", "area");
+          many(b, lv);
+          button(b, "Siba iki cyiciro", "red", () => { if (confirm("Gusiba?")) { it.levels.splice(n, 1); changed(); draw(); } });
+          d.append(b);
+        });
+        button(d, "+ Ongeramo icyiciro cy'igiciro", "", () => { it.levels.push({ name: "", price: "", text: "", photos: [] }); changed(); draw(); });
         field(d, "Icyiciro cy'amafoto yayo muri Gallery (urugero: Wedding)", it, "category");
       }
       if (section.type === "services" || section.type === "shop") many(d, it);
