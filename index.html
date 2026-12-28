@@ -261,7 +261,7 @@ function render() {
   const foot = document.getElementById("contact"), links = el("p"), mail = el("p"), extra = el("p");
   [["Home", "#home"], ...listed.map(p => [p.s.menu, "#" + p.id]), ["Contact", "#contact"]].forEach(([text, href], i) => links.append(i ? " · " : "", link(text, href)));
   mail.append(link(site.email, "mailto:" + site.email));
-  extra.append(link("Your photo album", "album.html"), " · ", link("Admin", "design.html"));
+  extra.append(link("Your photo album", "album.html"), " · ", link("Admin", "admin.html"));
   foot.replaceChildren(el("h2", "", site.name), links, el("p", "", site.phones), mail, place(site), social(site), extra, el("p", "", "© " + new Date().getFullYear() + " " + site.name));
   const w = document.getElementById("whats");
   w.href = wa(site, "Hello " + site.name); w.hidden = !site.whatsapp;
