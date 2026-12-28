@@ -260,6 +260,7 @@ td a{color:#f5f3ef}
  .panel{padding:15px}
  .topbar h1{font-size:20px}
 }
+#frames iframe{width:100%;height:calc(100vh - 130px);min-height:480px;border:0;border-radius:12px;background:#f3f3f1}
 </style>
 </head>
 
@@ -298,12 +299,8 @@ td a{color:#f5f3ef}
 
   <div class="nav-list">
    <button class="nav-btn active" data-page="overview">Dashboard</button>
-   <button class="nav-btn" data-page="home">Home Page</button>
-   <button class="nav-btn" data-page="services">Services</button>
-   <button class="nav-btn" data-page="products">Shop</button>
-   <button class="nav-btn" data-page="gallery">Gallery</button>
-   <button class="nav-btn" data-page="portfolio">Portfolio</button>
-   <button class="nav-btn" data-page="announcements">Announcements</button>
+   <button class="nav-btn" data-page="website">🌐 Website</button>
+   <button class="nav-btn" data-page="qr">🎁 QR Gifts</button>
    <button class="nav-btn" data-page="albums">Client Albums</button>
    <button class="nav-btn" data-page="bookings">Bookings</button>
    <button class="nav-btn" data-page="customers">Customers</button>
@@ -567,6 +564,7 @@ document.getElementById("logoutButton").addEventListener("click",async()=>{
 
 db.auth.onAuthStateChange((event,session)=>{
  if(event==="SIGNED_OUT"){
+  document.getElementById("frames")?.remove();
   currentUser=null;
   document.getElementById("dashboard").classList.add("hidden");
   document.getElementById("loginScreen").classList.remove("hidden");
@@ -605,10 +603,14 @@ function setPage(page){
   announcements:"Announcements",
   albums:"Client Albums",
   bookings:"Bookings",
-  customers:"Customers"
+  customers:"Customers",
+  website:"Website",
+  qr:"QR Gifts"
  };
 
  document.getElementById("pageTitle").textContent=titles[page]||"Dashboard";
+
+ showFrame(page);
 
  if(page==="overview")loadOverview();
  else if(page==="home")loadHome();
@@ -854,15 +856,35 @@ async function deleteRecord(key,id){
  await loadCollection(key);
 }
 
+/* WEBSITE AND QR: the other admin pages open inside this dashboard.
+   Each frame is kept when you change menu, so unsaved work is not lost. */
+const frames={website:"design.html",qr:"qr.html"};
+function showFrame(page){
+ const content=document.getElementById("pageContent");
+ content.classList.toggle("hidden",!!frames[page]);
+ let box=document.getElementById("frames");
+ if(!box){
+  box=document.createElement("div");
+  box.id="frames";
+  content.after(box);
+ }
+ if(frames[page]&&!box.querySelector(`[data-frame="${page}"]`)){
+  const frame=document.createElement("iframe");
+  frame.dataset.frame=page;
+  frame.src=frames[page];
+  frame.title=page==="qr"?"QR Gifts":"Website";
+  box.append(frame);
+ }
+ box.querySelectorAll("iframe").forEach(f=>f.classList.toggle("hidden",f.dataset.frame!==page));
+}
+
 /* DASHBOARD OVERVIEW */
 async function loadOverview(){
  const content=document.getElementById("pageContent");
  content.innerHTML='<div class="empty">Loading dashboard...</div>';
 
- const tables=[
-  "services","products","gallery","portfolio",
-  "announcements","bookings","customers"
- ];
+ const tables=["bookings","customers","client_albums","studio_gifts"];
+ const names=["Bookings","Customers","Client Albums","QR Gifts"];
 
  const results=await Promise.all(
   tables.map(t=>db.from(t).select("*",{count:"exact",head:true}))
@@ -870,24 +892,22 @@ async function loadOverview(){
 
  if(currentPage!=="overview")return;
 
- const values=results.map(r=>r.error?"—":(r.count??0));
-
  content.innerHTML=`
  <div class="stats">
-  ${tables.map((t,i)=>`
+  ${names.map((n,i)=>`
    <div class="stat">
-    <span>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</span>
-    <strong>${values[i]}</strong>
+    <span>${n}</span>
+    <strong>${results[i].error?"—":(results[i].count??0)}</strong>
    </div>`).join("")}
  </div>
 
  <div class="panel">
   <h2>Welcome to SANO ART STUDIO</h2>
-  <p class="muted">Manage your website content, images, bookings and customers from this dashboard.</p>
+  <p class="muted">Control your website, QR gifts, bookings, customers and albums from here.</p>
 
   <div class="actions">
-   <button class="btn" data-goto="home">Manage Home Page</button>
-   <button class="btn secondary" data-goto="services">Manage Services</button>
+   <button class="btn" data-goto="website">🌐 Edit Website</button>
+   <button class="btn secondary" data-goto="qr">🎁 QR Gifts</button>
    <button class="btn secondary" data-goto="bookings">View Bookings</button>
   </div>
  </div>`;
