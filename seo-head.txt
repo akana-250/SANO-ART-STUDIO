@@ -1,0 +1,3 @@
+<title>SANO ART STUDIO | Photography, Video &amp; Design in Rwanda</title>
+<meta name="description" content="Wedding and event photography and video, fashion and graphic design, art, printed clothes and picture frames in Rwanda. Book SANO ART STUDIO online or on WhatsApp.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"SANO ART STUDIO","url":"https://studio.isanokigalinews.co.rw/","image":"https://studio.isanokigalinews.co.rw/logo-sano-art.png","telephone":"+250780985577","email":"sanotech250@gmail.com","areaServed":"Rwanda"}</script>
