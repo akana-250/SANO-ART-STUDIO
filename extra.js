@@ -6,8 +6,8 @@
   .brand img{height:52px;width:auto;max-width:180px;object-fit:contain}
   .card>img{object-position:center 25%}
   .banner{height:auto;max-height:520px;object-fit:contain}
-  .minis{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-  .minis img{width:52px;height:52px;object-fit:cover;border-radius:8px}
+  .card div.minis{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;justify-content:center;padding:0;flex:none}
+  .minis img{width:52px;height:52px;object-fit:cover;border-radius:8px;cursor:pointer}
   .photos{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,45%),1fr));gap:12px}
   .photos a{margin:0}.photos img{aspect-ratio:4/5;height:100%;object-fit:cover}
   .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:28px}
