@@ -6,6 +6,8 @@
   .brand img{height:52px;width:auto;max-width:180px;object-fit:contain}
   .card>img{object-position:center 25%}
   .banner{height:auto;max-height:520px;object-fit:contain}
+  .minis{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .minis img{width:52px;height:52px;object-fit:cover;border-radius:8px}
   .prices{max-width:640px;margin:28px auto 0;list-style:none;padding:0}
   .prices li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:14px 0;border-bottom:1px solid #8884}
   .prices b{flex:1;min-width:150px}
@@ -20,6 +22,11 @@
       if (section.type === "services") {
         const a = c.querySelector("a.btn");
         a.textContent = "See prices"; a.href = "#service/" + encodeURIComponent(it.name);
+      }
+      if (section.type === "shop" && (it.photos || []).length) {
+        const minis = el("div", "minis");
+        minis.append(...[it.image, ...it.photos].filter(isUrl).map(u => thumb({ image: u, name: it.name })));
+        c.querySelector("div").prepend(minis);
       }
       return c;
     };
@@ -50,12 +57,15 @@
         const c = (i.category || "").toLowerCase();
         return isUrl(i.image) && c && (wanted ? c === wanted : title.startsWith(c));
       });
+      found.unshift(...(it.photos || []).map(u => ({ image: u, name: it.name })));
       if (found.length) { const g = el("div", "photos"); g.append(...found.map(thumb)); box.append(g); }
       document.getElementById("main").replaceChildren(sec);
       document.title = it.name + " · " + site.name;
     };
     render = () => {
       oldRender(); service();
+      const hero = site.sections.find(x => x.type === "hero"), top = document.querySelector("#main .hero");
+      if (top && (hero.photos || []).length) { clearInterval(slides); slideshow(top, [hero.image, ...hero.photos].filter(isUrl)); }
       if (!location.hash || location.hash === "#home") document.title = "SANO ART STUDIO | Photography, Video & Design in Rwanda";
       const icon = document.querySelector('link[rel="icon"]');
       if (icon && isUrl(site.logo)) icon.href = site.logo;
@@ -65,6 +75,27 @@
 
   // design.html
   if (document.getElementById("editor")) {
+    const many = (parent, obj) => {
+      const l = el("label", "", "Andi mafoto (ushobora guhitamo menshi icyarimwe)"), input = el("input");
+      input.type = "file"; input.accept = "image/*"; input.multiple = true;
+      input.onchange = async () => {
+        const files = [...input.files]; let done = 0;
+        try {
+          for (const f of files) {
+            say(`Amafoto: ${done + 1}/${files.length}...`);
+            const url = await upload(f);
+            (obj.photos = obj.photos || []).push(url); done++; changed();
+          }
+          say("Amafoto yageze. Kanda 💾 Bika.");
+        } catch (e) { say("Byanze: " + e.message); }
+        draw();
+      };
+      l.append(input); parent.append(l);
+      (obj.photos || []).forEach((u, n) => {
+        const img = el("img", "thumb"); img.src = u; img.alt = ""; parent.append(img);
+        button(parent, "Kuraho iyi foto", "grey", () => { obj.photos.splice(n, 1); changed(); draw(); });
+      });
+    };
     const oldBox = itemBox;
     itemBox = (section, it, i) => {
       const d = oldBox(section, it, i);
@@ -72,6 +103,7 @@
         field(d, "Ibiciro: umurongo umwe kuri buri paki, urugero: Photos + Video | 150000", it, "packages", "area").rows = 5;
         field(d, "Icyiciro cy'amafoto yayo muri Gallery (urugero: Wedding)", it, "category");
       }
+      if (section.type === "services" || section.type === "shop") many(d, it);
       return d;
     };
     // Admin yoroshye: igice kimwe ku kindi
@@ -86,6 +118,20 @@
     .row>summary{display:flex;gap:10px;align-items:center}
     .row img.mini{width:48px;height:48px;object-fit:cover;border-radius:8px}
     .row .item{border:0;padding:0}`;
+    css.textContent += `
+    .tabs{flex-direction:column}.tabs button{text-align:left;border-radius:8px}
+    .back{margin-top:12px}
+    @media(min-width:800px){
+      .wrap{max-width:1100px}.back{display:none}
+      #editor{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+      #editor>*{grid-column:2;grid-row:1}
+      #editor>.tabs{grid-column:1;position:sticky;top:34px}
+    }
+    @media(max-width:799px){
+      #editor:not(.inside)>:not(.tabs){display:none}
+      #editor.inside>.tabs{display:none}
+      .back{display:inline-block}
+    }`;
     document.head.append(css);
     const NAMES = { hero: "Ahabanza", services: "Serivisi n'ibiciro", photos: "Amafoto", art: "Art", videos: "Video", shop: "Iduka", cards: "Inyandiko" };
     const HELP = {
@@ -112,7 +158,7 @@
         panels.forEach((p, i) => p.hidden = i !== n);
         [...nav.children].forEach((b, i) => b.classList.toggle("on", i === n));
       };
-      labels.forEach((t, i) => button(nav, t, "grey", () => show(i)));
+      labels.forEach((t, i) => button(nav, t, "grey", () => { show(i); root.classList.add("inside"); scrollTo(0, 0); }));
       site.sections.forEach((s, n) => {
         const d = panels[n + 1];
         d.open = true;
@@ -132,6 +178,8 @@
         d.querySelector(":scope>summary").after(el("p", "help", HELP[s.type] || ""));
       });
       root.prepend(nav);
+      button(root, "← Subira kuri menu", "grey back", () => { root.classList.remove("inside"); scrollTo(0, 0); });
+      root.insertBefore(root.lastChild, nav.nextSibling);
       show(tab);
       scrollTo(0, y);
     };
